@@ -95,11 +95,10 @@
             <input type="tel" id="login-phone" placeholder="شماره موبایل (مثلاً 09123456789)" dir="ltr" inputmode="numeric">
             <input type="password" id="login-password" placeholder="رمز عبور" dir="ltr">
             <button class="btn-submit" onclick="doLogin()" id="btn-login">ورود به اپلیکیشن</button>
-            <!-- لینک فراموشی رمز (فقط برای تغییر رمز) -->
             <div class="switch-link" onclick="switchTab('forgot-password')">فراموشی رمز عبور؟</div>
         </div>
 
-        <!-- ۲. فرم ثبت‌نام (با کد پیامکی) -->
+        <!-- ۲. فرم ثبت‌نام -->
         <div id="form-register" class="form-group">
             <input type="tel" id="reg-phone" placeholder="شماره موبایل" dir="ltr" inputmode="numeric">
             <input type="text" id="reg-name" placeholder="نام و نام خانوادگی">
@@ -110,7 +109,7 @@
             <button class="btn-submit" onclick="sendOtp('register')" id="btn-reg">ارسال کد تایید</button>
         </div>
 
-        <!-- ۳. فرم فراموشی رمز (دریافت کد) -->
+        <!-- ۳. فرم فراموشی رمز -->
         <div id="form-forgot-password" class="form-group">
             <p style="font-size: 13px; color: #666; text-align: center; margin-bottom: 15px;">شماره موبایل خود را وارد کنید تا کد تایید برای تغییر رمز ارسال شود.</p>
             <input type="tel" id="forgot-phone" placeholder="شماره موبایل" dir="ltr" inputmode="numeric">
@@ -118,7 +117,7 @@
             <div class="switch-link" onclick="switchTab('login')">بازگشت به صفحه ورود</div>
         </div>
 
-        <!-- ۴. فرم وارد کردن کد تایید (مشترک برای ثبت‌نام و فراموشی رمز) -->
+        <!-- ۴. فرم وارد کردن کد تایید -->
         <div id="form-verify" class="form-group">
             <p style="font-size: 13px; color: #666; text-align: center; margin-bottom: 15px;">کد تایید به شماره شما ارسال شد.</p>
             <input type="text" id="verify-code" placeholder="کد تایید" style="text-align: center; letter-spacing: 5px; font-size: 18px;" dir="ltr" inputmode="numeric">
@@ -134,7 +133,6 @@
     </div>
 
     <script>
-        // آدرس دامنه اصلی سایت
         const API_BASE_URL = 'https://dehkadejoje.ir/api/v1'; 
         
         let currentOtpMode = 'login'; 
@@ -201,7 +199,6 @@
             }
         }
 
-        // ورود فقط با رمز عبور
         async function doLogin() {
             const phone = toEnglishDigits(document.getElementById('login-phone').value.trim());
             const password = document.getElementById('login-password').value.trim();
@@ -224,7 +221,6 @@
             }
         }
 
-        // ارسال کد (برای ثبت‌نام یا فراموشی رمز)
         async function sendOtp(mode) {
             currentOtpMode = mode;
             let data = {};
@@ -232,7 +228,7 @@
 
             if (mode === 'reset') {
                 data.phone = toEnglishDigits(document.getElementById('forgot-phone').value.trim());
-                data.mode = 'login'; // سرور فعلاً برای بازیابی رمز هم از حالت login استفاده می‌کند
+                data.mode = 'login'; 
                 btn = document.getElementById('btn-forgot');
                 if(!data.phone || data.phone.length !== 11) return showAlert('شماره موبایل معتبر (۱۱ رقم) وارد کنید');
             } else {
@@ -269,7 +265,6 @@
             }
         }
 
-        // تایید کد (برای ثبت‌نام یا فراموشی رمز)
         async function verifyOtp() {
             const code = toEnglishDigits(document.getElementById('verify-code').value.trim());
             const btn = document.getElementById('btn-verify');
@@ -308,7 +303,8 @@
             localStorage.setItem('dehkade_user', JSON.stringify(result.user));
             
             showAlert('ورود موفق! در حال انتقال...', 'success');
-            setTimeout(() => { window.location.href = 'index.html'; }, 1200); 
+            // 👇 این خط تغییر کرد و به shop.html هدایت می‌کند
+            setTimeout(() => { window.location.href = 'shop.html'; }, 1200); 
         }
     </script>
 </body>
