@@ -1,9 +1,10 @@
-const CACHE_NAME = 'dehkade-app-v1';
+const CACHE_NAME = 'dehkade-app-v2';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './manifest.json',
-    './icon-192.png'
+    './icon-192.png',
+    'https://ui-avatars.com/api/?name=دهکده+جوجه&background=ff9800&color=fff&size=512'
 ];
 
 self.addEventListener('install', event => {
