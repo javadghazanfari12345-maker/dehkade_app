@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>دهکده جوجه | اپلیکیشن</title>
-    <!-- اتصال به فایل شناسنامه اپلیکیشن -->
     <link rel="manifest" href="manifest.json">
-    <!-- فونت زیبای وزیرمتن از گوگل -->
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -80,7 +78,6 @@
 <body>
 
     <div class="app-card">
-        <!-- نمایش لوگو -->
         <img src="icon-192.png" alt="دهکده جوجه" class="logo">
         
         <h1>دهکده جوجه</h1>
@@ -91,17 +88,12 @@
         <div class="footer-text">نسخه ۱.۰.۰ | PWA</div>
     </div>
 
-    <!-- ثبت سرویس ورکر برای قابلیت نصب و آفلاین -->
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('service-worker.js')
-                    .then(registration => {
-                        console.log('ServiceWorker registered with scope:', registration.scope);
-                    })
-                    .catch(error => {
-                        console.log('ServiceWorker registration failed:', error);
-                    });
+                    .then(registration => console.log('SW registered'))
+                    .catch(error => console.log('SW failed', error));
             });
         }
     </script>
