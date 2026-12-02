@@ -4,32 +4,106 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>دهکده جوجه | اپلیکیشن</title>
+    <!-- اتصال به فایل شناسنامه اپلیکیشن -->
+    <link rel="manifest" href="manifest.json">
+    <!-- فونت زیبای وزیرمتن از گوگل -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+        }
         body {
-            font-family: Tahoma, Arial, sans-serif;
-            background-color: #f8f9fa;
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 20px;
+        }
+        .app-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
             text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid rgba(255, 152, 0, 0.2);
         }
-        .container {
-            background: white;
-            padding: 40px 20px;
-            border-radius: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        .logo {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ff9800;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+            margin-bottom: 20px;
+            background-color: #fff;
         }
-        h1 { color: #ff9800; }
-        p { color: #555; font-size: 16px; }
+        h1 {
+            color: #e65100;
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+            transition: transform 0.2s;
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .footer-text {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #999;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🐥 دهکده جوجه</h1>
-        <p>به نسخه اپلیکیشن (PWA) خوش آمدید!</p>
-        <p style="font-size: 12px; color: #999;">زیرساخت با موفقیت متصل شد.</p>
+
+    <div class="app-card">
+        <!-- نمایش لوگو -->
+        <img src="icon-192.png" alt="دهکده جوجه" class="logo">
+        
+        <h1>دهکده جوجه</h1>
+        <p>به سوپر اپلیکیشن دهکده جوجه خوش آمدید. زیرساخت ارتباطی با موفقیت برقرار شد.</p>
+        
+        <button class="btn" onclick="alert('به زودی بخش ورود و خرید فعال می‌شود!')">ورود به اپلیکیشن</button>
+        
+        <div class="footer-text">نسخه ۱.۰.۰ | PWA</div>
     </div>
+
+    <!-- ثبت سرویس ورکر برای قابلیت نصب و آفلاین -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered with scope:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+    </script>
 </body>
 </html>
