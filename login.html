@@ -95,10 +95,11 @@
             <input type="tel" id="login-phone" placeholder="شماره موبایل (مثلاً 09123456789)" dir="ltr" inputmode="numeric">
             <input type="password" id="login-password" placeholder="رمز عبور" dir="ltr">
             <button class="btn-submit" onclick="doLogin()" id="btn-login">ورود به اپلیکیشن</button>
-            <div class="switch-link" onclick="switchTab('otp-login')">ورود با رمز یکبار مصرف (OTP)</div>
+            <!-- لینک فراموشی رمز (فقط برای تغییر رمز) -->
+            <div class="switch-link" onclick="switchTab('forgot-password')">فراموشی رمز عبور؟</div>
         </div>
 
-        <!-- ۲. فرم ثبت‌نام -->
+        <!-- ۲. فرم ثبت‌نام (با کد پیامکی) -->
         <div id="form-register" class="form-group">
             <input type="tel" id="reg-phone" placeholder="شماره موبایل" dir="ltr" inputmode="numeric">
             <input type="text" id="reg-name" placeholder="نام و نام خانوادگی">
@@ -109,14 +110,15 @@
             <button class="btn-submit" onclick="sendOtp('register')" id="btn-reg">ارسال کد تایید</button>
         </div>
 
-        <!-- ۳. فرم ورود با OTP -->
-        <div id="form-otp-login" class="form-group">
-            <input type="tel" id="otp-phone" placeholder="شماره موبایل" dir="ltr" inputmode="numeric">
-            <button class="btn-submit" onclick="sendOtp('login')" id="btn-otp-login">ارسال کد تایید</button>
-            <div class="switch-link" onclick="switchTab('login')">بازگشت به ورود با رمز</div>
+        <!-- ۳. فرم فراموشی رمز (دریافت کد) -->
+        <div id="form-forgot-password" class="form-group">
+            <p style="font-size: 13px; color: #666; text-align: center; margin-bottom: 15px;">شماره موبایل خود را وارد کنید تا کد تایید برای تغییر رمز ارسال شود.</p>
+            <input type="tel" id="forgot-phone" placeholder="شماره موبایل" dir="ltr" inputmode="numeric">
+            <button class="btn-submit" onclick="sendOtp('reset')" id="btn-forgot">ارسال کد تایید</button>
+            <div class="switch-link" onclick="switchTab('login')">بازگشت به صفحه ورود</div>
         </div>
 
-        <!-- ۴. فرم وارد کردن کد -->
+        <!-- ۴. فرم وارد کردن کد تایید (مشترک برای ثبت‌نام و فراموشی رمز) -->
         <div id="form-verify" class="form-group">
             <p style="font-size: 13px; color: #666; text-align: center; margin-bottom: 15px;">کد تایید به شماره شما ارسال شد.</p>
             <input type="text" id="verify-code" placeholder="کد تایید" style="text-align: center; letter-spacing: 5px; font-size: 18px;" dir="ltr" inputmode="numeric">
@@ -199,6 +201,7 @@
             }
         }
 
+        // ورود فقط با رمز عبور
         async function doLogin() {
             const phone = toEnglishDigits(document.getElementById('login-phone').value.trim());
             const password = document.getElementById('login-password').value.trim();
@@ -221,14 +224,16 @@
             }
         }
 
+        // ارسال کد (برای ثبت‌نام یا فراموشی رمز)
         async function sendOtp(mode) {
             currentOtpMode = mode;
             let data = {};
             let btn = null;
 
-            if (mode === 'login') {
-                data.phone = toEnglishDigits(document.getElementById('otp-phone').value.trim());
-                btn = document.getElementById('btn-otp-login');
+            if (mode === 'reset') {
+                data.phone = toEnglishDigits(document.getElementById('forgot-phone').value.trim());
+                data.mode = 'login'; // سرور فعلاً برای بازیابی رمز هم از حالت login استفاده می‌کند
+                btn = document.getElementById('btn-forgot');
                 if(!data.phone || data.phone.length !== 11) return showAlert('شماره موبایل معتبر (۱۱ رقم) وارد کنید');
             } else {
                 data.phone = toEnglishDigits(document.getElementById('reg-phone').value.trim());
@@ -264,6 +269,7 @@
             }
         }
 
+        // تایید کد (برای ثبت‌نام یا فراموشی رمز)
         async function verifyOtp() {
             const code = toEnglishDigits(document.getElementById('verify-code').value.trim());
             const btn = document.getElementById('btn-verify');
@@ -275,8 +281,9 @@
                 mode: currentOtpMode 
             };
 
-            if (currentOtpMode === 'login') {
-                payload.phone = toEnglishDigits(document.getElementById('otp-phone').value.trim());
+            if (currentOtpMode === 'reset') {
+                payload.phone = toEnglishDigits(document.getElementById('forgot-phone').value.trim());
+                payload.mode = 'login';
             } else {
                 payload = { ...payload, ...tempRegisterData };
                 payload.gift_code = document.getElementById('verify-gift-code').value.trim();
