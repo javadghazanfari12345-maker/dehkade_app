@@ -68,10 +68,21 @@
         .btn:active {
             transform: scale(0.96);
         }
+        .btn-logout {
+            background: #d32f2f;
+            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+            margin-top: 15px;
+        }
         .footer-text {
             margin-top: 20px;
             font-size: 11px;
             color: #999;
+        }
+        #welcome-text {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 16px;
         }
     </style>
 </head>
@@ -81,14 +92,45 @@
         <img src="icon-192.png" alt="دهکده جوجه" class="logo">
         
         <h1>دهکده جوجه</h1>
-        <p>به سوپر اپلیکیشن دهکده جوجه خوش آمدید. زیرساخت ارتباطی با موفقیت برقرار شد.</p>
         
-        <button class="btn" onclick="alert('به زودی بخش ورود و خرید فعال می‌شود!')">ورود به اپلیکیشن</button>
+        <!-- بخش مهمان (قبل از لاگین) -->
+        <div id="guest-view">
+            <p>به سوپر اپلیکیشن دهکده جوجه خوش آمدید. لطفاً وارد شوید.</p>
+            <!-- دکمه زیر به صفحه لاگین هدایت می‌شود -->
+            <button class="btn" onclick="window.location.href='login.html'">ورود به اپلیکیشن</button>
+        </div>
+
+        <!-- بخش کاربر لاگین شده (بعد از لاگین) -->
+        <div id="user-view" style="display: none;">
+            <p id="welcome-text"></p>
+            <button class="btn btn-logout" onclick="logout()">خروج از حساب</button>
+        </div>
         
         <div class="footer-text">نسخه ۱.۰.۰ | PWA</div>
     </div>
 
     <script>
+        // بررسی وضعیت لاگین کاربر هنگام باز شدن صفحه
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('dehkade_token');
+            const userStr = localStorage.getItem('dehkade_user');
+
+            if (token && userStr) {
+                // کاربر لاگین است
+                const user = JSON.parse(userStr);
+                document.getElementById('guest-view').style.display = 'none';
+                document.getElementById('user-view').style.display = 'block';
+                document.getElementById('welcome-text').innerText = `خوش آمدید، ${user.full_name || user.name || 'کاربر عزیز'}`;
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('dehkade_token');
+            localStorage.removeItem('dehkade_user');
+            window.location.reload();
+        }
+
+        // ثبت سرویس ورکر
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('service-worker.js')
