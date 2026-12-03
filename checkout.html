@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ثبت سفارش | دهکده جوجه</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-green: #1a4d2e; --primary-gold: #d4a437; --bg-cream: #faf6ee; --border-color: #eaded2; }
+        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; }
+        body { background-color: var(--bg-cream); margin: 0; padding: 20px; }
+        .app-header { text-align: center; color: var(--primary-green); margin-bottom: 20px; font-weight: 900; font-size: 18px; }
+        .card { background: #fff; border-radius: 15px; padding: 20px; border: 1px solid var(--border-color); margin-bottom: 15px; }
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: #555; }
+        .summary-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; color: var(--primary-green); border-top: 1px dashed var(--border-color); padding-top: 15px; margin-top: 15px; }
+        .btn-submit { width: 100%; background: var(--primary-green); color: var(--primary-gold); border: 1px solid var(--primary-gold); padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer; }
+        .alert { display: none; padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; margin-bottom: 15px; }
+        .alert-error { background: #fdecec; color: #c0392b; }
+        .alert-success { background: #e8f5e9; color: #1a4d2e; }
+    </style>
+</head>
+<body>
+    <div class="app-header">تایید و ثبت سفارش</div>
+    <div id="alertBox" class="alert"></div>
+    
+    <div class="card">
+        <div class="summary-item">
+            <span>محصول:</span>
+            <span id="cName" style="font-weight:bold; color:var(--primary-green);"></span>
+        </div>
+        <div class="summary-item">
+            <span>تعداد:</span>
+            <span id="cQty"></span>
+        </div>
+        <div class="summary-total">
+            <span>مبلغ قابل پرداخت:</span>
+            <span id="cTotal"></span>
+        </div>
+    </div>
+
+    <button class="btn-submit" id="btnSubmit" onclick="submitOrder()">ثبت نهایی سفارش</button>
+
+    <script>
+        const API_BASE_URL = 'https://dehkadejoje.ir/api/v1'; 
+        let productData = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const stored = localStorage.getItem('checkout_product');
+            if (!stored) { window.location.href = 'shop.html'; return; }
+            
+            productData = JSON.parse(stored);
+            document.getElementById('cName').innerText = productData.name;
+            document.getElementById('cQty').innerText = productData.qty;
+            document.getElementById('cTotal').innerHTML = `${Number(productData.price * productData.qty).toLocaleString('fa-IR')} تومان`;
+        });
+
+        async function submitOrder() {
+            const token = localStorage.getItem('dehkade_token');
+            const btn = document.getElementById('btnSubmit');
+            const alertBox = document.getElementById('alertBox');
+            
+            btn.disabled = true; btn.innerText = 'در حال ثبت...';
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/shop/order-create.php`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}` 
+                    },
+                    body: JSON.stringify({
+                        product_id: productData.id,
+                        quantity: productData.qty
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.ok) {
+                    alertBox.className = 'alert alert-success';
+                    alertBox.innerText = 'سفارش با موفقیت ثبت شد!';
+                    alertBox.style.display = 'block';
+                    localStorage.removeItem('checkout_product');
+                    setTimeout(() => { window.location.href = 'orders.html'; }, 2000);
+                } else {
+                    alertBox.className = 'alert alert-error';
+                    alertBox.innerText = result.message || 'خطا در ثبت سفارش';
+                    alertBox.style.display = 'block';
+                    btn.disabled = false; btn.innerText = 'ثبت نهایی سفارش';
+                }
+            } catch (e) {
+                alertBox.className = 'alert alert-error';
+                alertBox.innerText = 'خطای شبکه در ارتباط با سرور.';
+                alertBox.style.display = 'block';
+                btn.disabled = false; btn.innerText = 'ثبت نهایی سفارش';
+            }
+        }
+    </script>
+</body>
+</html>
