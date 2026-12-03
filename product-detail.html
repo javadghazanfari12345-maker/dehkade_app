@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>جزئیات محصول | دهکده جوجه</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-green: #1a4d2e; --dark-green: #133e24; --primary-gold: #d4a437; --bg-cream: #faf6ee; --text-brown: #8a7565; --border-color: #eaded2; }
+        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-cream); margin: 0; padding-bottom: 70px; }
+        
+        .app-header { background-color: var(--primary-green); color: var(--primary-gold); padding: 12px 15px; display: flex; align-items: center; border-bottom: 3px solid var(--primary-gold); position: sticky; top: 0; z-index: 100; }
+        .back-btn { background: none; border: none; color: var(--primary-gold); font-size: 20px; cursor: pointer; margin-left: 15px; }
+        .header-title { font-size: 15px; font-weight: 800; }
+
+        .product-image { width: 100%; height: 250px; object-fit: cover; background: #fff; }
+        .product-content { padding: 20px; background: #fff; border-radius: 20px 20px 0 0; margin-top: -20px; position: relative; }
+        .product-title { color: var(--primary-green); font-size: 18px; font-weight: 900; margin: 0 0 10px 0; }
+        .product-price { font-size: 22px; font-weight: 900; color: var(--primary-gold); margin-bottom: 20px; }
+        .product-price span { font-size: 13px; color: var(--text-brown); font-weight: normal; }
+        .product-desc { font-size: 13px; line-height: 1.8; color: #555; margin-bottom: 20px; }
+        
+        .qty-selector { display: flex; align-items: center; justify-content: space-between; background: var(--bg-cream); padding: 10px 15px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 20px; }
+        .qty-btn { background: var(--primary-green); color: var(--primary-gold); border: none; width: 35px; height: 35px; border-radius: 8px; font-size: 20px; font-weight: bold; cursor: pointer; }
+        .qty-display { font-size: 18px; font-weight: 900; color: var(--primary-green); }
+        
+        .btn-order { width: 100%; background: linear-gradient(135deg, #d4a437 0%, #f0c75e 100%); color: #133e24; border: none; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 10px rgba(212, 164, 55, 0.3); }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <button class="back-btn" onclick="window.history.back()">➔</button>
+        <div class="header-title">جزئیات محصول</div>
+    </header>
+
+    <div id="loader" style="text-align:center; padding:50px; color:var(--primary-gold); font-weight:bold;">در حال دریافت اطلاعات...</div>
+    
+    <div id="productData" style="display:none;">
+        <img id="pImage" src="" class="product-image">
+        <div class="product-content">
+            <h1 id="pName" class="product-title"></h1>
+            <div id="pPrice" class="product-price"></div>
+            <div id="pDesc" class="product-desc"></div>
+            
+            <div class="qty-selector">
+                <button class="qty-btn" onclick="changeQty(1)">+</button>
+                <span class="qty-display" id="qtyDisplay">1</span>
+                <button class="qty-btn" onclick="changeQty(-1)">-</button>
+            </div>
+            
+            <button class="btn-order" onclick="goToCheckout()">ثبت سفارش</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://dehkadejoje.ir/api/v1'; 
+        const BASE_IMAGE_URL = 'https://dehkadejoje.ir/'; 
+        let currentProduct = null;
+        let quantity = 1;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            if (!productId) { window.location.href = 'shop.html'; return; }
+            fetchProductDetail(productId);
+        });
+
+        async function fetchProductDetail(id) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/shop/product_detail.php?id=${id}`);
+                const result = await response.json();
+                
+                if (result.ok && result.product) {
+                    currentProduct = result.product;
+                    renderProduct();
+                } else {
+                    document.getElementById('loader').innerText = 'محصول یافت نشد.';
+                }
+            } catch (e) {
+                document.getElementById('loader').innerText = 'خطا در ارتباط با سرور.';
+            }
+        }
+
+        function renderProduct() {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('productData').style.display = 'block';
+
+            let imgUrl = currentProduct.image_main.startsWith('http') ? currentProduct.image_main : BASE_IMAGE_URL + currentProduct.image_main;
+            document.getElementById('pImage').src = imgUrl;
+            document.getElementById('pName').innerText = currentProduct.name;
+            
+            const price = currentProduct.sale_price || currentProduct.price;
+            document.getElementById('pPrice').innerHTML = `${Number(price).toLocaleString('fa-IR')} <span>تومان</span>`;
+            document.getElementById('pDesc').innerText = currentProduct.short_description || currentProduct.description || 'توضیحات ندارد.';
+        }
+
+        function changeQty(val) {
+            if (quantity + val < 1) return;
+            quantity += val;
+            document.getElementById('qtyDisplay').innerText = quantity;
+        }
+
+        function goToCheckout() {
+            // ذخیره انتخاب کاربر برای صفحه بعدی
+            localStorage.setItem('checkout_product', JSON.stringify({ 
+                id: currentProduct.id, 
+                name: currentProduct.name,
+                price: currentProduct.sale_price || currentProduct.price,
+                qty: quantity,
+                image: currentProduct.image_main
+            }));
+            window.location.href = 'checkout.html';
+        }
+    </script>
+</body>
+</html>
