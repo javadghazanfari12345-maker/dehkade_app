@@ -3,45 +3,293 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>دهکده جوجه | اپلیکیشن</title>
-    <link rel="manifest" href="manifest.json">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>داشبورد من | دهکده جوجه</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; }
-        body {
-            background: linear-gradient(135deg, #133e24 0%, #1a4d2e 100%);
-            display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; margin: 0; padding: 20px;
-        }
-        .app-card {
-            background: #fff; padding: 35px 25px; border-radius: 25px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2); text-align: center;
-            max-width: 400px; width: 100%; border: 2px solid #d4a437;
-        }
-        .logo {
-            width: 140px; height: 140px; object-fit: cover; border-radius: 50%;
-            border: 4px solid #d4a437; box-shadow: 0 5px 15px rgba(212, 164, 55, 0.3);
-            margin-bottom: 20px;
-        }
-        h1 { color: #1a4d2e; margin: 0 0 10px 0; font-size: 24px; font-weight: 900; }
-        p { color: #8a7565; font-size: 14px; line-height: 1.8; margin-bottom: 25px; }
-        .btn {
-            background: linear-gradient(135deg, #d4a437 0%, #f0c75e 100%);
-            color: #133e24; border: none; padding: 14px; font-size: 16px;
-            font-weight: 900; border-radius: 12px; cursor: pointer; width: 100%;
-            box-shadow: 0 4px 15px rgba(212, 164, 55, 0.4); transition: transform 0.2s;
-        }
-        .btn:active { transform: scale(0.96); }
-        .footer-text { margin-top: 20px; font-size: 11px; color: #999; }
+        :root { --primary-green: #1a4d2e; --dark-green: #133e24; --primary-gold: #d4a437; --light-gold: #fcf6ba; --bg-cream: #faf6ee; --text-brown: #8a7565; --border-color: #eaded2; }
+        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-cream); margin: 0; padding-bottom: 70px; }
+
+        .app-header { background-color: var(--primary-green); color: var(--primary-gold); padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--primary-gold); position: sticky; top: 0; z-index: 100; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-logo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary-gold); }
+        .header-title { font-size: 15px; font-weight: 800; }
+        .header-subtitle { font-size: 10px; color: #a0b8a8; }
+        .header-actions { display: flex; gap: 8px; }
+        .action-btn { background: transparent; border: 1px solid var(--primary-gold); color: var(--primary-gold); width: 35px; height: 35px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 16px; cursor: pointer; }
+
+        .acc-content { padding: 15px; }
+        
+        /* بنر هشدار سفارشات در انتظار */
+        .pending-banner { background: linear-gradient(135deg, #fff8e6, #fef3c7); border: 2px solid var(--primary-gold); border-radius: 14px; padding: 16px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 6px 20px rgba(212, 164, 55, 0.15); }
+        .pending-banner h4 { margin: 0 0 4px; font-size: 13px; font-weight: 900; color: #8a6914; }
+        .pending-banner p { margin: 0; font-size: 11px; color: #8a6914; }
+
+        /* کارت خوش‌آمدگویی */
+        .db-hero-lux { position: relative; background: linear-gradient(135deg, var(--dark-green), var(--primary-green)); border-radius: 16px; padding: 22px 20px; color: #fff; text-align: center; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(15,51,32,0.15); border: 1px solid rgba(212,164,55,0.4); }
+        .db-hero-content { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .db-hero-icon { font-size: 32px; margin-bottom: 5px; }
+        .db-hero-lux h1 { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
+        .db-hero-lux p { margin: 0; font-size: 12px; line-height: 1.8; color: #d1d5db; max-width: 300px; }
+        .db-role-badge-lux { margin-top: 5px; padding: 4px 14px; border-radius: 50px; font-size: 11px; font-weight: 700; background: rgba(212, 164, 55, 0.15); border: 1px solid rgba(212, 164, 55, 0.4); color: var(--light-gold); }
+
+        /* تایمر تحویل */
+        .countdown-card { background: #fff; border: 1px solid var(--border-color); border-right: 4px solid var(--primary-gold); border-radius: 16px; padding: 15px; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .timer-title { font-size: 12px; color: var(--text-brown); margin-bottom: 10px; font-weight: 800; }
+        .timer-flex { display: flex; justify-content: center; gap: 8px; }
+        .timer-box { background: #fdfbf9; border: 1px solid var(--border-color); border-radius: 8px; padding: 5px 10px; min-width: 45px; display: flex; flex-direction: column; align-items: center; }
+        .timer-box strong { font-size: 16px; color: var(--primary-green); font-family: Tahoma; }
+        .timer-box span { font-size: 10px; color: var(--text-brown); }
+
+        .db-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .db-card { background: #fff; border: 1px solid var(--border-color); border-radius: 14px; padding: 15px 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: inherit; transition: 0.2s; cursor: pointer; }
+        .db-card-header { margin-bottom: 10px; display: flex; align-items: flex-start; justify-content: flex-start; }
+        .db-card-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: #f7f2ed; border: 1px solid var(--border-color); }
+        .db-card-title { font-size: 11.5px; font-weight: 700; color: var(--text-brown); margin-bottom: 4px; line-height: 1.4; }
+        .db-card-value { font-size: 20px; font-weight: 900; color: var(--primary-green); font-family: 'Segoe UI', Tahoma, sans-serif; direction: ltr; text-align: right; line-height: 1.2; margin: 0; }
+        .db-card-value span { font-size: 11px; font-weight: 600; color: var(--text-brown); font-family: 'Vazirmatn', Tahoma, sans-serif; direction: rtl; display: inline-block; margin-right: 4px; }
+        .db-card-action { margin-top: 12px; font-size: 10.5px; font-weight: 800; color: var(--primary-gold); }
+
+        .db-section-title { font-size: 15px; font-weight: 800; color: var(--primary-green); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .db-section-title a { font-size: 12px; color: var(--primary-gold); text-decoration: none; font-weight: 700; }
+
+        .db-quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 24px; }
+        .db-quick-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 15px 10px; background: #fff; border: 1px solid var(--border-color); border-radius: 12px; text-decoration: none; color: var(--primary-green); font-size: 12px; font-weight: 700; text-align: center; }
+        .db-quick-link .icon { font-size: 22px; }
+
+        .empty-state { text-align: center; padding: 20px; background: #fff; border-radius: 12px; border: 1px dashed var(--border-color); color: var(--text-brown); font-size: 12px; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0 5px 0; border-top: 1px solid var(--border-color); z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-brown); text-decoration: none; font-size: 10px; cursor: pointer; gap: 4px; }
+        .nav-item.active { color: var(--primary-green); font-weight: 800; }
+        .nav-icon { font-size: 20px; }
     </style>
 </head>
 <body>
-    <div class="app-card">
-        <img src="icon-192.png" alt="دهکده جوجه" class="logo">
-        <h1>دهکده جوجه</h1>
-        <p>سوپر اپلیکیشن تخصصی طیور زینتی، تولید و فروش نطفه و جوجه.</p>
-        <button class="btn" onclick="window.location.href='login.html'">ورود به اپلیکیشن</button>
-        <div class="footer-text">نسخه ۱.۰.۰ | PWA</div>
+    <header class="app-header">
+        <div class="header-right">
+            <img src="icon-192.png" alt="لوگو" class="header-logo">
+            <div>
+                <div class="header-title">داشبورد</div>
+                <div class="header-subtitle">مدیریتی</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="action-btn" onclick="window.location.reload()">🔄</button>
+            <button class="action-btn" onclick="logout()">🚪</button>
+        </div>
+    </header>
+
+    <div class="acc-content" id="dashboardContent">
+        <!-- اینجا محتوا به صورت داینامیک لود می‌شود -->
+        <div style="text-align:center; padding:50px; color:var(--primary-gold); font-weight:bold;">در حال دریافت اطلاعات...</div>
     </div>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item active"><div class="nav-icon">🏠</div><span>داشبورد</span></a>
+        <a href="shop.html" class="nav-item"><div class="nav-icon">🛒</div><span>فروشگاه</span></a>
+        <a href="orders.html" class="nav-item"><div class="nav-icon">📦</div><span>سفارشات</span></a>
+        <a href="#" class="nav-item" onclick="alert('صفحه کیف پول به زودی...')"><div class="nav-icon">💳</div><span>کیف پول</span></a>
+        <a href="#" class="nav-item" onclick="alert('صفحه پروفایل به زودی...')"><div class="nav-icon">🗂️</div><span>پنل‌ها</span></a>
+    </nav>
+
+    <script>
+        const API_BASE_URL = 'https://dehkadejoje.ir/api/v1';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('dehkade_token');
+            if (!token) { window.location.href = 'login.html'; return; }
+            loadDashboardData();
+        });
+
+        async function loadDashboardData() {
+            const token = localStorage.getItem('dehkade_token');
+            try {
+                const response = await fetch(`${API_BASE_URL}/customer/dashboard.php`, {
+                    method: 'GET',
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.ok && result.data) {
+                    renderDashboard(result.data);
+                } else {
+                    document.getElementById('dashboardContent').innerHTML = `<div class="empty-state" style="color:red;">خطا در دریافت اطلاعات: ${result.message || 'نامشخص'}</div>`;
+                }
+            } catch (e) {
+                document.getElementById('dashboardContent').innerHTML = '<div class="empty-state" style="color:red;">خطای شبکه در ارتباط با سرور.</div>';
+            }
+        }
+
+        function renderDashboard(data) {
+            const container = document.getElementById('dashboardContent');
+            const user = data.user;
+            const wallet = data.wallet;
+            const summary = data.orders_summary;
+            const farm = data.farm_status;
+            const delivery = data.active_delivery_order;
+
+            // ۱. ساخت بنر در انتظار (اگر سفارش یا تراکنش در انتظار باشه)
+            let pendingBanner = '';
+            if (summary.pending_count > 0 || (data.pending_actions.wallet_transactions && data.pending_actions.wallet_transactions.length > 0)) {
+                pendingBanner = `
+                    <div class="pending-banner">
+                        <div>
+                            <h4>📋 شما درخواست در انتظار بررسی دارید</h4>
+                            <p>جهت پیگیری موارد مالی و سفارشات، لطفاً بررسی کنید.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // ۲. ساخت کارت تایمر (اگر سفارش فعالی وجود داره)
+            let timerCard = '';
+            if (delivery) {
+                timerCard = `
+                    <div class="countdown-card">
+                        <div class="timer-title">⏳ زمان باقی‌مانده تا تحویل (سفارش: ${delivery.order_code})</div>
+                        <div class="timer-flex" id="timer-${delivery.id}" data-target="${delivery.target_timestamp}">
+                            <!-- تایمر توسط جاوااسکریپت پر می‌شود -->
+                        </div>
+                    </div>
+                `;
+            }
+
+            // ۳. وضعیت فارم
+            let farmTitle = 'کارآفرینی و همکاری';
+            let farmValue = 'ثبت درخواست';
+            let farmAction = 'شرایط ←';
+            let farmLink = '#';
+            if (farm.has_farm) {
+                if (farm.status === 'approved') { farmTitle = 'پنل مدیریت فارم'; farmValue = 'فعال'; farmAction = 'ورود ←'; }
+                else if (farm.status === 'pending') { farmTitle = 'درخواست فارم'; farmValue = 'در بررسی'; }
+                else { farmTitle = 'درخواست فارم'; farmValue = 'نیازمند بررسی'; }
+            }
+
+            // ۴. رندر کردن کل HTML
+            container.innerHTML = `
+                ${pendingBanner}
+
+                <div class="db-hero-lux">
+                    <div class="db-hero-content">
+                        <div class="db-hero-icon">🐣</div>
+                        <h1>خوش آمدید، ${user.full_name || 'کاربر'} عزیز</h1>
+                        <p>در پنل کاربری دهکده جوجه می‌توانید سفارشات، کیف پول و اطلاعات خود را مدیریت کنید.</p>
+                        <div class="db-role-badge-lux">نقش: ${user.role === 'admin' ? 'مدیر' : 'مشتری'}</div>
+                    </div>
+                </div>
+
+                ${timerCard}
+
+                <div class="db-grid">
+                    <div class="db-card" onclick="alert('صفحه کیف پول به زودی ساخته می‌شود.')">
+                        <div>
+                            <div class="db-card-header"><div class="db-card-icon">💰</div></div>
+                            <div class="db-card-title">کیف پول</div>
+                            <div class="db-card-value">${Number(wallet.balance).toLocaleString('fa-IR')} <span>تومان</span></div>
+                        </div>
+                        <div class="db-card-action">مدیریت ←</div>
+                    </div>
+
+                    <div class="db-card" style="border: 1.5px solid var(--primary-gold); background: linear-gradient(135deg, #ffffff, #fffdf5);" onclick="alert('باشگاه تضمین به زودی...')">
+                        <div>
+                            <div class="db-card-header"><div class="db-card-icon" style="background: #fff8e6; border-color: #f0ddaa;">🥚</div></div>
+                            <div class="db-card-title" style="color: var(--primary-green); font-weight: 900; font-size: 12.5px;">باشگاه محاسبات تضمین</div>
+                            <div style="font-size: 10.5px; color: #b8860b; margin-top: 6px; font-weight: 800; line-height: 1.5;">اعتبار: ${wallet.warranty_credits} عدد</div>
+                        </div>
+                        <div class="db-card-action" style="color: var(--primary-gold); font-size: 11px; font-weight: 900;">ورود ←</div>
+                    </div>
+
+                    <a href="orders.html" class="db-card">
+                        <div>
+                            <div class="db-card-header"><div class="db-card-icon">📦</div></div>
+                            <div class="db-card-title">سفارشات فعال</div>
+                            <div class="db-card-value">${Number(summary.active_count).toLocaleString('fa-IR')} <span>سفارش</span></div>
+                        </div>
+                        <div class="db-card-action">پیگیری ←</div>
+                    </a>
+
+                    <div class="db-card" onclick="alert('${farmLink}')">
+                        <div>
+                            <div class="db-card-header"><div class="db-card-icon">🌱</div></div>
+                            <div class="db-card-title">${farmTitle}</div>
+                            <div class="db-card-value" style="font-size:13px !important; font-family:'Vazirmatn' !important;">${farmValue}</div>
+                        </div>
+                        <div class="db-card-action" style="color: var(--primary-gold);">${farmAction}</div>
+                    </div>
+                </div>
+
+                <div class="db-section-title">دسترسی سریع</div>
+                <div class="db-quick-links">
+                    <a href="shop.html" class="db-quick-link"><span class="icon">🛒</span><span>ثبت سفارش</span></a>
+                    <a href="#" class="db-quick-link" onclick="alert('به زودی...')"><span class="icon">🎫</span><span>پشتیبانی</span></a>
+                    <a href="#" class="db-quick-link" onclick="alert('به زودی...')"><span class="icon">🎓</span><span>دوره‌های من</span></a>
+                    <a href="#" class="db-quick-link" onclick="alert('به زودی...')"><span class="icon">👤</span><span>پروفایل</span></a>
+                </div>
+
+                <div class="db-section-title">
+                    <span>آخرین سفارشات</span>
+                    <a href="orders.html">مشاهده همه ←</a>
+                </div>
+                ${data.recent_orders.length > 0 ? data.recent_orders.map(o => `
+                    <a href="orders.html" class="db-order-item" style="display:flex; justify-content:space-between; padding:12px; background:#fff; border:1px solid var(--border-color); border-radius:12px; margin-bottom:8px; text-decoration:none; color:inherit;">
+                        <div>
+                            <div style="font-weight:800; color:var(--primary-green); font-family:Tahoma;">${o.order_code}</div>
+                            <div style="font-size:11px; color:#777;">${o.product_name || 'سفارش'}</div>
+                        </div>
+                        <div style="text-align:left;">
+                            <div style="font-size:11px; color:var(--primary-gold);">${o.status}</div>
+                            <div style="font-size:12px; font-weight:800; color:var(--primary-green); font-family:Tahoma;">${Number(o.total_price).toLocaleString('fa-IR')} <span style="font-size:10px; font-family:Vazirmatn;">تومان</span></div>
+                        </div>
+                    </a>
+                `).join('') : '<div class="empty-state">شما هنوز سفارشی ثبت نکرده‌اید.</div>'}
+            `;
+
+            // ۵. شروع تایمر معکوس (اگر وجود دارد)
+            if (delivery) {
+                startTimer(delivery.id, delivery.target_timestamp);
+            }
+        }
+
+        function startTimer(orderId, targetTime) {
+            const timerElement = document.getElementById(`timer-${orderId}`);
+            if (!timerElement) return;
+
+            const target = targetTime * 1000;
+
+            const interval = setInterval(() => {
+                const now = new Date().getTime();
+                const diff = target - now;
+
+                if (diff <= 0) {
+                    clearInterval(interval);
+                    timerElement.innerHTML = '<div style="font-size:14px; font-weight:900; color:#1a4d2e;">🚚 زمان تحویل فرا رسیده است</div>';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                timerElement.innerHTML = `
+                    <div class="timer-box"><strong>${days}</strong><span>روز</span></div>
+                    <div class="timer-box"><strong>${hours}</strong><span>ساعت</span></div>
+                    <div class="timer-box"><strong>${minutes}</strong><span>دقیقه</span></div>
+                    <div class="timer-box"><strong>${seconds}</strong><span>ثانیه</span></div>
+                `;
+            }, 1000);
+        }
+
+        function logout() {
+            localStorage.removeItem('dehkade_token');
+            localStorage.removeItem('dehkade_user');
+            window.location.href = 'login.html';
+        }
+    </script>
 </body>
 </html>
