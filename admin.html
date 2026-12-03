@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>پنل مدیریت | دهکده جوجه</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-green: #1a4d2e; --dark-green: #133e24; --primary-gold: #d4a437; --light-gold: #fcf6ba; --bg-cream: #faf6ee; --text-brown: #8a7565; --border-color: #eaded2; }
+        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-cream); margin: 0; padding-bottom: 70px; }
+
+        /* هدر */
+        .app-header { background-color: var(--primary-green); color: var(--primary-gold); padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--primary-gold); position: sticky; top: 0; z-index: 100; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-logo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary-gold); }
+        .header-title { font-size: 15px; font-weight: 800; }
+        .header-subtitle { font-size: 10px; color: #a0b8a8; }
+        .header-actions { display: flex; gap: 8px; }
+        .action-btn { background: transparent; border: 1px solid var(--primary-gold); color: var(--primary-gold); width: 35px; height: 35px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 16px; cursor: pointer; }
+
+        .acc-content { padding: 15px; }
+
+        /* کارت خوش آمدگویی */
+        .db-hero-lux { position: relative; background: linear-gradient(135deg, var(--dark-green), var(--primary-green)); border-radius: 16px; padding: 20px; color: #fff; text-align: center; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(15,51,32,0.15); border: 1px solid rgba(212,164,55,0.4); }
+        .db-hero-lux h1 { margin: 0 0 5px 0; font-size: 18px; font-weight: 800; color: #fff; }
+        .db-hero-lux p { margin: 0; font-size: 12px; color: #d1d5db; }
+
+        /* شبکه آمار */
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+        .stat-card { background: #fff; border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; text-align: center; }
+        .stat-card.dark { background: var(--primary-green); border-color: var(--primary-gold); }
+        .stat-title { font-size: 11px; color: var(--text-brown); margin-bottom: 5px; }
+        .stat-card.dark .stat-title { color: #a0b8a8; }
+        .stat-value { font-size: 16px; font-weight: 900; color: var(--primary-green); font-family: Tahoma; direction: ltr; }
+        .stat-card.dark .stat-value { color: var(--primary-gold); }
+
+        /* لیست‌های در انتظار */
+        .section-title { font-size: 15px; font-weight: 800; color: var(--primary-green); margin: 20px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+        .section-title a { font-size: 12px; color: var(--primary-gold); text-decoration: none; font-weight: 700; }
+
+        .list-item { background: #fff; border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .list-item-info h4 { margin: 0 0 4px 0; font-size: 13px; font-weight: 800; color: var(--primary-green); }
+        .list-item-info span { font-size: 11px; color: var(--text-brown); }
+        .list-item-action { font-size: 11px; font-weight: 800; color: var(--primary-gold); background: rgba(212,164,55,0.1); padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+
+        /* منوی پایین */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0 5px 0; border-top: 1px solid var(--border-color); z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-brown); text-decoration: none; font-size: 10px; cursor: pointer; gap: 4px; }
+        .nav-item.active { color: var(--primary-green); font-weight: 800; }
+        .nav-icon { font-size: 20px; }
+
+        .empty-state { text-align: center; padding: 20px; background: #fff; border-radius: 12px; border: 1px dashed var(--border-color); color: var(--text-brown); font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-right">
+            <img src="icon-192.png" alt="لوگو" class="header-logo">
+            <div>
+                <div class="header-title">پنل مدیریت</div>
+                <div class="header-subtitle" id="adminName">در حال دریافت...</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="action-btn" onclick="window.location.reload()">🔄</button>
+            <button class="action-btn" onclick="logout()">🚪</button>
+        </div>
+    </header>
+
+    <div class="acc-content">
+        <div class="db-hero-lux">
+            <h1>مدیریت کل سیستم</h1>
+            <p>نظارت بر آمار فروش، تراکنش‌ها و وضعیت سفارشات</p>
+        </div>
+
+        <!-- آمار کلی -->
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card dark">
+                <div class="stat-title">کل فروش (GMV)</div>
+                <div class="stat-value" id="totalGmv">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">کمیسیون سایت</div>
+                <div class="stat-value" id="totalCommission">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">وجوه امانی (Escrow)</div>
+                <div class="stat-value" id="totalEscrow">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">تسویه شده با فارم‌ها</div>
+                <div class="stat-value" id="totalSettled">0</div>
+            </div>
+        </div>
+
+        <!-- لیست پرداخت‌های در انتظار -->
+        <div class="section-title">
+            <span>💳 پرداخت‌های در انتظار تایید</span>
+            <a href="#">مشاهده همه ←</a>
+        </div>
+        <div id="pendingPayments">
+            <div class="empty-state">در حال دریافت...</div>
+        </div>
+
+        <!-- لیست سفارشات در انتظار تخصیص -->
+        <div class="section-title">
+            <span>📦 سفارشات در انتظار تخصیص</span>
+            <a href="#">مشاهده همه ←</a>
+        </div>
+        <div id="pendingAssignments">
+            <div class="empty-state">در حال دریافت...</div>
+        </div>
+
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="admin.html" class="nav-item active"><div class="nav-icon">📊</div><span>داشبورد</span></a>
+        <a href="#" class="nav-item" onclick="alert('مدیریت کاربران به زودی...')"><div class="nav-icon">👥</div><span>کاربران</span></a>
+        <a href="#" class="nav-item" onclick="alert('مدیریت فارم‌ها به زودی...')"><div class="nav-icon">🏡</div><span>فارم‌ها</span></a>
+        <a href="#" class="nav-item" onclick="alert('تسویه‌ها به زودی...')"><div class="nav-icon">💵</div><span>تسویه‌ها</span></a>
+        <a href="dashboard.html" class="nav-item"><div class="nav-icon">👤</div><span>پنل من</span></a>
+    </nav>
+
+    <script>
+        const API_BASE_URL = 'https://dehkadejoje.ir/api/v1';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('dehkade_token');
+            const userStr = localStorage.getItem('dehkade_user');
+            
+            if (!token || !userStr) { window.location.href = 'login.html'; return; }
+            
+            const user = JSON.parse(userStr);
+            if (user.role !== 'admin') { 
+                alert('شما دسترسی به پنل مدیریت ندارید.');
+                window.location.href = 'dashboard.html'; 
+                return; 
+            }
+
+            loadAdminData();
+        });
+
+        async function loadAdminData() {
+            const token = localStorage.getItem('dehkade_token');
+            try {
+                const response = await fetch(`${API_BASE_URL}/admin/dashboard.php`, {
+                    method: 'GET',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/json' }
+                });
+                
+                const result = await response.json();
+                
+                if (result.ok && result.data) {
+                    renderData(result.data);
+                } else {
+                    alert(result.message || 'خطا در دریافت اطلاعات');
+                }
+            } catch (e) {
+                console.error(e);
+                alert('خطای شبکه در ارتباط با سرور');
+            }
+        }
+
+        function renderData(data) {
+            // ۱. اطلاعات ادمین
+            document.getElementById('adminName').innerText = data.admin_name;
+
+            // ۲. آمار مالی
+            document.getElementById('totalGmv').innerHTML = Number(data.stats.total_gmv).toLocaleString('fa-IR') + ' <span style="font-size:10px; font-family:Vazirmatn;">تومان</span>';
+            document.getElementById('totalCommission').innerHTML = Number(data.stats.total_commission).toLocaleString('fa-IR') + ' <span style="font-size:10px; font-family:Vazirmatn;">تومان</span>';
+            document.getElementById('totalEscrow').innerHTML = Number(data.stats.total_escrow).toLocaleString('fa-IR') + ' <span style="font-size:10px; font-family:Vazirmatn;">تومان</span>';
+            document.getElementById('totalSettled').innerHTML = Number(data.stats.total_settled).toLocaleString('fa-IR') + ' <span style="font-size:10px; font-family:Vazirmatn;">تومان</span>';
+
+            // ۳. پرداخت‌های در انتظار
+            const payContainer = document.getElementById('pendingPayments');
+            if (data.pending_lists.payments && data.pending_lists.payments.length > 0) {
+                payContainer.innerHTML = data.pending_lists.payments.map(p => `
+                    <div class="list-item">
+                        <div class="list-item-info">
+                            <h4>${p.customer_name}</h4>
+                            <span>کد پیگیری: ${p.payment_code}</span>
+                        </div>
+                        <div style="text-align:left;">
+                            <div style="font-size:12px; font-weight:900; color:var(--primary-green); font-family:Tahoma;">${Number(p.amount).toLocaleString('fa-IR')} تومان</div>
+                            <div class="list-item-action" onclick="alert('صفحه تایید به زودی...')">بررسی</div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                payContainer.innerHTML = '<div class="empty-state">هیچ پرداختی در انتظار تایید نیست.</div>';
+            }
+
+            // ۴. سفارشات در انتظار تخصیص
+            const assignContainer = document.getElementById('pendingAssignments');
+            if (data.pending_lists.assignments && data.pending_lists.assignments.length > 0) {
+                assignContainer.innerHTML = data.pending_lists.assignments.map(o => `
+                    <div class="list-item">
+                        <div class="list-item-info">
+                            <h4>${o.order_code}</h4>
+                            <span>${o.customer_name} | ${o.product_name}</span>
+                        </div>
+                        <div style="text-align:left;">
+                            <div style="font-size:12px; font-weight:900; color:var(--primary-green); font-family:Tahoma;">${Number(o.final_price).toLocaleString('fa-IR')} تومان</div>
+                            <div class="list-item-action" onclick="alert('صفحه تخصیص به زودی...')">تخصیص</div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                assignContainer.innerHTML = '<div class="empty-state">هیچ سفارشی در انتظار تخصیص نیست.</div>';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('dehkade_token');
+            localStorage.removeItem('dehkade_user');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+      </html>
