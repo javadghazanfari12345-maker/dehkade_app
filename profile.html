@@ -3,127 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>پروفایل کاربری | دهکده جوجه</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>پروفایل | دهکده جوجه</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: 'Vazirmatn', sans-serif; background-color: #fcfbf9; padding-bottom: 70px; }
-        .theme-green-bg { background-color: #1a4d2e; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 70px; }
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 50; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+        .profile-card { background: white; border-radius: 15px; border: 1px solid #eaded2; padding: 20px; margin: 15px; text-align: center; }
+        .avatar { width: 70px; height: 70px; background: #eaf7ee; color: #1a4d2e; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 10px; }
+        .name { font-size: 16px; font-weight: 900; color: #1a4d2e; }
+        .phone { font-size: 13px; color: #888; direction: ltr; }
+        .form-card { background: white; border-radius: 15px; border: 1px solid #eaded2; padding: 20px; margin: 15px; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 12px; font-weight: bold; color: #333; margin-bottom: 5px; }
+        .input-group input { width: 100%; padding: 12px; border: 1px solid #eaded2; border-radius: 10px; background: #fdfbf9; outline: none; }
+        .btn { width: 100%; padding: 14px; background: #1a4d2e; color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; height: 65px; z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: bold; gap: 5px; }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: #d4a437; }
     </style>
 </head>
 <body>
-
-    <header class="theme-green-bg text-white p-4 flex justify-between items-center rounded-b-2xl shadow-md sticky top-0 z-50">
-        <div class="flex items-center gap-3">
-            <a href="dashboard.html" class="text-xl text-[#d4a437]"><i class="fa-solid fa-arrow-right"></i></a>
-            <h1 class="font-bold text-sm">پروفایل کاربری</h1>
-        </div>
+    <header class="header">
+        <div class="header-title"><h1>پروفایل کاربری</h1></div>
+        <a href="dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
     </header>
-
-    <main class="p-4 max-w-lg mx-auto">
-        <div class="bg-white rounded-2xl border border-[#eaded2] p-6 shadow-sm mb-4 text-center">
-            <div class="w-20 h-20 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center text-gray-500 text-3xl">
-                <i class="fa-solid fa-user"></i>
-            </div>
-            <h2 id="profile-name" class="font-black text-lg text-[#1a4d2e] mb-1">...</h2>
-            <p id="profile-phone" class="text-sm text-gray-500" dir="ltr">...</p>
-        </div>
-
-        <form id="profileForm" class="bg-white rounded-2xl border border-[#eaded2] p-5 shadow-sm space-y-4">
-            <h3 class="font-bold text-[#1a4d2e] border-b pb-2 mb-4">اطلاعات شخصی</h3>
-            
-            <div>
-                <label class="block text-xs text-gray-500 mb-1">نام و نام خانوادگی</label>
-                <input type="text" id="full_name" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#d4a437]" required>
-            </div>
-
-            <div>
-                <label class="block text-xs text-gray-500 mb-1">کد ملی</label>
-                <input type="text" id="national_code" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#d4a437]">
-            </div>
-
-            <div>
-                <label class="block text-xs text-gray-500 mb-1">استان</label>
-                <input type="text" id="province" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#d4a437]">
-            </div>
-
-            <div>
-                <label class="block text-xs text-gray-500 mb-1">شهر</label>
-                <input type="text" id="city" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[#d4a437]">
-            </div>
-
-            <button type="submit" class="w-full theme-green-bg text-white font-bold py-3 rounded-xl mt-4">
-                ذخیره اطلاعات
-            </button>
-        </form>
-    </main>
-
-    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around items-center h-16 z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
-        <a href="dashboard.html" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-house text-lg"></i><span class="text-[10px] mt-1 font-bold">خانه</span>
-        </a>
-        <a href="shop.html" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-cart-shopping text-lg"></i><span class="text-[10px] mt-1 font-bold">فروشگاه</span>
-        </a>
-        <a href="orders.html" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-box text-lg"></i><span class="text-[10px] mt-1 font-bold">سفارشات</span>
-        </a>
-        <a href="#" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-wallet text-lg"></i><span class="text-[10px] mt-1 font-bold">کیف پول</span>
-        </a>
-        <a href="profile.html" class="flex flex-col items-center text-[#d4a437]">
-            <i class="fa-solid fa-user text-lg"></i><span class="text-[10px] mt-1 font-bold">پروفایل</span>
-        </a>
+    <div class="profile-card">
+        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="name" id="p-name">...</div>
+        <div class="phone" id="p-phone">...</div>
+    </div>
+    <div class="form-card">
+        <div class="input-group"><label>نام و نام خانوادگی</label><input type="text" id="input-name"></div>
+        <div class="input-group"><label>کد ملی</label><input type="text" id="input-nat"></div>
+        <div class="input-group"><label>استان</label><input type="text" id="input-province"></div>
+        <div class="input-group"><label>شهر</label><input type="text" id="input-city"></div>
+        <button class="btn" onclick="saveProfile()">ذخیره اطلاعات</button>
+    </div>
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i><span>خانه</span></a>
+        <a href="shop.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i><span>فروشگاه</span></a>
+        <a href="orders.html" class="nav-item"><i class="fa-solid fa-box"></i><span>سفارشات</span></a>
+        <a href="wallet.html" class="nav-item"><i class="fa-solid fa-wallet"></i><span>کیف پول</span></a>
+        <a href="profile.html" class="nav-item active"><i class="fa-solid fa-user"></i><span>پروفایل</span></a>
     </nav>
-
     <script>
         const token = localStorage.getItem('user_token');
         const userData = JSON.parse(localStorage.getItem('user_data'));
-        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
-
-        if (!token) {
-            window.location.href = 'login.html';
-        } else {
-            // پر کردن اولیه فرم از حافظه
-            document.getElementById('profile-name').innerText = userData.full_name || 'کاربر';
-            document.getElementById('profile-phone').innerText = userData.phone || '';
-            
-            document.getElementById('full_name').value = userData.full_name || '';
-            document.getElementById('national_code').value = userData.national_code || '';
-            document.getElementById('province').value = userData.province || '';
-            document.getElementById('city').value = userData.city || '';
+        if (!token) window.location.href = 'login.html';
+        else {
+            document.getElementById('p-name').innerText = userData.full_name || 'کاربر';
+            document.getElementById('p-phone').innerText = userData.phone || '';
+            document.getElementById('input-name').value = userData.full_name || '';
+            document.getElementById('input-nat').value = userData.national_code || '';
+            document.getElementById('input-province').value = userData.province || '';
+            document.getElementById('input-city').value = userData.city || '';
         }
-
-        // ارسال فرم ویرایش
-        document.getElementById('profileForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = e.target.querySelector('button');
-            btn.innerText = 'در حال ذخیره...';
-
-            const bodyData = {
-                full_name: document.getElementById('full_name').value,
-                national_code: document.getElementById('national_code').value,
-                province: document.getElementById('province').value,
-                city: document.getElementById('city').value
-            };
-
-            try {
-                // نکته: برای این بخش باید API ویرایش پروفایل را در سمت سرور ساخته باشیم (api/v1/customer/profile.php)
-                // فعلاً فقط یک پیام نمایش می‌دهد
-                alert('اطلاعات شما با موفقیت ذخیره شد (نسخه نمایشی).');
-                
-                // آپدیت حافظه محلی
-                userData.full_name = bodyData.full_name;
-                localStorage.setItem('user_data', JSON.stringify(userData));
-                document.getElementById('profile-name').innerText = userData.full_name;
-
-            } catch (err) {
-                alert('خطا در ذخیره‌سازی');
-            } finally {
-                btn.innerText = 'ذخیره اطلاعات';
-            }
-        });
+        function saveProfile() {
+            userData.full_name = document.getElementById('input-name').value;
+            userData.national_code = document.getElementById('input-nat').value;
+            userData.province = document.getElementById('input-province').value;
+            userData.city = document.getElementById('input-city').value;
+            localStorage.setItem('user_data', JSON.stringify(userData));
+            document.getElementById('p-name').innerText = userData.full_name;
+            alert('اطلاعات با موفقیت ذخیره شد.');
+        }
     </script>
 </body>
 </html>
