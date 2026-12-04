@@ -4,103 +4,90 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>جزئیات محصول | دهکده جوجه</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: 'Vazirmatn', sans-serif; background-color: #fcfbf9; padding-bottom: 20px; }
-        .theme-green-bg { background-color: #1a4d2e; }
-        .theme-gold-bg { background-color: #d4a437; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 80px; }
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 50; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+        .main-img { width: 100%; height: 250px; object-fit: cover; border-bottom: 3px solid #d4a437; }
+        .content { padding: 20px; }
+        .title { font-size: 18px; font-weight: 900; color: #1a4d2e; margin-bottom: 10px; }
+        .tags { display: flex; gap: 8px; margin-bottom: 15px; }
+        .tag { background: #eaf7ee; color: #1a4d2e; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+        .desc { font-size: 13px; color: #555; line-height: 1.8; margin-bottom: 20px; }
+        .features-title { font-size: 14px; font-weight: 900; color: #1a4d2e; margin-bottom: 10px; }
+        .features-list { list-style: disc; padding-right: 20px; font-size: 12px; color: #666; margin-bottom: 20px; }
+        .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; padding: 15px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+        .price-label { font-size: 11px; color: #888; }
+        .price-value { font-size: 18px; font-weight: 900; color: #1a4d2e; }
+        .btn { background: #1a4d2e; color: white; padding: 12px 25px; border-radius: 10px; font-size: 14px; font-weight: bold; border: none; cursor: pointer; }
     </style>
 </head>
 <body>
-
-    <header class="bg-white p-4 flex justify-between items-center border-b border-gray-200 sticky top-0 z-50">
-        <a href="shop.html" class="text-xl text-gray-600"><i class="fa-solid fa-arrow-right"></i></a>
-        <h1 class="font-bold text-sm text-[#1a4d2e]">جزئیات محصول</h1>
-        <div class="w-6"></div>
+    <header class="header">
+        <div class="header-title"><h1>جزئیات محصول</h1></div>
+        <a href="shop.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
     </header>
-
-    <main class="max-w-lg mx-auto bg-white min-h-screen pb-24" id="product-container">
-        <div class="text-center py-20 text-gray-500">در حال دریافت اطلاعات...</div>
-    </main>
-
-    <!-- نوار خرید پایین صفحه -->
-    <div id="bottom-bar" class="fixed bottom-0 w-full bg-white border-t border-gray-200 p-4 hidden z-50">
-        <div class="max-w-lg mx-auto flex gap-4 items-center">
-            <div class="flex-1">
-                <p class="text-xs text-gray-500">قیمت نهایی</p>
-                <p id="product-price" class="font-black text-[#1a4d2e] text-lg">0 تومان</p>
-            </div>
-            <button onclick="orderNow()" id="btn-order" class="theme-green-bg text-white px-8 py-3 rounded-xl font-bold shadow-lg flex-1">
-                ثبت سفارش
-            </button>
+    <div id="product-content" style="text-align:center; padding:50px; color:#888;">در حال دریافت...</div>
+    <div class="bottom-bar" id="bottom-bar" style="display:none;">
+        <div>
+            <div class="price-label">قیمت نهایی</div>
+            <div class="price-value" id="product-price">0 تومان</div>
         </div>
+        <button class="btn" onclick="orderNow()">ثبت سفارش</button>
     </div>
-
     <script>
         const token = localStorage.getItem('user_token');
         const API_BASE = 'https://dehkadejoje.ir/api/v1/';
-        const urlParams = new URLSearchParams(window.location.search);
-        const slug = urlParams.get('slug');
+        const slug = new URLSearchParams(window.location.search).get('slug');
         let currentProductId = null;
-
-        async function fetchProductDetail() {
-            if (!slug) { window.location.href = 'shop.html'; return; }
-            
+        if (!token) window.location.href = 'login.html';
+        else if (!slug) window.location.href = 'shop.html';
+        else fetchDetail();
+        
+        async function fetchDetail() {
+            const container = document.getElementById('product-content');
             try {
-                const response = await fetch(`${API_BASE}shop/product_detail.php?slug=${slug}`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const data = await response.json();
-
+                const res = await fetch(API_BASE + 'shop/product_detail.php?slug=' + slug, { headers: { 'Authorization': 'Bearer ' + token } });
+                const data = await res.json();
                 if (data.ok) {
                     const p = data.product;
                     currentProductId = p.id;
                     const price = p.sale_price ? p.sale_price : p.price;
+                    const imgUrl = p.image_main && p.image_main !== 'assets/logo.jpg' ? p.image_main : 'icon-192.png';
                     
-                    const container = document.getElementById('product-container');
+                    let featuresHtml = '';
+                    if (p.features && p.features.length > 0) {
+                        featuresHtml = `<div class="features-title">ویژگی‌ها:</div><ul class="features-list">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>`;
+                    }
+                    
                     container.innerHTML = `
-                        <img src="${p.image_main}" class="w-full h-64 object-cover">
-                        <div class="p-5">
-                            <h1 class="text-lg font-black text-[#1a4d2e] mb-2">${p.name}</h1>
-                            <div class="flex gap-2 mb-4">
-                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-md font-bold">${p.category}</span>
-                                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-md font-bold">${p.unit}</span>
+                        <img src="${imgUrl}" class="main-img" onerror="this.src='icon-192.png'">
+                        <div class="content">
+                            <h1 class="title">${p.name}</h1>
+                            <div class="tags">
+                                <span class="tag">${p.category}</span>
+                                <span class="tag">${p.unit}</span>
                             </div>
-                            
-                            <p class="text-sm text-gray-600 leading-relaxed mb-6">${p.description || p.short_description || 'بدون توضیحات'}</p>
-                            
-                            ${p.features && p.features.length > 0 ? `
-                                <div class="mb-6">
-                                    <h3 class="font-bold text-sm mb-2 text-[#1a4d2e]">ویژگی‌ها:</h3>
-                                    <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
-                                        ${p.features.map(f => `<li>${f}</li>`).join('')}
-                                    </ul>
-                                </div>
-                            ` : ''}
+                            <p class="desc">${p.description || p.short_description || 'بدون توضیحات'}</p>
+                            ${featuresHtml}
                         </div>
                     `;
-
-                    document.getElementById('product-price').innerText = `${Number(price).toLocaleString()} تومان`;
-                    document.getElementById('bottom-bar').classList.remove('hidden');
+                    document.getElementById('product-price').innerText = Number(price).toLocaleString() + ' تومان';
+                    document.getElementById('bottom-bar').style.display = 'flex';
                 } else {
-                    document.getElementById('product-container').innerHTML = `<div class="text-center py-20 text-red-500">${data.message}</div>`;
+                    container.innerHTML = `<div style="color:#c0392b;">${data.message}</div>`;
                 }
             } catch (err) {
-                console.error(err);
+                container.innerHTML = '<div style="color:#c0392b;">خطا در ارتباط با سرور.</div>';
             }
         }
-
-        async function orderNow() {
-            // این بخش بعداً به صفحه ثبت سفارش (Checkout) وصل می‌شود
-            alert('برای ثبت سفارش، لطفاً در نسخه نهایی از سبد خرید استفاده کنید.');
-            // انتقال به صفحه checkout.html با آیدی محصول
-            window.location.href = `checkout.html?id=${currentProductId}`;
+        function orderNow() {
+            alert('برای ثبت سفارش، بخش سبد خرید در حال توسعه است.');
         }
-
-        if (!token) window.location.href = 'login.html';
-        else fetchProductDetail();
     </script>
 </body>
 </html>
