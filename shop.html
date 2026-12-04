@@ -6,76 +6,48 @@
     <title>فروشگاه | دهکده جوجه</title>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { 
-            --primary-green: #1a4d2e; 
-            --dark-green: #133e24; 
-            --primary-gold: #d4a437; 
-            --bg-cream: #faf6ee; 
-            --text-brown: #8a7565; 
-            --border-color: #eaded2; 
-        }
+        :root { --primary-green: #1a4d2e; --dark-green: #133e24; --primary-gold: #d4a437; --bg-cream: #faf6ee; --text-brown: #8a7565; --border-color: #eaded2; }
         * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background-color: var(--bg-cream); margin: 0; padding-bottom: 70px; }
-
-        /* هدر بالای صفحه */
         .app-header { background-color: var(--primary-green); color: var(--primary-gold); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--primary-gold); position: sticky; top: 0; z-index: 100; }
         .header-title { font-size: 16px; font-weight: 900; }
         .header-logo { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--primary-gold); }
-
-        /* بنر بالای فروشگاه */
         .shop-hero { background: linear-gradient(135deg, var(--dark-green), var(--primary-green)); border-radius: 15px; padding: 20px; color: #fff; text-align: center; margin: 15px; border: 1px solid var(--primary-gold); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .shop-hero h2 { color: var(--primary-gold); margin: 0 0 10px 0; font-size: 16px; font-weight: 900; }
         .shop-hero p { margin: 0; font-size: 12px; color: #d1d5db; line-height: 1.6; }
-
-        /* شبکه محصولات */
         .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; padding: 0 15px 20px; }
         .product-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border-color); display: flex; flex-direction: column; position: relative; cursor: pointer; transition: transform 0.2s; }
         .product-card:active { transform: scale(0.97); }
         .product-image { width: 100%; height: 160px; object-fit: cover; background-color: #eee; }
-        
-        /* نشان تخفیف */
         .sale-badge { position: absolute; top: 10px; right: 10px; background: #c0392b; color: white; font-size: 10px; padding: 3px 8px; border-radius: 6px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
-
         .product-info { padding: 12px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
         .product-name { font-size: 13px; font-weight: 800; color: var(--primary-green); margin: 0 0 8px 0; line-height: 1.4; }
-        
         .price-container { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
         .old-price { text-decoration: line-through; color: #999; font-size: 11px; }
         .product-price { font-size: 15px; font-weight: 900; color: var(--primary-gold); }
         .product-price span { font-size: 11px; color: var(--text-brown); font-weight: normal; }
-        
         .btn-buy { background: var(--primary-green); color: var(--primary-gold); border: 1px solid var(--primary-gold); padding: 8px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; width: 100%; text-align: center; }
-
-        /* منوی پایین */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0 5px 0; border-top: 1px solid var(--border-color); z-index: 100; }
         .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-brown); text-decoration: none; font-size: 10px; cursor: pointer; gap: 4px; }
         .nav-item.active { color: var(--primary-green); font-weight: 800; }
         .nav-icon { font-size: 20px; }
-
-        /* حالت لودینگ و خطا */
-        .loading-state { grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--primary-gold); font-weight: bold; }
-        .error-state { grid-column: 1 / -1; text-align: center; padding: 30px; color: #c0392b; font-weight: bold; }
+        .loading-state, .error-state { grid-column: 1 / -1; text-align: center; padding: 30px; font-weight: bold; }
+        .loading-state { color: var(--primary-gold); }
+        .error-state { color: #c0392b; }
     </style>
 </head>
 <body>
-    <!-- هدر -->
     <header class="app-header">
         <div class="header-title">فروشگاه دهکده جوجه</div>
         <img src="icon-192.png" alt="لوگو" class="header-logo">
     </header>
-
-    <!-- بنر معرفی -->
     <div class="shop-hero">
         <h2>🐣 فروشگاه تخصصی طیور زینتی</h2>
         <p>تولید تخصصی نژاد ابریشمی اصیل – تخم نطفه‌دار، جوجه و طیرور زینتی</p>
     </div>
-
-    <!-- محصولات -->
     <div id="productsContainer" class="products-grid">
         <div class="loading-state">در حال دریافت محصولات...</div>
     </div>
-
-    <!-- منوی پایین -->
     <nav class="bottom-nav">
         <a href="dashboard.html" class="nav-item"><div class="nav-icon">🏠</div><span>داشبورد</span></a>
         <a href="shop.html" class="nav-item active"><div class="nav-icon">🛒</div><span>فروشگاه</span></a>
@@ -83,17 +55,12 @@
         <a href="#" class="nav-item" onclick="alert('صفحه کیف پول به زودی...')"><div class="nav-icon">💳</div><span>کیف پول</span></a>
         <a href="#" class="nav-item" onclick="alert('صفحه پروفایل به زودی...')"><div class="nav-icon">👤</div><span>پروفایل</span></a>
     </nav>
-
     <script>
         const API_BASE_URL = 'https://dehkadejoje.ir/api/v1'; 
         const BASE_IMAGE_URL = 'https://dehkadejoje.ir/'; 
 
         document.addEventListener('DOMContentLoaded', () => {
-            // بررسی لاگین بودن کاربر
-            if (!localStorage.getItem('dehkade_token')) { 
-                window.location.href = 'login.html'; 
-                return; 
-            }
+            if (!localStorage.getItem('dehkade_token')) { window.location.href = 'login.html'; return; }
             fetchProducts();
         });
 
@@ -102,14 +69,9 @@
             try {
                 const response = await fetch(`${API_BASE_URL}/shop/products.php?limit=50`);
                 const result = await response.json();
-                
-                if (result.ok && result.products.length > 0) { 
-                    renderProducts(result.products); 
-                } else if (result.ok && result.products.length === 0) {
-                    container.innerHTML = '<div class="loading-state">هیچ محصولی یافت نشد.</div>';
-                } else { 
-                    container.innerHTML = '<div class="error-state">خطا در دریافت اطلاعات محصولات.</div>'; 
-                }
+                if (result.ok && result.products.length > 0) renderProducts(result.products); 
+                else if (result.ok && result.products.length === 0) container.innerHTML = '<div class="loading-state">هیچ محصولی یافت نشد.</div>';
+                else container.innerHTML = '<div class="error-state">خطا در دریافت اطلاعات محصولات.</div>'; 
             } catch (error) {
                 container.innerHTML = '<div class="error-state">خطا در ارتباط با سرور. اینترنت خود را بررسی کنید.</div>';
             }
@@ -118,21 +80,14 @@
         function renderProducts(products) {
             const container = document.getElementById('productsContainer');
             container.innerHTML = '';
-            
             products.forEach(product => {
                 let imageUrl = product.image_main.startsWith('http') ? product.image_main : BASE_IMAGE_URL + product.image_main;
                 const mainPrice = formatPrice(product.price);
                 const hasSale = product.sale_price !== null;
                 const salePrice = hasSale ? formatPrice(product.sale_price) : null;
-
                 const card = document.createElement('div');
                 card.className = 'product-card';
-                
-                // کلیک روی محصول، کاربر را به صفحه جزئیات می‌برد
-                card.onclick = () => {
-                    window.location.href = `product-detail.html?id=${product.id}`;
-                };
-
+                card.onclick = () => { window.location.href = `product-detail.html?id=${product.id}`; };
                 card.innerHTML = `
                     ${hasSale ? `<div class="sale-badge">تخفیف</div>` : ''}
                     <img src="${imageUrl}" alt="${product.name}" class="product-image" onerror="this.src='icon-192.png'">
@@ -150,11 +105,7 @@
                 container.appendChild(card);
             });
         }
-
-        // فرمت اعداد به فارسی
-        function formatPrice(price) { 
-            return Number(price).toLocaleString('fa-IR'); 
-        }
+        function formatPrice(price) { return Number(price).toLocaleString('fa-IR'); }
     </script>
 </body>
 </html>
