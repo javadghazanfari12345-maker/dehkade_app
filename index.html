@@ -3,51 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>دهکده جوجه | سوپر اپلیکیشن</title>
+    <title>دهکده جوجه</title>
     <link rel="manifest" href="manifest.json">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
-        :root { --primary-green: #133e24; --primary-gold: #d4a437; }
-        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; }
-        body {
-            background: linear-gradient(135deg, var(--primary-green) 0%, #1a4d2e 100%);
-            display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; margin: 0; padding: 20px;
-        }
-        .app-card {
-            background: #fff; padding: 35px 25px; border-radius: 25px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2); text-align: center;
-            max-width: 400px; width: 100%; border: 2px solid var(--primary-gold);
-        }
-        .logo {
-            width: 140px; height: 140px; object-fit: cover; border-radius: 50%;
-            border: 4px solid var(--primary-gold); box-shadow: 0 5px 15px rgba(212, 164, 55, 0.3);
-            margin-bottom: 20px; background-color: #faf6ee;
-        }
-        h1 { color: var(--primary-green); margin: 0 0 10px 0; font-size: 22px; font-weight: 900; }
-        p { color: #555; font-size: 14px; line-height: 1.8; margin-bottom: 25px; font-weight: 700; }
-        .btn {
-            background: linear-gradient(135deg, var(--primary-gold) 0%, #f0c75e 100%);
-            color: var(--primary-green); border: none; padding: 14px; font-size: 16px;
-            font-weight: 900; border-radius: 12px; cursor: pointer; width: 100%;
-            box-shadow: 0 4px 15px rgba(212, 164, 55, 0.4); transition: transform 0.2s;
-        }
-        .btn:active { transform: scale(0.96); }
-        .footer-text { margin-top: 20px; font-size: 11px; color: #999; }
+        body { font-family: 'Vazirmatn', sans-serif; background-color: #fcfbf9; }
+        .theme-green { background-color: #1a4d2e; }
+        .theme-gold { background-color: #d4a437; }
+        .text-theme-green { color: #1a4d2e; }
+        .text-theme-gold { color: #d4a437; }
     </style>
 </head>
-<body>
-    <div class="app-card">
-        <img src="icon-192.png" alt="دهکده جوجه" class="logo">
-        <h1>دهکده جوجه</h1>
-        <p>سوپر اپلیکیشن دهکده جوجه<br>بازار تخصصی طیور زینتی،<br>تولید و فروش تخم نطفه‌دار</p>
-        <button class="btn" onclick="window.location.href='login.html'">ورود به اپلیکیشن</button>
-        <div class="footer-text">نسخه ۱.۰.۰ | PWA</div>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-3xl shadow-xl text-center w-11/12 max-w-sm border border-[#eaded2]">
+        <!-- لوگو -->
+        <img src="icon-512.png" alt="لوگو" class="w-32 h-32 mx-auto mb-6 rounded-full border-4 border-theme-gold object-cover">
+        
+        <h1 class="text-2xl font-black text-theme-gold mb-2">دهکده جوجه</h1>
+        <p class="text-gray-500 text-sm mb-8 leading-relaxed">به سوپر اپلیکیشن دهکده جوجه خوش آمدید. لطفاً وارد شوید.</p>
+        
+        <a href="login.html" class="block w-full theme-gold text-white font-bold py-3 rounded-xl shadow-lg hover:bg-yellow-600 transition duration-300">
+            ورود به اپلیکیشن
+        </a>
+        
+        <div class="mt-6 text-xs text-gray-400">PWA | v1.0.0</div>
     </div>
+
     <script>
-        // اگر کاربر قبلا لاگین کرده، مستقیم برود داشبورد
-        if (localStorage.getItem('dehkade_token')) {
-            window.location.href = 'dashboard.html';
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js');
+            });
         }
     </script>
 </body>
