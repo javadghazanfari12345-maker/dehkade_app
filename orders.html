@@ -4,110 +4,94 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>سفارشات من | دهکده جوجه</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: 'Vazirmatn', sans-serif; background-color: #fcfbf9; padding-bottom: 70px; }
-        .theme-green-bg { background-color: #1a4d2e; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 70px; }
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 50; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+        .orders-container { padding: 15px; display: flex; flex-direction: column; gap: 15px; }
+        .order-card { background: white; border: 1px solid #eaded2; border-radius: 15px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #eaded2; padding-bottom: 10px; margin-bottom: 10px; }
+        .order-code { font-size: 13px; font-weight: 900; color: #1a4d2e; font-family: monospace; direction: ltr; }
+        .order-status { font-size: 11px; padding: 4px 10px; border-radius: 6px; font-weight: bold; }
+        .status-pending { background: #fff8e6; color: #d4a437; }
+        .status-success { background: #eaf7ee; color: #166534; }
+        .status-process { background: #e3f2fd; color: #1565c0; }
+        .status-danger { background: #fdecec; color: #c0392b; }
+        .order-body { display: flex; justify-content: space-between; align-items: center; }
+        .order-product { font-size: 13px; font-weight: bold; color: #333; }
+        .order-qty { font-size: 11px; color: #888; margin-top: 4px; }
+        .order-price { font-size: 14px; font-weight: 900; color: #1a4d2e; text-align: left; }
+        .order-price span { font-size: 10px; font-weight: normal; color: #888; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; height: 65px; z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: bold; gap: 5px; }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: #d4a437; }
     </style>
 </head>
 <body>
-
-    <header class="theme-green-bg text-white p-4 flex justify-between items-center rounded-b-2xl shadow-md sticky top-0 z-50">
-        <div class="flex items-center gap-3">
-            <a href="dashboard.html" class="text-xl text-[#d4a437]"><i class="fa-solid fa-arrow-right"></i></a>
-            <h1 class="font-bold text-sm">سفارش‌های من</h1>
-        </div>
+    <header class="header">
+        <div class="header-title"><h1>سفارش‌های من</h1></div>
+        <a href="dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
     </header>
-
-    <main class="p-4 max-w-lg mx-auto">
-        <div id="orders-list" class="space-y-4">
-            <div class="text-center text-gray-500 py-10">در حال بارگذاری...</div>
-        </div>
-    </main>
-
-    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around items-center h-16 z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
-        <a href="dashboard.html" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-house text-lg"></i><span class="text-[10px] mt-1 font-bold">خانه</span>
-        </a>
-        <a href="shop.html" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-cart-shopping text-lg"></i><span class="text-[10px] mt-1 font-bold">فروشگاه</span>
-        </a>
-        <a href="orders.html" class="flex flex-col items-center text-[#d4a437]">
-            <i class="fa-solid fa-box text-lg"></i><span class="text-[10px] mt-1 font-bold">سفارشات</span>
-        </a>
-        <a href="#" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-wallet text-lg"></i><span class="text-[10px] mt-1 font-bold">کیف پول</span>
-        </a>
-        <a href="#" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-layer-group text-lg"></i><span class="text-[10px] mt-1 font-bold">پنل‌ها</span>
-        </a>
+    <div id="orders-list" class="orders-container">
+        <div style="text-align:center; padding:20px; color:#888;">در حال بارگذاری...</div>
+    </div>
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i><span>خانه</span></a>
+        <a href="shop.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i><span>فروشگاه</span></a>
+        <a href="orders.html" class="nav-item active"><i class="fa-solid fa-box"></i><span>سفارشات</span></a>
+        <a href="wallet.html" class="nav-item"><i class="fa-solid fa-wallet"></i><span>کیف پول</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>پنل‌ها</span></a>
     </nav>
-
     <script>
         const token = localStorage.getItem('user_token');
         const API_BASE = 'https://dehkadejoje.ir/api/v1/';
-
-        const statusLabels = {
-            'pending_payment': { text: 'در انتظار پرداخت', color: 'bg-yellow-100 text-yellow-800' },
-            'pending_review': { text: 'در حال بررسی', color: 'bg-blue-100 text-blue-800' },
-            'confirmed': { text: 'تایید شده', color: 'bg-green-100 text-green-800' },
-            'preparing': { text: 'در حال آماده‌سازی', color: 'bg-blue-100 text-blue-800' },
-            'shipped': { text: 'ارسال شده', color: 'bg-purple-100 text-purple-800' },
-            'delivered': { text: 'تحویل شده', color: 'bg-green-100 text-green-800' },
-            'cancelled': { text: 'لغو شده', color: 'bg-red-100 text-red-800' }
+        const statusMap = {
+            'pending_payment': { label: 'در انتظار پرداخت', class: 'status-pending' },
+            'pending_review': { label: 'در حال بررسی', class: 'status-process' },
+            'confirmed': { label: 'تایید شده', class: 'status-success' },
+            'preparing': { label: 'آماده‌سازی', class: 'status-process' },
+            'shipped': { label: 'ارسال شده', class: 'status-process' },
+            'delivered': { label: 'تحویل شده', class: 'status-success' },
+            'cancelled': { label: 'لغو شده', class: 'status-danger' }
         };
-
-        async function fetchOrders() {
-            try {
-                const response = await fetch(`${API_BASE}shop/order_list.php`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const data = await response.json();
-                
-                const container = document.getElementById('orders-list');
-                container.innerHTML = '';
-
-                if (data.ok && data.orders.length > 0) {
-                    data.orders.forEach(o => {
-                        const st = statusLabels[o.status] || { text: o.status, color: 'bg-gray-100 text-gray-800' };
-                        container.innerHTML += `
-                            <div class="bg-white rounded-2xl border border-[#eaded2] p-4 shadow-sm">
-                                <div class="flex justify-between items-center border-b border-dashed border-gray-200 pb-3 mb-3">
-                                    <span class="font-bold text-sm text-[#1a4d2e]" dir="ltr">${o.order_code}</span>
-                                    <span class="${st.color} text-xs px-2 py-1 rounded-md font-bold">${st.text}</span>
-                                </div>
-                                <div class="flex justify-between items-center">
-                                    <div>
-                                        <h4 class="font-bold text-sm text-gray-800">${o.product_name}</h4>
-                                        <p class="text-xs text-gray-500 mt-1">تعداد: ${o.quantity} ${o.unit}</p>
-                                    </div>
-                                    <div class="text-left">
-                                        <p class="font-black text-[#1a4d2e]">${Number(o.final_price).toLocaleString()} <span class="text-[10px] font-normal">تومان</span></p>
-                                        <p class="text-[10px] text-gray-400 mt-1">${o.created_at.split(' ')[0]}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    });
-                } else {
-                    container.innerHTML = `
-                        <div class="bg-white rounded-2xl border border-dashed border-gray-300 p-10 text-center mt-10">
-                            <div class="text-5xl mb-4 opacity-30">🛒</div>
-                            <h3 class="font-bold text-[#1a4d2e] mb-2">هنوز سفارشی ثبت نکرده‌اید</h3>
-                            <p class="text-xs text-gray-500 mb-6">می‌توانید از فروشگاه دهکده جوجه محصولات مورد نیاز خود را سفارش دهید.</p>
-                            <a href="shop.html" class="inline-block bg-[#1a4d2e] text-white px-6 py-2 rounded-xl text-sm font-bold">مشاهده فروشگاه</a>
-                        </div>
-                    `;
-                }
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
         if (!token) window.location.href = 'login.html';
         else fetchOrders();
+        async function fetchOrders() {
+            const container = document.getElementById('orders-list');
+            try {
+                const res = await fetch(API_BASE + 'shop/order_list.php', { headers: { 'Authorization': 'Bearer ' + token } });
+                const data = await res.json();
+                if (data.ok && data.orders && data.orders.length > 0) {
+                    container.innerHTML = '';
+                    data.orders.forEach(o => {
+                        const st = statusMap[o.status] || { label: o.status, class: 'status-pending' };
+                        container.innerHTML += `
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <span class="order-code">${o.order_code}</span>
+                                    <span class="order-status ${st.class}">${st.label}</span>
+                                </div>
+                                <div class="order-body">
+                                    <div>
+                                        <div class="order-product">${o.product_name}</div>
+                                        <div class="order-qty">تعداد: ${o.quantity} ${o.unit}</div>
+                                    </div>
+                                    <div class="order-price">${Number(o.final_price).toLocaleString()} <span>تومان</span></div>
+                                </div>
+                            </div>`;
+                    });
+                } else {
+                    container.innerHTML = '<div style="text-align:center; padding:40px 20px; color:#888;">شما هنوز سفارشی ثبت نکرده‌اید.</div>';
+                }
+            } catch (err) {
+                container.innerHTML = '<div style="text-align:center; padding:20px; color:#c0392b;">خطا در ارتباط با سرور.</div>';
+            }
+        }
     </script>
 </body>
 </html>
