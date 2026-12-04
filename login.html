@@ -6,61 +6,37 @@
     <title>ورود | دهکده جوجه</title>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
+        :root { --primary-green: #1a4d2e; --primary-gold: #d4a437; --bg-cream: #faf6ee; --border-color: #eaded2; }
         * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body {
-            background: #faf6ee; display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; margin: 0; padding: 20px;
-        }
-        .auth-card {
-            background: #fff; padding: 25px 20px; border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08); width: 100%; max-width: 400px;
-            border: 1px solid #eaded2; position: relative;
-        }
+        body { background: var(--bg-cream); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .auth-card { background: #fff; padding: 25px 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); width: 100%; max-width: 400px; border: 1px solid var(--border-color); position: relative; }
         .header-logo { text-align: center; margin-bottom: 20px; }
-        .header-logo img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid #d4a437; object-fit: cover; }
+        .header-logo img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--primary-gold); object-fit: cover; }
         
         .tabs { display: flex; background: #f5f2ec; border-radius: 12px; margin-bottom: 20px; padding: 4px; }
-        .tab-btn {
-            flex: 1; padding: 10px; text-align: center; border: none;
-            background: transparent; font-size: 14px; font-weight: bold;
-            color: #8a7565; border-radius: 8px; cursor: pointer; transition: 0.3s;
-        }
-        .tab-btn.active { background: #fff; color: #1a4d2e; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .tab-btn { flex: 1; padding: 10px; text-align: center; border: none; background: transparent; font-size: 14px; font-weight: bold; color: #8a7565; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .tab-btn.active { background: #fff; color: var(--primary-green); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         
         .form-group { display: none; }
         .form-group.active { display: block; animation: fadeIn 0.3s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
         
-        input {
-            width: 100%; padding: 14px; border: 1px solid #eaded2; border-radius: 10px;
-            font-size: 14px; font-family: inherit; outline: none; background: #fdfbf9;
-            margin-bottom: 12px; transition: border-color 0.3s;
-        }
-        input:focus { border-color: #d4a437; background: #fff; }
+        input { width: 100%; padding: 14px; border: 1px solid var(--border-color); border-radius: 10px; font-size: 14px; font-family: inherit; outline: none; background: #fdfbf9; margin-bottom: 12px; transition: border-color 0.3s; }
+        input:focus { border-color: var(--primary-gold); background: #fff; }
         
-        .btn-submit {
-            width: 100%; background: linear-gradient(135deg, #1a4d2e, #133e24);
-            color: #d4a437; border: 1px solid #d4a437; padding: 14px; font-size: 16px;
-            font-weight: 900; border-radius: 10px; cursor: pointer;
-            margin-top: 5px; box-shadow: 0 4px 10px rgba(26, 77, 46, 0.3); transition: transform 0.2s;
-        }
+        .btn-submit { width: 100%; background: linear-gradient(135deg, var(--primary-green), #133e24); color: var(--primary-gold); border: 1px solid var(--primary-gold); padding: 14px; font-size: 16px; font-weight: 900; border-radius: 10px; cursor: pointer; margin-top: 5px; box-shadow: 0 4px 10px rgba(26, 77, 46, 0.3); transition: transform 0.2s; }
         .btn-submit:active { transform: scale(0.97); }
         .btn-submit:disabled { background: #999; border-color: #999; color: #eee; box-shadow: none; cursor: not-allowed; }
         
-        .switch-link { text-align: center; font-size: 12px; color: #d4a437; margin-top: 15px; cursor: pointer; text-decoration: none; font-weight: bold; }
-        
+        .switch-link { text-align: center; font-size: 12px; color: var(--primary-gold); margin-top: 15px; cursor: pointer; text-decoration: none; font-weight: bold; }
         .alert { display: none; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 15px; text-align: center; font-weight: bold; }
         .alert-error { background: #fdecec; color: #c0392b; border: 1px solid #f5c6c6; }
-        .alert-success { background: #e8f5e9; color: #1a4d2e; border: 1px solid #a5d6a7; }
+        .alert-success { background: #e8f5e9; color: var(--primary-green); border: 1px solid #a5d6a7; }
     </style>
 </head>
 <body>
-
     <div class="auth-card">
-        <div class="header-logo">
-            <img src="icon-192.png" alt="دهکده جوجه">
-        </div>
-
+        <div class="header-logo"><img src="icon-192.png" alt="دهکده جوجه"></div>
         <div id="alertBox" class="alert"></div>
 
         <div class="tabs" id="mainTabs">
@@ -105,7 +81,6 @@
             <button class="btn-submit" onclick="verifyOtp()" id="btn-verify">تایید و ورود</button>
             <div class="switch-link" onclick="switchTab('login')">لغو و بازگشت</div>
         </div>
-
     </div>
 
     <script>
@@ -240,7 +215,7 @@
             localStorage.setItem('dehkade_token', result.token);
             localStorage.setItem('dehkade_user', JSON.stringify(result.user));
             showAlert('ورود موفق! انتقال...', 'success');
-            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200); 
+            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000); 
         }
     </script>
 </body>
