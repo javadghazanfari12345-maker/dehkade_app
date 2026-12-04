@@ -4,219 +4,79 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ورود | دهکده جوجه</title>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
-        :root { --primary-green: #1a4d2e; --primary-gold: #d4a437; --bg-cream: #faf6ee; --border-color: #eaded2; }
-        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: var(--bg-cream); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
-        .auth-card { background: #fff; padding: 25px 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); width: 100%; max-width: 400px; border: 1px solid var(--border-color); position: relative; }
-        .header-logo { text-align: center; margin-bottom: 20px; }
-        .header-logo img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--primary-gold); object-fit: cover; }
-        
-        .tabs { display: flex; background: #f5f2ec; border-radius: 12px; margin-bottom: 20px; padding: 4px; }
-        .tab-btn { flex: 1; padding: 10px; text-align: center; border: none; background: transparent; font-size: 14px; font-weight: bold; color: #8a7565; border-radius: 8px; cursor: pointer; transition: 0.3s; }
-        .tab-btn.active { background: #fff; color: var(--primary-green); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        
-        .form-group { display: none; }
-        .form-group.active { display: block; animation: fadeIn 0.3s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-        
-        input { width: 100%; padding: 14px; border: 1px solid var(--border-color); border-radius: 10px; font-size: 14px; font-family: inherit; outline: none; background: #fdfbf9; margin-bottom: 12px; transition: border-color 0.3s; }
-        input:focus { border-color: var(--primary-gold); background: #fff; }
-        
-        .btn-submit { width: 100%; background: linear-gradient(135deg, var(--primary-green), #133e24); color: var(--primary-gold); border: 1px solid var(--primary-gold); padding: 14px; font-size: 16px; font-weight: 900; border-radius: 10px; cursor: pointer; margin-top: 5px; box-shadow: 0 4px 10px rgba(26, 77, 46, 0.3); transition: transform 0.2s; }
-        .btn-submit:active { transform: scale(0.97); }
-        .btn-submit:disabled { background: #999; border-color: #999; color: #eee; box-shadow: none; cursor: not-allowed; }
-        
-        .switch-link { text-align: center; font-size: 12px; color: var(--primary-gold); margin-top: 15px; cursor: pointer; text-decoration: none; font-weight: bold; }
-        .alert { display: none; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 15px; text-align: center; font-weight: bold; }
-        .alert-error { background: #fdecec; color: #c0392b; border: 1px solid #f5c6c6; }
-        .alert-success { background: #e8f5e9; color: var(--primary-green); border: 1px solid #a5d6a7; }
+        body { font-family: 'Vazirmatn', sans-serif; background-color: #fcfbf9; }
+        .theme-green { background-color: #1a4d2e; }
+        .theme-gold { background-color: #d4a437; }
     </style>
 </head>
-<body>
-    <div class="auth-card">
-        <div class="header-logo"><img src="icon-192.png" alt="دهکده جوجه"></div>
-        <div id="alertBox" class="alert"></div>
+<body class="flex items-center justify-center min-h-screen p-4">
 
-        <div class="tabs" id="mainTabs">
-            <button class="tab-btn active" onclick="switchTab('login')">ورود</button>
-            <button class="tab-btn" onclick="switchTab('register')">ثبت‌نام</button>
-        </div>
+    <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-md border border-[#eaded2]">
+        <h2 class="text-xl font-bold text-center text-[#1a4d2e] mb-6">ورود به حساب کاربری</h2>
+        
+        <div id="error-msg" class="hidden bg-red-100 text-red-600 p-3 rounded-lg text-sm mb-4 text-center"></div>
 
-        <!-- فرم ورود -->
-        <div id="form-login" class="form-group active">
-            <input type="tel" id="login-phone" placeholder="شماره موبایل" dir="ltr" inputmode="numeric">
-            <input type="password" id="login-password" placeholder="رمز عبور" dir="ltr">
-            <button class="btn-submit" onclick="doLogin()" id="btn-login">ورود به اپلیکیشن</button>
-            <div class="switch-link" onclick="switchTab('forgot-password')">فراموشی رمز عبور؟</div>
-        </div>
-
-        <!-- فرم ثبت‌نام -->
-        <div id="form-register" class="form-group">
-            <input type="tel" id="reg-phone" placeholder="شماره موبایل" dir="ltr" inputmode="numeric">
-            <input type="text" id="reg-name" placeholder="نام و نام خانوادگی">
-            <input type="text" id="reg-national" placeholder="کد ملی" dir="ltr" inputmode="numeric">
-            <input type="text" id="reg-province" placeholder="استان">
-            <input type="text" id="reg-city" placeholder="شهر">
-            <input type="password" id="reg-password" placeholder="رمز عبور (اختیاری)" dir="ltr">
-            <button class="btn-submit" onclick="sendOtp('register')" id="btn-reg">ارسال کد تایید</button>
-        </div>
-
-        <!-- فرم فراموشی رمز -->
-        <div id="form-forgot-password" class="form-group">
-            <p style="font-size: 13px; color: #8a7565; text-align: center; margin-bottom: 15px;">کد تایید برای تغییر رمز ارسال می‌شود.</p>
-            <input type="tel" id="forgot-phone" placeholder="شماره موبایل" dir="ltr" inputmode="numeric">
-            <button class="btn-submit" onclick="sendOtp('reset')" id="btn-forgot">ارسال کد تایید</button>
-            <div class="switch-link" onclick="switchTab('login')">بازگشت</div>
-        </div>
-
-        <!-- فرم کد تایید -->
-        <div id="form-verify" class="form-group">
-            <p style="font-size: 13px; color: #8a7565; text-align: center; margin-bottom: 15px;">کد تایید به شماره شما ارسال شد.</p>
-            <input type="text" id="verify-code" placeholder="کد تایید" style="text-align: center; letter-spacing: 5px; font-size: 18px;" dir="ltr" inputmode="numeric">
-            <div id="gift-code-container" style="display: none;">
-                <input type="text" id="verify-gift-code" placeholder="کد هدیه (اختیاری)" dir="ltr">
+        <form id="loginForm">
+            <div class="mb-4">
+                <label class="block text-gray-600 text-sm font-bold mb-2">شماره موبایل</label>
+                <input type="tel" id="phone" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#d4a437] bg-gray-50 text-left" placeholder="09123456789" dir="ltr" required>
             </div>
-            <button class="btn-submit" onclick="verifyOtp()" id="btn-verify">تایید و ورود</button>
-            <div class="switch-link" onclick="switchTab('login')">لغو و بازگشت</div>
-        </div>
+            
+            <div class="mb-6">
+                <label class="block text-gray-600 text-sm font-bold mb-2">رمز عبور</label>
+                <input type="password" id="password" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-[#d4a437] bg-gray-50 text-left" placeholder="••••••••" dir="ltr" required>
+            </div>
+
+            <button type="submit" id="btnLogin" class="w-full theme-green text-white font-bold py-3 rounded-xl shadow-md hover:bg-green-900 transition duration-300">
+                ورود به اپلیکیشن
+            </button>
+        </form>
     </div>
 
     <script>
-        const API_BASE_URL = 'https://dehkadejoje.ir/api/v1'; 
-        let currentOtpMode = 'login'; 
-        let tempRegisterData = {}; 
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnLogin');
+            const errorBox = document.getElementById('error-msg');
+            
+            btn.innerText = 'در حال بررسی...';
+            btn.disabled = true;
+            errorBox.classList.add('hidden');
 
-        function toEnglishDigits(str) {
-            if (!str) return '';
-            return str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
-                      .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-        }
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
 
-        function switchTab(tabName) {
-            document.querySelectorAll('.form-group').forEach(el => el.classList.remove('active'));
-            document.getElementById(`form-${tabName}`).classList.add('active');
-            if(tabName === 'verify' && currentOtpMode === 'register') {
-                document.getElementById('gift-code-container').style.display = 'block';
-            } else {
-                document.getElementById('gift-code-container').style.display = 'none';
-            }
-            const tabsContainer = document.getElementById('mainTabs');
-            if (tabName === 'login') {
-                tabsContainer.style.display = 'flex';
-                tabsContainer.children[0].classList.add('active');
-                tabsContainer.children[1].classList.remove('active');
-            } else if (tabName === 'register') {
-                tabsContainer.style.display = 'flex';
-                tabsContainer.children[0].classList.remove('active');
-                tabsContainer.children[1].classList.add('active');
-            } else {
-                tabsContainer.style.display = 'none'; 
-            }
-            hideAlert();
-        }
-
-        function showAlert(message, type = 'error') {
-            const box = document.getElementById('alertBox');
-            box.innerText = message;
-            box.className = `alert alert-${type}`;
-            box.style.display = 'block';
-            window.scrollTo(0, 0);
-        }
-        function hideAlert() { document.getElementById('alertBox').style.display = 'none'; }
-
-        async function apiRequest(endpoint, data) {
             try {
-                const response = await fetch(`${API_BASE_URL}/${endpoint}`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify(data)
+                // اتصال به API سایتی که ساختیم
+                const response = await fetch('https://dehkadejoje.ir/api/v1/auth/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: phone, password: password })
                 });
-                return await response.json();
-            } catch (error) {
-                return { ok: false, message: 'خطا در ارتباط با سرور.' };
+
+                const data = await response.json();
+
+                if (data.ok) {
+                    // ذخیره توکن JWT در حافظه مرورگر
+                    localStorage.setItem('user_token', data.token);
+                    localStorage.setItem('user_data', JSON.stringify(data.user));
+                    // هدایت به داشبورد
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errorBox.innerText = data.message || 'خطا در ورود';
+                    errorBox.classList.remove('hidden');
+                }
+            } catch (err) {
+                errorBox.innerText = 'خطا در ارتباط با سرور. اینترنت خود را بررسی کنید.';
+                errorBox.classList.remove('hidden');
+            } finally {
+                btn.innerText = 'ورود به اپلیکیشن';
+                btn.disabled = false;
             }
-        }
-
-        async function doLogin() {
-            const phone = toEnglishDigits(document.getElementById('login-phone').value.trim());
-            const password = document.getElementById('login-password').value.trim();
-            const btn = document.getElementById('btn-login');
-            if (!phone || !password) return showAlert('لطفاً شماره و رمز را وارد کنید');
-            if (phone.length !== 11) return showAlert('شماره باید ۱۱ رقم باشد');
-
-            btn.disabled = true; btn.innerText = 'در حال بررسی...'; hideAlert();
-            const result = await apiRequest('auth/login.php', { phone, password });
-            btn.disabled = false; btn.innerText = 'ورود به اپلیکیشن';
-
-            if (result.ok) handleSuccessfulAuth(result);
-            else showAlert(result.message || 'خطایی رخ داد');
-        }
-
-        async function sendOtp(mode) {
-            currentOtpMode = mode;
-            let data = {};
-            let btn = null;
-
-            if (mode === 'reset') {
-                data.phone = toEnglishDigits(document.getElementById('forgot-phone').value.trim());
-                data.mode = 'login'; 
-                btn = document.getElementById('btn-forgot');
-                if(!data.phone || data.phone.length !== 11) return showAlert('شماره معتبر وارد کنید');
-            } else {
-                data.phone = toEnglishDigits(document.getElementById('reg-phone').value.trim());
-                data.full_name = document.getElementById('reg-name').value.trim();
-                data.national_code = toEnglishDigits(document.getElementById('reg-national').value.trim());
-                data.province = document.getElementById('reg-province').value.trim();
-                data.city = document.getElementById('reg-city').value.trim();
-                data.password = document.getElementById('reg-password').value.trim();
-                data.mode = 'register'; 
-                btn = document.getElementById('btn-reg');
-                
-                if(!data.phone || !data.full_name || !data.national_code || !data.province || !data.city) return showAlert('همه فیلدها الزامی است');
-                if(data.phone.length !== 11) return showAlert('شماره باید ۱۱ رقم باشد');
-                if(data.national_code.length !== 10) return showAlert('کد ملی باید ۱۰ رقم باشد');
-                tempRegisterData = { ...data };
-            }
-
-            btn.disabled = true; btn.innerText = 'در حال ارسال...'; hideAlert();
-            const result = await apiRequest('auth/send_otp.php', data);
-            btn.disabled = false; btn.innerText = 'ارسال کد تایید';
-
-            if (result.ok) {
-                showAlert('کد تایید ارسال شد', 'success');
-                setTimeout(() => { switchTab('verify'); }, 1500);
-            } else showAlert(result.message || 'خطا در ارسال کد');
-        }
-
-        async function verifyOtp() {
-            const code = toEnglishDigits(document.getElementById('verify-code').value.trim());
-            const btn = document.getElementById('btn-verify');
-            if (!code) return showAlert('کد را وارد کنید');
-
-            let payload = { code: code, mode: currentOtpMode };
-            if (currentOtpMode === 'reset') {
-                payload.phone = toEnglishDigits(document.getElementById('forgot-phone').value.trim());
-                payload.mode = 'login';
-            } else {
-                payload = { ...payload, ...tempRegisterData };
-                payload.gift_code = document.getElementById('verify-gift-code').value.trim();
-            }
-
-            btn.disabled = true; btn.innerText = 'در حال بررسی...'; hideAlert();
-            const result = await apiRequest('auth/verify_otp.php', payload);
-            btn.disabled = false; btn.innerText = 'تایید و ورود';
-
-            if (result.ok) handleSuccessfulAuth(result);
-            else showAlert(result.message || 'کد صحیح نیست');
-        }
-
-        function handleSuccessfulAuth(result) {
-            localStorage.setItem('dehkade_token', result.token);
-            localStorage.setItem('dehkade_user', JSON.stringify(result.user));
-            showAlert('ورود موفق! انتقال...', 'success');
-            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000); 
-        }
+        });
     </script>
 </body>
 </html>
