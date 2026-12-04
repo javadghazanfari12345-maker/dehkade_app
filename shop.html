@@ -4,112 +4,183 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>فروشگاه | دهکده جوجه</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: 'Vazirmatn', sans-serif; background-color: #fcfbf9; padding-bottom: 70px; }
-        .theme-green-bg { background-color: #1a4d2e; }
-        .theme-gold-bg { background-color: #d4a437; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 70px; }
+        
+        /* هدر */
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; position: sticky; top: 0; z-index: 50; border-radius: 0 0 20px 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin-bottom: 2px; }
+        .header-btn { color: #d4a437; font-size: 14px; font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 5px; }
+
+        /* بنر بالای فروشگاه */
+        .shop-banner { background-color: #1a4d2e; margin: 15px; border-radius: 15px; padding: 25px 15px; text-align: center; color: white; box-shadow: 0 6px 15px rgba(26,77,46,0.15); }
+        .shop-banner h2 { font-size: 17px; font-weight: 900; color: #d4a437; margin-bottom: 10px; }
+        .shop-banner p { font-size: 12px; line-height: 1.8; color: #e5e7eb; }
+        
+        .section-title { text-align: center; font-size: 16px; font-weight: 900; color: #1a4d2e; margin: 20px 0 15px; }
+
+        /* لیست محصولات */
+        .products-container { padding: 0 15px; display: flex; flex-direction: column; gap: 15px; }
+        .product-card { background: white; border: 1px solid #eaded2; border-radius: 15px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit; transition: 0.2s; }
+        .product-card:hover { border-color: #d4a437; transform: translateY(-2px); }
+        
+        .product-top { display: flex; gap: 15px; }
+        .product-img { width: 90px; height: 90px; object-fit: cover; border-radius: 10px; border: 1px solid #f0e8de; }
+        .product-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-title { font-size: 14px; font-weight: 900; color: #1a4d2e; line-height: 1.4; }
+        .product-desc { font-size: 11px; color: #777; margin-top: 5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .product-price-row { display: flex; justify-content: flex-start; align-items: center; gap: 8px; margin-top: 8px; }
+        .product-price { font-size: 15px; font-weight: 900; color: #1a4d2e; }
+        .product-price span { font-size: 10px; font-weight: normal; color: #888; }
+        .product-old-price { font-size: 11px; color: #aaa; text-decoration: line-through; }
+        
+        .btn-buy { width: 100%; padding: 12px; border-radius: 10px; border: none; font-size: 13px; font-weight: bold; text-align: center; display: block; text-decoration: none; transition: 0.2s; }
+        .btn-buy.green { background: #1a4d2e; color: white; }
+        .btn-buy.gold { background: #d4a437; color: #1a4d2e; }
+
+        /* لودینگ و ارور */
+        .loading-box, .error-box { text-align: center; padding: 40px 20px; color: #888; font-size: 13px; }
+        .error-box { color: #c0392b; }
+
+        /* منوی پایین */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; height: 65px; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+        .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: bold; gap: 5px; }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: #d4a437; }
     </style>
 </head>
 <body>
 
-    <!-- هدر بالای صفحه -->
-    <header class="theme-green-bg text-white p-4 flex justify-between items-center rounded-b-2xl shadow-md sticky top-0 z-50">
-        <div class="flex items-center gap-3">
-            <a href="dashboard.html" class="text-xl text-[#d4a437]"><i class="fa-solid fa-arrow-right"></i></a>
-            <h1 class="font-bold text-sm">فروشگاه دهکده جوجه</h1>
+    <!-- هدر -->
+    <header class="header">
+        <div class="header-title">
+            <h1>فروشگاه دهکده جوجه</h1>
         </div>
-        <a href="orders.html" class="text-sm font-bold text-[#d4a437]">سفارش‌های من</a>
+        <a href="orders.html" class="header-btn">
+            سفارش‌های من <i class="fa-solid fa-arrow-left"></i>
+        </a>
     </header>
 
-    <main class="p-4 max-w-lg mx-auto">
-        <!-- بنر بالای فروشگاه -->
-        <div class="theme-green-bg text-white p-6 rounded-2xl mb-6 shadow-lg text-center relative overflow-hidden">
-            <div class="relative z-10">
-                <h2 class="text-lg font-black text-[#d4a437] mb-2">🐣 فروشگاه دهکده جوجه</h2>
-                <p class="text-xs text-gray-200 leading-relaxed">تولید تخصصی نژاد ابریشمی اصیل - تخم نطفه‌دار، جوجه و طیور زینتی با دوره‌های آموزشی تخصصی</p>
-            </div>
-        </div>
+    <!-- بنر بالای فروشگاه -->
+    <div class="shop-banner">
+        <h2>🐣 فروشگاه دهکده جوجه</h2>
+        <p>تولید تخصصی نژاد ابریشمی اصیل - تخم نطفه‌دار، جوجه و طیور زینتی با دوره‌های آموزشی تخصصی</p>
+    </div>
 
-        <h3 class="text-center font-black text-[#1a4d2e] mb-4 text-lg">محصولات و دوره‌ها</h3>
+    <h3 class="section-title">محصولات و دوره‌ها</h3>
 
-        <!-- لیست محصولات (با جاوااسکریپت پر می‌شود) -->
-        <div id="products-list" class="grid grid-cols-1 gap-4">
-            <div class="text-center text-gray-500 py-10">در حال بارگذاری محصولات...</div>
+    <!-- لیست محصولات -->
+    <div id="products-container" class="products-container">
+        <div class="loading-box">
+            <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><br>
+            در حال بارگذاری محصولات...
         </div>
-    </main>
+    </div>
 
     <!-- منوی پایین -->
-    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around items-center h-16 z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
-        <a href="dashboard.html" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-house text-lg"></i><span class="text-[10px] mt-1 font-bold">خانه</span>
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>خانه</span>
         </a>
-        <a href="shop.html" class="flex flex-col items-center text-[#d4a437]">
-            <i class="fa-solid fa-cart-shopping text-lg"></i><span class="text-[10px] mt-1 font-bold">فروشگاه</span>
+        <a href="shop.html" class="nav-item active">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>فروشگاه</span>
         </a>
-        <a href="orders.html" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-box text-lg"></i><span class="text-[10px] mt-1 font-bold">سفارشات</span>
+        <a href="orders.html" class="nav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>سفارشات</span>
         </a>
-        <a href="#" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-wallet text-lg"></i><span class="text-[10px] mt-1 font-bold">کیف پول</span>
+        <a href="#" class="nav-item">
+            <i class="fa-solid fa-wallet"></i>
+            <span>کیف پول</span>
         </a>
-        <a href="#" class="flex flex-col items-center text-gray-400 hover:text-[#1a4d2e]">
-            <i class="fa-solid fa-layer-group text-lg"></i><span class="text-[10px] mt-1 font-bold">پنل‌ها</span>
+        <a href="#" class="nav-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>پنل‌ها</span>
         </a>
     </nav>
 
     <script>
-        const token = localStorage.getItem('user_token');
         const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+
+        // اگر کاربر لاگین نکرده بود، بفرست به صفحه ورود
+        if (!token) {
+            window.location.href = 'login.html';
+        } else {
+            fetchProducts();
+        }
 
         async function fetchProducts() {
+            const container = document.getElementById('products-container');
+            
             try {
-                const response = await fetch(`${API_BASE}shop/products.php`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
+                const res = await fetch(API_BASE + 'shop/products.php', {
+                    headers: { 
+                        'Authorization': 'Bearer ' + token,
+                        'Accept': 'application/json'
+                    }
                 });
-                const data = await response.json();
                 
-                const container = document.getElementById('products-list');
-                container.innerHTML = '';
-
-                if (data.ok && data.products.length > 0) {
-                    data.products.forEach(p => {
-                        const isCourse = p.type === 'course';
-                        const price = p.sale_price ? p.sale_price : p.price;
-                        const oldPrice = p.sale_price ? `<span class="text-xs text-gray-400 line-through ml-2">${Number(p.price).toLocaleString()}</span>` : '';
+                const data = await res.json();
+                
+                if (data.ok && data.products && data.products.length > 0) {
+                    container.innerHTML = ''; // پاک کردن لودینگ
+                    
+                    data.products.forEach(product => {
+                        const isCourse = product.type === 'course';
+                        const price = product.sale_price ? product.sale_price : product.price;
+                        const oldPriceHtml = product.sale_price ? `<div class="product-old-price">${Number(product.price).toLocaleString()}</div>` : '';
                         
-                        container.innerHTML += `
-                            <a href="product-detail.html?slug=${p.slug}" class="bg-white rounded-2xl border border-[#eaded2] p-4 shadow-sm flex flex-col gap-3 block hover:border-[#d4a437] transition">
-                                <div class="flex gap-4">
-                                    <img src="${p.image_main}" alt="${p.name}" class="w-24 h-24 object-cover rounded-xl border border-gray-100">
-                                    <div class="flex-1 flex flex-col justify-between">
+                        // اگر عکس نداشت، لوگو سایت را بگذار
+                        const imgUrl = product.image_main && product.image_main !== 'assets/logo.jpg' 
+                                        ? product.image_main 
+                                        : 'icon-192.png';
+
+                        const card = `
+                            <a href="product-detail.html?slug=${product.slug}" class="product-card">
+                                <div class="product-top">
+                                    <img src="${imgUrl}" alt="${product.name}" class="product-img" onerror="this.src='icon-192.png'">
+                                    <div class="product-info">
                                         <div>
-                                            <h4 class="font-bold text-[#1a4d2e] text-sm leading-snug">${p.name}</h4>
-                                            <p class="text-xs text-gray-500 mt-1 line-clamp-2">${p.short_description || ''}</p>
+                                            <h4 class="product-title">${product.name}</h4>
+                                            <p class="product-desc">${product.short_description || ''}</p>
                                         </div>
-                                        <div class="flex justify-between items-end mt-2">
-                                            <div class="text-sm font-black text-[#1a4d2e]">${Number(price).toLocaleString()} <span class="text-[10px] font-normal text-gray-500">تومان</span> ${oldPrice}</div>
+                                        <div class="product-price-row">
+                                            <div class="product-price">${Number(price).toLocaleString()} <span>تومان</span></div>
+                                            ${oldPriceHtml}
                                         </div>
                                     </div>
                                 </div>
-                                <button class="w-full ${isCourse ? 'bg-[#d4a437]' : 'bg-[#1a4d2e]'} text-white py-2 rounded-xl text-sm font-bold mt-2">
+                                <div class="btn-buy ${isCourse ? 'gold' : 'green'}">
                                     ${isCourse ? 'مشاهده و ثبت‌نام دوره' : 'مشاهده و سفارش'}
-                                </button>
+                                </div>
                             </a>
                         `;
+                        container.innerHTML += card;
                     });
                 } else {
-                    container.innerHTML = '<div class="text-center text-gray-500 py-10">محصولی یافت نشد.</div>';
+                    container.innerHTML = `
+                        <div class="error-box">
+                            <i class="fa-solid fa-box-open text-3xl mb-3 block opacity-50"></i>
+                            محصولی برای نمایش وجود ندارد.
+                        </div>
+                    `;
                 }
             } catch (err) {
-                console.error('Error:', err);
+                console.error(err);
+                container.innerHTML = `
+                    <div class="error-box">
+                        <i class="fa-solid fa-triangle-exclamation text-3xl mb-3 block opacity-50"></i>
+                        خطا در ارتباط با سرور. لطفاً اینترنت خود را بررسی کنید.
+                    </div>
+                `;
             }
         }
-
-        if (!token) window.location.href = 'login.html';
-        else fetchProducts();
     </script>
 </body>
 </html>
