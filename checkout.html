@@ -7,8 +7,8 @@
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* ═══ استایل‌های دقیقاً کپی شده از سایت ═══ */
-        body { font-family: 'Vazirmatn', Tahoma, sans-serif; background-color: #fcfbf9; padding-bottom: 70px; margin: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 70px; }
         
         .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 50; }
         .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
@@ -29,17 +29,49 @@
         .qty-control { display: flex; align-items: center; gap: 10px; }
         .qty-control button { width: 40px; height: 40px; border: none; background: #1a4d2e; color: white; font-size: 20px; border-radius: 8px; cursor: pointer; }
         .qty-control input { text-align: center; font-size: 16px; font-weight: bold; }
-        
-        /* تقویم */
-        .calendar-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; margin-top: 10px; max-height: 200px; overflow-y: auto; padding: 5px; }
-        .cal-day { background: #fff; border: 1px solid #eaded2; border-radius: 10px; padding: 10px 5px; text-align: center; cursor: pointer; transition: 0.2s; }
-        .cal-day:hover { border-color: #d4a437; }
-        .cal-day.active { background: #1a4d2e; color: #fff; border-color: #1a4d2e; }
-        .cal-day.disabled { background: #f8f9fa; color: #ccc; cursor: not-allowed; border-color: #eee; }
-        .cal-day span { display: block; font-size: 11px; margin-top: 4px; }
-        .cal-day strong { font-size: 16px; }
 
-        /* خلاصه سفارش */
+        /* ═══ استایل‌های دقیقاً کپی شده از تقویم سایت ═══ */
+        .dj-calendar-wrapper { background: #fff; border-radius: 16px; padding: 15px; border: 1px solid #eaded2; box-shadow: 0 4px 15px rgba(0,0,0,0.02); margin-top: 10px; width: 100%; box-sizing: border-box; overflow: hidden; }
+        .dj-calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px dashed #eaded2; padding-bottom: 10px; }
+        .dj-calendar-month { font-size: 14px; font-weight: 900; color: #1a4d2e; display: flex; align-items: center; gap: 6px; }
+        .dj-calendar-nav { display: flex; gap: 5px; }
+        .dj-calendar-nav-btn { background: #fdfbf9; border: 1px solid #eaded2; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; color: #1a4d2e; font-weight: 900; transition: 0.2s; padding: 0 !important; }
+        .dj-calendar-nav-btn:hover { background: #1a4d2e; color: #fff; }
+        .dj-calendar-month-label { text-align: center; font-size: 14px; font-weight: 900; color: #1a4d2e; margin-bottom: 12px; }
+        .dj-calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; font-weight: 800; color: #8a7565; margin-bottom: 8px; }
+        .dj-calendar-weekday.friday { color: #c0392b; }
+        .dj-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100% !important; }
+        .dj-calendar-cell { aspect-ratio: 1; width: 100% !important; box-sizing: border-box !important; }
+        .dj-calendar-day { width: 100%; height: 100%; border-radius: 10px; border: 1.5px solid transparent; background: #fdfbf9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; transition: 0.2s; position: relative; padding: 2px !important; box-sizing: border-box !important; }
+        .dj-calendar-day:hover:not(:disabled) { border-color: #d4a437; background: #fff; transform: translateY(-1px); box-shadow: 0 2px 6px rgba(212,164,55,0.2); }
+        .dj-calendar-day.empty { background: transparent; border: none; cursor: default; }
+        .dj-calendar-day.available { background: #f0fdf4; border-color: #bbf7d0; }
+        .dj-calendar-day.available .dj-day-status { background: #dcfce7; color: #166534; }
+        .dj-calendar-day.limited { background: #fffbeb; border-color: #fcd34d; }
+        .dj-calendar-day.limited .dj-day-status { background: #fef3c7; color: #92400e; }
+        .dj-calendar-day.full { background: #f3f4f6; cursor: not-allowed; opacity: 0.7; border-color: #e5e7eb; }
+        .dj-calendar-day.full .dj-day-status { background: #e5e7eb; color: #9ca3af; }
+        .dj-calendar-day.friday { color: #c0392b; }
+        .dj-calendar-day.selected { background: #1a4d2e !important; border-color: #1a4d2e !important; color: #fff !important; box-shadow: 0 4px 12px rgba(26,77,46,0.4); transform: scale(1.05); z-index: 2; }
+        .dj-calendar-day.selected .dj-day-status { background: rgba(255,255,255,0.2) !important; color: #fff !important; }
+        .dj-calendar-day.today { border-color: #d4a437; border-width: 2px; }
+        .dj-day-status { font-size: 9px; font-weight: 900; padding: 2px 4px; border-radius: 6px; white-space: nowrap; }
+        .dj-calendar-legend { display: flex; justify-content: center; gap: 15px; margin-top: 15px; font-size: 11px; font-weight: 800; color: #8a7565; flex-wrap: wrap; }
+        .dj-calendar-legend-item { display: flex; align-items: center; gap: 4px; }
+        .dj-calendar-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dj-calendar-legend-dot.available { background: #1a4d2e; }
+        .dj-calendar-legend-dot.limited { background: #fcd34d; }
+        .dj-calendar-legend-dot.full { background: #ccc; }
+        
+        @media (max-width: 899px) {
+            .dj-calendar-wrapper { padding: 10px !important; margin: 0 !important; border-radius: 12px !important; box-shadow: none !important; }
+            .dj-calendar-grid { display: grid !important; grid-template-columns: repeat(7, 1fr) !important; gap: 4px !important; width: 100% !important; padding: 0 !important; }
+            .dj-calendar-cell { width: 100% !important; aspect-ratio: 1 !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; }
+            .dj-calendar-day { width: 100% !important; height: 100% !important; padding: 2px !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; border-radius: 8px !important; font-size: 11px !important; border: 1.5px solid transparent !important; min-width: 0 !important; }
+            .dj-calendar-day > div { font-size: 12px !important; font-weight: 900 !important; margin: 0 !important; padding: 0 !important; line-height: 1.1 !important; }
+            .dj-day-status { font-size: 8px !important; padding: 1px 2px !important; margin: 0 !important; line-height: 1.2 !important; border-radius: 4px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; width: 100% !important; text-align: center !important; }
+        }
+
         .summary-box { background: #eaf7ee; border: 1px solid #b7ddc3; border-radius: 12px; padding: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
         .summary-box .title { font-size: 13px; font-weight: 800; color: #1a4d2e; }
         .summary-box .price { font-size: 18px; font-weight: 900; color: #1a4d2e; }
@@ -58,7 +90,6 @@
 </head>
 <body>
 
-    <!-- هدر -->
     <header class="header">
         <div class="header-title"><h1>تسویه حساب</h1></div>
         <div class="header-icons">
@@ -73,7 +104,6 @@
         </div>
     </div>
 
-    <!-- منوی پایین -->
     <nav class="bottom-nav">
         <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i><span>خانه</span></a>
         <a href="shop.html" class="nav-item active"><i class="fa-solid fa-cart-shopping"></i><span>فروشگاه</span></a>
@@ -95,13 +125,14 @@
 
         let currentProduct = null;
         let selectedDate = null;
+        let editCalendarDataMonths = [];
+        let editCurrentMonthIndex = 0;
 
         // شروع فرایند
         initCheckout();
 
         async function initCheckout() {
             try {
-                // 1. دریافت اطلاعات محصول
                 const productRes = await fetch(`${API_BASE}shop/product_detail.php?id=${productId || ''}&slug=${slug || ''}`, {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
@@ -114,10 +145,7 @@
                 }
                 currentProduct = productData.product;
                 
-                // 2. ساخت فرم اولیه
                 renderForm();
-                
-                // 3. دریافت تقویم
                 fetchCalendar(currentProduct.min_quantity || 1);
 
             } catch (err) {
@@ -129,7 +157,7 @@
         function renderForm() {
             const isCourse = currentProduct.type === 'course';
             const price = currentProduct.sale_price ? currentProduct.sale_price : currentProduct.price;
-            const imgUrl = currentProduct.image_main && currentProduct.image_main !== 'assets/logo.jpg' ? currentProduct.image_main : 'icon-192.png';
+            const imgUrl = currentProduct.image_main && currentProduct.image_main !== 'assets/logo.jpg' ? 'https://dehkadejoje.ir/' + currentProduct.image_main : 'icon-192.png';
 
             let html = `
                 <div class="checkout-card">
@@ -145,18 +173,18 @@
             if (!isCourse) {
                 html += `
                     <div class="form-group">
-                        <label>تعداد سفارش (${currentProduct.unit})</label>
+                        <label>تعداد سفارش (${currentProduct.unit || 'عدد'})</label>
                         <div class="qty-control">
                             <button type="button" onclick="changeQty(1)">+</button>
-                            <input type="number" id="qty-input" value="${currentProduct.min_quantity}" min="${currentProduct.min_quantity}" max="${currentProduct.max_quantity}" step="${currentProduct.step_quantity}" onchange="onQtyChange()">
+                            <input type="number" id="qty-input" value="${currentProduct.min_quantity || 1}" min="${currentProduct.min_quantity || 1}" max="${currentProduct.max_quantity || 1000}" step="${currentProduct.step_quantity || 1}" onchange="onQtyChange()">
                             <button type="button" onclick="changeQty(-1)">-</button>
                         </div>
                     </div>
                     
                     <div class="form-group">
                         <label>تاریخ ارسال (از تقویم انتخاب کنید)</label>
-                        <div id="calendar-wrapper" style="border:1px solid #eee; border-radius:10px; padding:10px;">
-                            <div style="text-align:center; color:#888; font-size:12px;">در حال دریافت تقویم...</div>
+                        <div id="calendar-wrapper">
+                            <div style="text-align:center; color:#888; font-size:12px; padding:10px;">در حال دریافت تقویم...</div>
                         </div>
                     </div>
                 `;
@@ -214,23 +242,23 @@
 
         function changeQty(dir) {
             const input = document.getElementById('qty-input');
-            let val = parseInt(input.value) || currentProduct.min_quantity;
-            val += (dir * currentProduct.step_quantity);
-            if (val < currentProduct.min_quantity) val = currentProduct.min_quantity;
-            if (val > currentProduct.max_quantity) val = currentProduct.max_quantity;
+            let val = parseInt(input.value) || currentProduct.min_quantity || 1;
+            val += (dir * (currentProduct.step_quantity || 1));
+            if (val < (currentProduct.min_quantity || 1)) val = (currentProduct.min_quantity || 1);
+            if (val > (currentProduct.max_quantity || 1000)) val = (currentProduct.max_quantity || 1000);
             input.value = val;
             onQtyChange();
         }
 
         function onQtyChange() {
             const input = document.getElementById('qty-input');
-            let val = parseInt(input.value) || currentProduct.min_quantity;
-            if (val < currentProduct.min_quantity) val = currentProduct.min_quantity;
-            if (val > currentProduct.max_quantity) val = currentProduct.max_quantity;
+            let val = parseInt(input.value) || currentProduct.min_quantity || 1;
+            if (val < (currentProduct.min_quantity || 1)) val = (currentProduct.min_quantity || 1);
+            if (val > (currentProduct.max_quantity || 1000)) val = (currentProduct.max_quantity || 1000);
             input.value = val;
             
             calculateTotal();
-            fetchCalendar(val); // آپدیت تقویم با تعداد جدید
+            fetchCalendar(val);
         }
 
         function calculateTotal() {
@@ -245,7 +273,7 @@
             const wrapper = document.getElementById('calendar-wrapper');
             if (!wrapper) return;
             
-            wrapper.innerHTML = '<div style="text-align:center; color:#888; font-size:12px;">در حال بارگذاری تقویم...</div>';
+            wrapper.innerHTML = '<div style="text-align:center; color:#888; font-size:12px; padding:10px;">در حال بارگذاری تقویم...</div>';
             
             try {
                 const res = await fetch(`${API_BASE}shop/capacity.php?slug=${currentProduct.slug}&qty=${qty}`, {
@@ -254,42 +282,135 @@
                 const data = await res.json();
                 
                 if (data.ok && data.calendar) {
-                    renderCalendar(data.calendar);
+                    processCalendarData(data.calendar);
                 } else {
-                    wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px;">خطا در دریافت تقویم</div>';
+                    wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px; text-align:center;">خطا در دریافت تقویم</div>';
                 }
             } catch (err) {
-                wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px;">خطا در ارتباط با سرور</div>';
+                wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px; text-align:center;">خطا در ارتباط با سرور</div>';
             }
         }
 
-        function renderCalendar(calendar) {
-            const wrapper = document.getElementById('calendar-wrapper');
-            const availableDays = calendar.filter(d => d.can_order);
-            
-            if (availableDays.length === 0) {
-                wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px; text-align:center;">ظرفیت برای این تعداد پر است.</div>';
-                return;
-            }
+        function processCalendarData(rawCalendar) {
+            editCalendarDataMonths = [];
+            let currentMonthObj = null;
 
-            let html = '<div class="calendar-container">';
-            // نمایش ۳۰ روز اول که قابل سفارش هستند
-            availableDays.slice(0, 30).forEach(day => {
-                html += `
-                    <div class="cal-day ${selectedDate === day.date ? 'active' : ''}" onclick="selectDate('${day.date}', this)">
-                        <strong>${day.jalali_day_num}</strong>
-                        <span>${day.jalali_month_name.split(' ')[0]}</span>
-                    </div>
-                `;
+            rawCalendar.forEach(day => {
+                const monthYear = day.jalali_month_name;
+                if (!currentMonthObj || currentMonthObj.name !== monthYear) {
+                    currentMonthObj = { name: monthYear, days: [] };
+                    editCalendarDataMonths.push(currentMonthObj);
+                }
+                currentMonthObj.days.push({ original: day, dayNum: day.jalali_day_num, irDay: parseInt(day.ir_day, 10) });
             });
-            html += '</div>';
-            wrapper.innerHTML = html;
+
+            if (editCalendarDataMonths.length > 0) {
+                // پیدا کردن ماه جاری برای شروع
+                editCurrentMonthIndex = 0;
+                for (let j = 0; j < editCalendarDataMonths.length; j++) {
+                    if (editCalendarDataMonths[j].days.some(d => d.original.is_today)) {
+                        editCurrentMonthIndex = j; break;
+                    }
+                }
+                renderCalendarUI();
+            } else {
+                document.getElementById('calendar-wrapper').innerHTML = '<div style="color:#c0392b; font-size:12px; text-align:center;">ظرفیتی برای نمایش وجود ندارد.</div>';
+            }
         }
 
-        function selectDate(date, element) {
+        function renderCalendarUI() {
+            const wrapper = document.getElementById('calendar-wrapper');
+            const month = editCalendarDataMonths[editCurrentMonthIndex];
+            
+            let html = '<div class="dj-calendar-wrapper">';
+            html += '<div class="dj-calendar-header"><div class="dj-calendar-month"><span>📅</span> انتخاب تاریخ</div><div class="dj-calendar-nav"><button type="button" class="dj-calendar-nav-btn" onclick="changeMonth(-1)">›</button><button type="button" class="dj-calendar-nav-btn" onclick="changeMonth(1)">‹</button></div></div>';
+            html += `<div class="dj-calendar-month-label" id="editMonthLabel">${month.name}</div>`;
+            html += '<div class="dj-calendar-weekdays"><div class="dj-calendar-weekday">ش</div><div class="dj-calendar-weekday">ی</div><div class="dj-calendar-weekday">د</div><div class="dj-calendar-weekday">س</div><div class="dj-calendar-weekday">چ</div><div class="dj-calendar-weekday">پ</div><div class="dj-calendar-weekday friday">ج</div></div>';
+            html += '<div id="editDaysContainer" class="dj-calendar-grid"></div>';
+            html += '<div class="dj-calendar-legend"><div class="dj-calendar-legend-item"><span class="dj-calendar-legend-dot available"></span> قابل رزرو</div><div class="dj-calendar-legend-item"><span class="dj-calendar-legend-dot limited"></span> در انتظار</div><div class="dj-calendar-legend-item"><span class="dj-calendar-legend-dot full"></span> تکمیل</div></div></div>';
+            
+            wrapper.innerHTML = html;
+            renderCalendarDays();
+        }
+
+        function renderCalendarDays() {
+            const daysContainer = document.getElementById("editDaysContainer");
+            if (!daysContainer) return;
+            
+            const month = editCalendarDataMonths[editCurrentMonthIndex];
+            document.getElementById("editMonthLabel").textContent = month.name;
+            
+            const firstDayOffset = month.days[0].irDay;
+            let html = '';
+            let dayCount = 0;
+            
+            for (let i = 0; i < firstDayOffset; i++) { 
+                html += '<div class="dj-calendar-cell"><div class="dj-calendar-day empty"></div></div>'; 
+                dayCount++; 
+            }
+            
+            month.days.forEach(function (item) {
+                const day = item.original; 
+                let btnClass = 'dj-calendar-day'; 
+                let isDisabled = false;
+                
+                if (day.status === "passed") { btnClass += ' full'; isDisabled = true; } 
+                else if (day.status === "blocked") { 
+                    const isFriday = (item.irDay === 6); 
+                    if (isFriday) { btnClass += ' friday available'; } 
+                    else { btnClass += ' full'; } 
+                    isDisabled = true; 
+                } 
+                else { 
+                    if (day.has_pending) { btnClass += ' limited'; } 
+                    else if (day.status === "full" || !day.can_order) { btnClass += ' full'; isDisabled = true; } 
+                    else { btnClass += ' available'; } 
+                }
+                
+                if (selectedDate === day.date) btnClass += ' selected';
+                if (day.is_today) btnClass += ' today';
+                
+                let innerHTML = `<div style="font-size:13px; font-weight:900; margin:0; padding:0; line-height:1.1;">${item.dayNum}</div>`;
+                let statusLabel = '';
+                if (day.status === "passed") statusLabel = 'گذشته';
+                else if (day.status === "blocked") statusLabel = (item.irDay === 6) ? 'تعطیل' : 'غیرفعال';
+                else { 
+                    if (day.has_pending) statusLabel = 'در انتظار'; 
+                    else if (day.status === "full" || !day.can_order) statusLabel = 'تکمیل'; 
+                    else statusLabel = 'آزاد'; 
+                }
+                innerHTML += `<span class="dj-day-status">${statusLabel}</span>`;
+                
+                html += `<div class="dj-calendar-cell"><button type="button" class="${btnClass}" ${isDisabled ? 'disabled' : ''} data-date="${day.can_order ? day.date : ''}" onclick="selectDay(this)">${innerHTML}</button></div>`;
+                dayCount++;
+            });
+            
+            while (dayCount % 7 !== 0) { 
+                html += '<div class="dj-calendar-cell"><div class="dj-calendar-day empty"></div></div>'; 
+                dayCount++; 
+            }
+            
+            daysContainer.innerHTML = html;
+        }
+
+        function changeMonth(dir) {
+            const newIndex = editCurrentMonthIndex + dir;
+            if (newIndex >= 0 && newIndex < editCalendarDataMonths.length) {
+                editCurrentMonthIndex = newIndex;
+                renderCalendarUI();
+            }
+        }
+
+        function selectDay(btn) {
+            const date = btn.getAttribute('data-date');
+            if (!date) return;
+            
             selectedDate = date;
-            document.querySelectorAll('.cal-day').forEach(el => el.classList.remove('active'));
-            element.classList.add('active');
+            
+            // حذف کلاس active از بقیه روزها
+            document.querySelectorAll('.dj-calendar-day').forEach(el => el.classList.remove('selected'));
+            // اضافه کردن کلاس active به روز انتخاب شده
+            btn.classList.add('selected');
         }
 
         async function submitOrder() {
