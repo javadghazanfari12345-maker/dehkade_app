@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>داشبورد فارم | دهکده جوجه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ═══ استایل‌های دقیقاً کپی شده از farm/index.php سایت ═══ */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 20px; }
+        
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; position: sticky; top: 0; z-index: 50; border-radius: 0 0 20px 20px; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+
+        .main-content { max-width: 800px; margin: 0 auto; padding: 15px; }
+
+        /* بنر خوش‌آمدگویی */
+        .b2b-hero { background: linear-gradient(135deg, #133e24, #1a4d2e); border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 16px; box-shadow: 0 6px 15px rgba(15,51,32,0.15); border: 1px solid rgba(212,164,55,0.4); flex-wrap: wrap; gap: 12px; }
+        .b2b-hero-text h1 { margin: 0 0 4px; font-size: 16px; font-weight: 900; }
+        .b2b-hero-text p { margin: 0; font-size: 12px; color: #d1d5db; line-height: 1.5; }
+        .b2b-hero-badge { background: rgba(212, 164, 55, 0.2); color: #f0c75e; border: 1px solid #d4a437; padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+
+        /* کارت‌های فوری (تایمر) */
+        .farm-timer-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+        .farm-timer-card { background: linear-gradient(145deg, #fffde7 0%, #fff59d 100%); color: #1a1a1a; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(212, 164, 55, 0.25), inset 0 2px 5px rgba(255,255,255,0.8); border: 2px solid #fbc02d; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 15px; }
+        .farm-timer-card.urgent { background: linear-gradient(145deg, #ffecb3 0%, #ffca28 100%); border-color: #ff8f00; animation: blink-bg 1s infinite alternate; }
+        .farm-timer-card.delayed { background: linear-gradient(145deg, #f8d7da 0%, #f5c6cb 100%); border-color: #c0392b; color: #721c24; }
+        @keyframes blink-bg { 0% { opacity: 1; } 100% { opacity: 0.85; box-shadow: 0 0 20px rgba(255, 143, 0, 0.6); } }
+        .timer-card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed rgba(212, 164, 55, 0.5); padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+        .timer-title { font-size: 15px; font-weight: 900; margin: 0; color: #1a4d2e; display: flex; align-items: center; gap: 6px; }
+        .timer-order-code { font-size: 12px; font-weight: 800; background: #ffffff; color: #1a4d2e; padding: 4px 12px; border-radius: 6px; direction: ltr; font-family: Tahoma; border: 1px solid #fbc02d; }
+        .timer-card-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; text-align: right; background: rgba(255,255,255,0.6); padding: 12px; border-radius: 10px; border: 1px solid rgba(251, 192, 45, 0.3); }
+        .info-item { display: flex; flex-direction: column; gap: 3px; }
+        .info-label { font-size: 11px; color: #765a43; font-weight: 800; display: flex; align-items: center; gap: 4px; }
+        .info-value { font-size: 13px; color: #1a4d2e; font-weight: 900; }
+        .info-value.ltr { direction: ltr; text-align: right; font-family: Tahoma; }
+        .timer-clock-container { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 5px 0; }
+        .timer-date { font-size: 13px; font-weight: 800; background: #ffffff; color: #1a4d2e; padding: 6px 16px; border-radius: 20px; border: 1px solid #fbc02d; }
+        .timer-clock { font-family: Tahoma; direction: rtl; font-size: 20px; font-weight: 900; background: #1a4d2e; color: #f0c75e; padding: 10px 24px; border-radius: 12px; border: 2px solid #0f3320; }
+        .btn-action-ship { background: #1a4d2e; color: #fff; border: none; padding: 12px 30px; border-radius: 10px; font-weight: 900; font-size: 14px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 300px; margin: 0 auto; }
+        
+        /* گرید آمار */
+        .b2b-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .b2b-stat-card { background: #fff; border: 1px solid #eaded2; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.02); text-decoration: none; color: inherit; position: relative; }
+        .b2b-stat-card.featured { background: linear-gradient(135deg, #1a4d2e, #0f3320); color: #fff; border: none; }
+        .b2b-stat-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; width: 100%; }
+        .b2b-icon-wrap { width: 32px; height: 32px; border-radius: 8px; background: #f7f2ed; border: 1px solid #eaded2; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+        .b2b-stat-card.featured .b2b-icon-wrap { background: rgba(255,255,255,0.1); border-color: rgba(212,164,55,0.3); color: #f0c75e; }
+        .b2b-stat-title { font-size: 11.5px; font-weight: 800; color: #8a7565; }
+        .b2b-stat-card.featured .b2b-stat-title { color: #d4e0d4; }
+        .b2b-stat-value { font-size: 20px; font-weight: 900; color: #1a4d2e; direction: ltr; text-align: right; }
+        .b2b-stat-card.featured .b2b-stat-value { color: #f0c75e; }
+        .b2b-stat-value span { font-size: 11px; font-weight: 600; direction: rtl; }
+        .b2b-stat-action { margin-top: 10px; font-size: 10.5px; font-weight: 800; color: #d4a437; }
+
+        /* مرکز اقدامات */
+        .b2b-action-center { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 20px; border: 1px solid #eaded2; }
+        .b2b-action-title { font-size: 14px; font-weight: 800; color: #1a4d2e; margin-bottom: 12px; border-bottom: 1px dashed #eaded2; padding-bottom: 10px; }
+        .b2b-alert-box { background: #fff8e6; border: 1.5px solid #f0ddaa; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #8a6914; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
+        .b2b-alert-btn { background: #1a4d2e; color: #fff; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 11px; white-space: nowrap; font-weight: 800; }
+        .b2b-quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .b2b-quick-link { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; background: #fdfbf9; border: 1px solid #eaded2; border-radius: 10px; text-decoration: none; color: #1a4d2e; font-size: 11.5px; font-weight: 800; text-align: center; }
+        .b2b-quick-link .icon { font-size: 18px; }
+
+        /* آخرین سفارشات */
+        .recent-title { font-size: 13px; font-weight: 800; color: #1a4d2e; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .db-order-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: #fff; border: 1px solid #eaded2; border-radius: 8px; margin-bottom: 8px; text-decoration: none; color: inherit; }
+        .db-order-info h4 { margin: 0 0 2px; font-size: 12px; font-weight: 800; color: #1a4d2e; }
+        .db-order-info span { font-size: 10px; color: #8a7565; }
+        .status-badge { padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 800; border: 1px solid; }
+        .status-pending { background: #fff3e0; color: #f39c12; border-color: #ffcc80; }
+        .status-success { background: #e8f5e9; color: #27ae60; border-color: #a5d6a7; }
+        .status-process { background: #e3f2fd; color: #1565c0; border-color: #90caf9; }
+        .db-order-price { font-size: 11px; font-weight: 900; color: #1a4d2e; direction: ltr; text-align: left; }
+
+        /* مودال */
+        .farm-modal-backdrop { position: fixed; inset: 0; background: rgba(15,51,32,0.7); backdrop-filter: blur(4px); z-index: 999999; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+        .farm-modal-backdrop.active { display: flex; opacity: 1; }
+        .farm-modal { background: #fff; border-radius: 16px; width: 90%; max-width: 400px; padding: 20px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #eaded2; padding-bottom: 12px; margin-bottom: 16px; }
+        .modal-header h3 { margin: 0; font-size: 15px; font-weight: 900; color: #1a4d2e; }
+        .modal-close { background: none; border: none; font-size: 20px; color: #c0392b; cursor: pointer; }
+        .form-control { width:100%; padding:10px; border:1.5px solid #eaded2; border-radius:8px; }
+        .btn-submit { width:100%; padding:12px; border:none; border-radius:8px; background:#1a4d2e; color:#fff; font-weight:800; cursor:pointer; margin-top:10px; }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-title"><h1>داشبورد مدیریتی فارم</h1></div>
+        <a href="dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
+    </header>
+
+    <div class="main-content" id="farm-content">
+        <div style="text-align:center; padding:40px; color:#888;">در حال دریافت اطلاعات فارم...</div>
+    </div>
+
+    <!-- مودال ثبت ارسال -->
+    <div class="farm-modal-backdrop" id="shipModal">
+        <div class="farm-modal">
+            <div class="modal-header">
+                <h3>🚀 ثبت ارسال سفارش</h3>
+                <button type="button" class="modal-close" onclick="closeShipModal()">✕</button>
+            </div>
+            <form id="shipForm">
+                <input type="hidden" id="modal_order_id" value="">
+                <input type="hidden" id="modal_delivery_method" value="">
+                <p style="font-size:12px; color:#8a7565; line-height:1.8; margin-bottom:15px;">
+                    لطفاً اطلاعات ارسال سفارش <strong id="modal_order_code">...</strong> را وارد کنید.
+                </p>
+                
+                <div id="modal_fields_snap" style="display:none; margin-bottom:15px;">
+                    <label style="font-size:12px; font-weight:800; color:#4a3220;">شماره تماس راننده اسنپ</label>
+                    <input type="text" id="tracking_code" class="form-control" placeholder="مثال: 09123456789" maxlength="11" style="direction:ltr; text-align:left;">
+                </div>
+                
+                <div id="modal_fields_shipping" style="display:none; margin-bottom:15px;">
+                    <label style="font-size:12px; font-weight:800; color:#4a3220;">لینک یا کد بارنامه باربری</label>
+                    <input type="text" id="tracking_link" class="form-control" placeholder="لینک یا کد رهگیری بارنامه">
+                </div>
+                
+                <div id="modal_fields_pickup" style="display:none; background:#eaf7ee; border:1px solid #b7ddc3; color:#1a4d2e; padding:12px; border-radius:8px; font-size:13px; font-weight:700; margin-bottom:15px;">
+                    ✅ این سفارش از نوع تحویل حضوری است. آیا تحویل انجام شده است؟
+                </div>
+
+                <button type="submit" id="btnSubmitShip" class="btn-submit">💾 تایید و ثبت ارسال</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+        const userData = JSON.parse(localStorage.getItem('user_data'));
+
+        if (!token) window.location.href = 'login.html';
+        
+        // بررسی اینکه کاربر فارم‌دار است یا خیر
+        if (userData && userData.role !== 'farm_owner' && userData.role !== 'admin') {
+            document.getElementById('farm-content').innerHTML = `
+                <div style="text-align:center; padding:40px; background:#fff; border-radius:16px; border:1px solid #eaded2; margin:15px;">
+                    <div style="font-size:40px; margin-bottom:10px;">🚫</div>
+                    <h3 style="color:#c0392b; margin-bottom:10px;">دسترسی غیرمجاز</h3>
+                    <p style="font-size:13px; color:#666;">شما دسترسی به پنل فارم ندارید.</p>
+                    <a href="dashboard.html" style="display:inline-block; margin-top:15px; padding:10px 20px; background:#1a4d2e; color:#fff; border-radius:8px; text-decoration:none;">بازگشت</a>
+                </div>
+            `;
+        } else {
+            fetchFarmDashboard();
+        }
+
+        async function fetchFarmDashboard() {
+            try {
+                const res = await fetch(API_BASE + 'farm/dashboard.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    renderDashboard(data.data);
+                } else {
+                    document.getElementById('farm-content').innerHTML = `<div style="text-align:center; padding:20px; color:#c0392b;">${data.message}</div>`;
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('farm-content').innerHTML = '<div style="text-align:center; padding:20px; color:#c0392b;">خطا در ارتباط با سرور</div>';
+            }
+        }
+
+        function renderDashboard(data) {
+            const container = document.getElementById('farm-content');
+            
+            let html = `
+                <!-- بنر خوش‌آمدگویی -->
+                <div class="b2b-hero">
+                    <div class="b2b-hero-text">
+                        <h1>سلام، ${data.farm_info.name} عزیز 👋</h1>
+                        <p>به داشبورد مدیریتی خود خوش آمدید. وضعیت سفارشات و امور مالی را کنترل کنید.</p>
+                    </div>
+                    <div class="b2b-hero-badge"><span>✅</span> فارم فعال</div>
+                </div>
+            `;
+
+            // کارت‌های فوری (تایمر)
+            if (data.urgent_orders && data.urgent_orders.length > 0) {
+                html += `<div class="farm-timer-list">`;
+                data.urgent_orders.forEach(o => {
+                    const isUrgent = o.timer_target_timestamp > 0 && (o.timer_target_timestamp * 1000 - Date.now()) < 7200000; // کمتر از ۲ ساعت
+                    html += `
+                        <div class="farm-timer-card ${isUrgent ? 'urgent' : ''}">
+                            <div class="timer-card-header">
+                                <h3 class="timer-title">⏳ ${o.timer_label}</h3>
+                                <div class="timer-order-code">کد: ${o.order_code}</div>
+                            </div>
+                            <div class="timer-card-info-grid">
+                                <div class="info-item"><span class="info-label">👤 نام مشتری</span><span class="info-value">${o.customer_name}</span></div>
+                                <div class="info-item"><span class="info-label">📞 تماس</span><span class="info-value ltr">${o.customer_phone}</span></div>
+                                <div class="info-item"><span class="info-label">📍 استان / شهر</span><span class="info-value">${o.province} / ${o.city}</span></div>
+                                <div class="info-item"><span class="info-label">📦 محصول</span><span class="info-value">${o.product_name} × ${o.quantity}</span></div>
+                            </div>
+                            <div class="timer-clock-container">
+                                ${o.queue_date_jalali ? `<div class="timer-date">📅 تاریخ ارسال: ${o.queue_date_jalali} - تا ساعت ۱۸:۰۰</div>` : ''}
+                                <div class="timer-clock shipTimer" data-target="${o.timer_target_timestamp * 1000}">در حال محاسبه...</div>
+                            </div>
+                            <div class="timer-card-footer">
+                                <button type="button" class="btn-action-ship" onclick="openShipModal(${o.id}, '${o.order_code}', '${o.delivery_method}')">
+                                    🚀 ثبت ارسال برای این سفارش
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            // گرید آمار
+            html += `
+                <div class="b2b-stats-grid">
+                    <a href="farm-finance.html" class="b2b-stat-card featured">
+                        <div class="b2b-stat-header">
+                            <div class="b2b-icon-wrap">💰</div>
+                            <div class="b2b-stat-title">کیف پول درآمد فارم</div>
+                        </div>
+                        <div class="b2b-stat-value">${Number(data.stats.wallet_balance).toLocaleString()} <span>تومان</span></div>
+                        <div class="b2b-stat-action">مدیریت مالی ←</div>
+                    </a>
+                    <div class="b2b-stat-card">
+                        <div class="b2b-stat-header">
+                            <div class="b2b-icon-wrap">⚙️</div>
+                            <div class="b2b-stat-title">سفارشات فعال</div>
+                        </div>
+                        <div class="b2b-stat-value">${Number(data.stats.active_orders + data.stats.pending_orders)} <span>سفارش</span></div>
+                        <div class="b2b-stat-action">پیگیری ←</div>
+                    </div>
+                    <div class="b2b-stat-card">
+                        <div class="b2b-stat-header">
+                            <div class="b2b-icon-wrap">💵</div>
+                            <div class="b2b-stat-title">درآمد (تکمیل شده)</div>
+                        </div>
+                        <div class="b2b-stat-value">${Number(data.stats.total_revenue).toLocaleString()} <span>تومان</span></div>
+                        <div class="b2b-stat-action" style="color: #8a7565;">تسویه شده</div>
+                    </div>
+                    <div class="b2b-stat-card">
+                        <div class="b2b-stat-header">
+                            <div class="b2b-icon-wrap">📅</div>
+                            <div class="b2b-stat-title">ظرفیت تولید</div>
+                        </div>
+                        <div class="b2b-stat-value">0 <span>عدد</span></div>
+                        <div class="b2b-stat-action">مدیریت ظرفیت ←</div>
+                    </div>
+                </div>
+            `;
+
+            // مرکز اقدامات
+            html += `
+                <div class="b2b-action-center">
+                    <div class="b2b-action-title">⚡ مرکز اقدامات</div>
+            `;
+            
+            if (data.farm_info.sheba_status === 'none' || data.farm_info.sheba_status === 'rejected') {
+                html += `<div class="b2b-alert-box"><div>🏦 شما هنوز اطلاعات شبای خود را ثبت نکرده‌اید.</div><a href="farm-finance.html" class="b2b-alert-btn">ثبت شبا ←</a></div>`;
+            } else if (data.farm_info.sheba_status === 'pending') {
+                html += `<div class="b2b-alert-box"><div>⏳ اطلاعات شبای شما در انتظار تایید ادمین است.</div><a href="farm-finance.html" class="b2b-alert-btn" style="background:#d4a437; color:#1a4d2e;">مشاهده ←</a></div>`;
+            }
+            
+            if (data.stats.pending_orders > 0) {
+                html += `<div class="b2b-alert-box"><div>📦 شما <strong>${data.stats.pending_orders}</strong> سفارش جدید در انتظار تایید دارید.</div><a href="farm-orders.html" class="b2b-alert-btn">بررسی ←</a></div>`;
+            } else {
+                html += `
+                    <div class="b2b-quick-links">
+                        <a href="farm-orders.html" class="b2b-quick-link"><span class="icon">📦</span><span>مدیریت سفارشات</span></a>
+                        <a href="farm-finance.html" class="b2b-quick-link"><span class="icon">🏦</span><span>مالی و شبا</span></a>
+                        <a href="#" class="b2b-quick-link"><span class="icon">📅</span><span>مدیریت ظرفیت</span></a>
+                        <a href="#" class="b2b-quick-link"><span class="icon">🎫</span><span>پشتیبانی</span></a>
+                    </div>
+                `;
+            }
+            html += `</div>`;
+
+            // آخرین سفارشات
+            html += `
+                <div class="recent-title">
+                    <span>آخرین سفارشات</span>
+                    <a href="farm-orders.html" style="font-size: 11px; color:#d4a437; text-decoration:none;">مشاهده همه ←</a>
+                </div>
+            `;
+
+            if (data.recent_orders && data.recent_orders.length > 0) {
+                data.recent_orders.forEach(o => {
+                    let statusClass = 'status-pending';
+                    if (['delivered', 'completed'].includes(o.status)) statusClass = 'status-success';
+                    else if (['preparing', 'shipped'].includes(o.status)) statusClass = 'status-process';
+
+                    html += `
+                        <div class="db-order-item">
+                            <div class="db-order-info">
+                                <h4>${o.product_name} × ${o.quantity}</h4>
+                                <span>کد: ${o.order_code} | مشتری: ${o.customer_name}</span>
+                            </div>
+                            <div>
+                                <span class="status-badge ${statusClass}">${o.status}</span>
+                                <div class="db-order-price">${Number(o.final_price).toLocaleString()} ت</div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += `<div style="text-align: center; padding: 14px; background: #fff; border-radius: 8px; border: 1px dashed #eaded2; color: #8a7565; font-size: 11.5px;">هنوز سفارشی تخصیص نیافته است.</div>`;
+            }
+
+            container.innerHTML = html;
+            
+            // شروع تایمرها
+            updateTimers();
+            setInterval(updateTimers, 1000);
+        }
+
+        function updateTimers() {
+            document.querySelectorAll('.shipTimer').forEach(timerEl => {
+                const targetTime = parseInt(timerEl.getAttribute('data-target'));
+                const now = new Date().getTime();
+                const diff = targetTime - now;
+                
+                if (diff <= 0) {
+                    timerEl.innerHTML = '⏰ زمان به پایان رسیده!';
+                    timerEl.style.color = '#fff';
+                    timerEl.style.background = '#c0392b';
+                    return;
+                }
+                
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                let str = '';
+                if (days > 0) str += `<span style="font-size:18px;">${days}</span> روز و `;
+                str += `<span style="font-size:18px;">${hours}</span> ساعت و `;
+                str += `<span style="font-size:18px;">${minutes}</span> دقیقه و `;
+                str += `<span style="font-size:18px;">${seconds}</span> ثانیه`;
+                
+                timerEl.innerHTML = str;
+            });
+        }
+
+        // مودال
+        function openShipModal(orderId, orderCode, deliveryMethod) {
+            document.getElementById('modal_order_id').value = orderId;
+            document.getElementById('modal_delivery_method').value = deliveryMethod;
+            document.getElementById('modal_order_code').innerText = orderCode;
+            
+            document.getElementById('modal_fields_snap').style.display = 'none';
+            document.getElementById('modal_fields_shipping').style.display = 'none';
+            document.getElementById('modal_fields_pickup').style.display = 'none';
+            
+            const inputSnap = document.getElementById('tracking_code');
+            const inputShipping = document.getElementById('tracking_link');
+            
+            if (deliveryMethod === 'snap') {
+                document.getElementById('modal_fields_snap').style.display = 'block';
+                inputSnap.required = true;
+                inputShipping.required = false;
+            } else if (deliveryMethod === 'freight' || deliveryMethod === 'shipping') {
+                document.getElementById('modal_fields_shipping').style.display = 'block';
+                inputSnap.required = false;
+                inputShipping.required = true;
+            } else {
+                document.getElementById('modal_fields_pickup').style.display = 'block';
+                inputSnap.required = false;
+                inputShipping.required = false;
+            }
+            
+            document.getElementById('shipModal').classList.add('active');
+        }
+
+        function closeShipModal() { 
+            document.getElementById('shipModal').classList.remove('active'); 
+        }
+
+        document.getElementById('shipForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmitShip');
+            btn.innerText = '⏳ در حال ثبت...';
+            btn.disabled = true;
+
+            const orderId = document.getElementById('modal_order_id').value;
+            const trackingCode = document.getElementById('tracking_code').value;
+            const trackingLink = document.getElementById('tracking_link').value;
+
+            const payload = {
+                order_id: parseInt(orderId),
+                tracking_code: trackingCode,
+                tracking_link: trackingLink
+            };
+
+            try {
+                const res = await fetch(API_BASE + 'farm/ship_order.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    alert('✅ ' + data.message);
+                    window.location.reload();
+                } else {
+                    alert('❌ ' + data.message);
+                    btn.innerText = '💾 تایید و ثبت ارسال';
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                alert('❌ خطای ارتباط با سرور');
+                btn.innerText = '💾 تایید و ثبت ارسال';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
