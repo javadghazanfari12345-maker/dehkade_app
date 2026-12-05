@@ -58,9 +58,19 @@
     </nav>
     <script>
         const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const BASE_IMG_URL = 'https://dehkadejoje.ir/';
         const token = localStorage.getItem('user_token');
+        
         if (!token) window.location.href = 'login.html';
         else fetchProducts();
+
+        // تابع اصلاح آدرس عکس
+        function getImageUrl(path) {
+            if (!path || path === 'assets/logo.jpg') return 'icon-192.png';
+            if (path.startsWith('http')) return path;
+            return BASE_IMG_URL + path;
+        }
+
         async function fetchProducts() {
             const container = document.getElementById('products-container');
             try {
@@ -72,7 +82,8 @@
                         const isCourse = product.type === 'course';
                         const price = product.sale_price ? product.sale_price : product.price;
                         const oldPriceHtml = product.sale_price ? `<div class="product-old-price">${Number(product.price).toLocaleString()}</div>` : '';
-                        const imgUrl = product.image_main && product.image_main !== 'assets/logo.jpg' ? product.image_main : 'icon-192.png';
+                        const imgUrl = getImageUrl(product.image_main);
+                        
                         container.innerHTML += `
                             <a href="product-detail.html?slug=${product.slug}" class="product-card">
                                 <div class="product-top">
