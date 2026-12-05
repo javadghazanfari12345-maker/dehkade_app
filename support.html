@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>پشتیبانی | دهکده جوجه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 70px; }
+        
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 50; }
+        .header-title h1 { font-size: 16px; font-weight: 900; margin: 0; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+
+        .main-content { padding: 15px; max-width: 700px; margin: 0 auto; }
+
+        /* استایل‌های دقیقاً کپی شده از support.php سایت */
+        .support-hero { text-align: center; margin-bottom: 30px; background: #fff; border-radius: 20px; padding: 30px 20px; border: 1px solid #eaded2; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .support-hero h1 { font-size: 20px; color: #1a4d2e; margin-bottom: 10px; font-weight: 900; }
+        .support-hero p { font-size: 13px; color: #8a7565; line-height: 1.8; margin: 0 auto; }
+
+        .faq-section { margin-bottom: 30px; }
+        .faq-category-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 900; color: #1a4d2e; margin: 24px 0 16px; padding-bottom: 10px; border-bottom: 2px dashed #eaded2; }
+        .faq-category-title .subtitle { font-size: 11px; color: #8a7565; font-weight: 700; margin-right: auto; }
+        
+        .faq-item { border: 1px solid #eaded2; border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: #fff; transition: 0.3s; }
+        .faq-item[open] { border-color: #d4a437; box-shadow: 0 4px 12px rgba(212,164,55,0.08); }
+        .faq-item summary { padding: 16px; font-weight: 800; color: #2c2c2c; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; user-select: none; font-size: 13px; }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: '➕'; color: #d4a437; font-size: 14px; transition: 0.3s; }
+        .faq-item[open] summary::after { content: '➖'; }
+        .faq-content { padding: 0 16px 16px; font-size: 12.5px; color: #555; line-height: 2; border-top: 1px solid #f0e8de; padding-top: 16px; margin-top: 4px; }
+        .faq-content ul { margin: 5px 0; padding-right: 20px; }
+        .faq-content li { margin-bottom: 8px; }
+        
+        .faq-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 8px 16px; background: #eaf7ee; color: #1a4d2e; border: 1px solid #b7ddc3; border-radius: 8px; font-size: 12px; font-weight: 800; text-decoration: none; transition: all 0.2s ease; }
+        .faq-btn:hover { background: #1a4d2e; color: #fff; border-color: #1a4d2e; }
+
+        .faq-item.faq-warning { border-color: #f5c6c6; background: #fdfbf9; }
+        .faq-item.faq-warning summary { color: #c0392b; }
+        .faq-item.faq-warning summary::after { color: #c0392b; }
+        .faq-item.faq-warning[open] { border-color: #c0392b; box-shadow: 0 4px 12px rgba(192,57,43,0.1); }
+        .faq-item.faq-warning .faq-content { color: #721c24; }
+
+        .bottom-ticket-cta { background: #fff; border: 2px dashed #d4a437; border-radius: 16px; padding: 30px 20px; text-align: center; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(212,164,55,0.08); }
+        .bottom-ticket-cta h3 { font-size: 16px; font-weight: 900; color: #1a4d2e; margin-bottom: 10px; }
+        .bottom-ticket-cta p { font-size: 12px; color: #8a7565; margin-bottom: 20px; line-height: 1.8; }
+        .btn-ticket { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #1a4d2e, #0f3320); color: #fff; padding: 14px 30px; border-radius: 12px; font-weight: 900; font-size: 14px; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(26,77,46,0.25); }
+
+        .eitaa-support { background: #fffaf0; border: 1px dashed #f39c12; border-radius: 16px; padding: 24px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+        .eitaa-support h3 { font-size: 15px; font-weight: 900; color: #d35400; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .eitaa-support p { font-size: 12px; color: #8a7565; margin-bottom: 16px; }
+        .eitaa-support .btn { background: #e67e22; color: #fff; padding: 10px 24px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 13px; transition: 0.2s; }
+
+        /* مودال ثبت تیکت */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,51,32,0.85); backdrop-filter: blur(8px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 15px; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: #fff; border-radius: 20px; width: 100%; max-width: 450px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+        .modal-header { padding: 15px 20px; border-bottom: 2px dashed #eaded2; display: flex; justify-content: space-between; align-items: center; background: #fdfbf9; }
+        .modal-header h3 { margin: 0; font-size: 16px; color: #1a4d2e; }
+        .modal-body { padding: 20px; overflow-y: auto; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 12.5px; font-weight: 800; color: #4a3220; margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 12px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 13.5px; background: #fdfbf9; outline: none; }
+        .form-control:focus { border-color: #d4a437; background: #fff; }
+        .modal-footer { padding: 15px 20px; border-top: 1px solid #eaded2; background: #fdfbf9; display: flex; gap: 10px; }
+        .btn-submit { flex: 2; padding: 12px; background: #1a4d2e; color: #fff; border: none; border-radius: 10px; font-family: inherit; font-weight: 900; cursor: pointer; }
+        .btn-close { flex: 1; padding: 12px; background: #eee; color: #555; border: none; border-radius: 10px; font-family: inherit; font-weight: 900; cursor: pointer; }
+        .alert { padding: 10px; border-radius: 8px; font-size: 12px; margin-bottom: 15px; text-align: center; display: none; }
+        .alert-error { background: #fdecec; color: #c0392b; border: 1px solid #f5c6c6; }
+        .alert-success { background: #eaf7ee; color: #1a4d2e; border: 1px solid #b7ddc3; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-title"><h1>مرکز پشتیبانی</h1></div>
+        <a href="dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
+    </header>
+
+    <div class="main-content">
+        <section class="support-hero">
+            <h1>مرکز راهنمایی و پشتیبانی</h1>
+            <p>کاربر گرامی، جهت صرفه‌جویی در زمان شما، اکثر سوالات و ابهامات در بخش سوالات متداول زیر پاسخ داده شده است. لطفاً پیش از ثبت تیکت، این بخش را مطالعه فرمایید.</p>
+        </section>
+
+        <section class="faq-section">
+            <div class="faq-category-title"><span>👤 ثبت‌نام و حساب کاربری</span></div>
+            <details class="faq-item">
+                <summary>کد تایید (OTP) برای من ارسال نمی‌شود، چه کنم؟</summary>
+                <div class="faq-content">ابتدا از صحت شماره موبایل وارد شده اطمینان حاصل کنید. در صورت عدم دریافت کد، از دکمه «ارسال مجدد» استفاده نمایید.</div>
+            </details>
+            <details class="faq-item">
+                <summary>چگونه رمز عبورم را تغییر دهم؟</summary>
+                <div class="faq-content">وارد پنل کاربری شوید، از منوی «امنیت»، گزینه «تغییر رمز عبور» را انتخاب کرده و پس از تایید هویت، رمز جدید خود را تنظیم کنید.</div>
+            </details>
+            <details class="faq-item">
+                <summary>چرا کد ملی من پس از ثبت‌نام قابل تغییر نیست؟</summary>
+                <div class="faq-content">جهت حفظ امنیت حساب کاربری، جلوگیری از سوءاستفاده و احراز هویت دقیق، کد ملی پس از ثبت اولیه به صورت سیستمی قفل شده و غیرقابل تغییر است.</div>
+            </details>
+
+            <div class="faq-category-title"><span>📦 سفارشات و ارسال</span></div>
+            <details class="faq-item">
+                <summary>چرا سفارش من نهایی نمی‌شود؟ (در انتظار پرداخت)</summary>
+                <div class="faq-content">سفارش شما تنها زمانی نهایی می‌شود که موجودی کیف پول شما با مبلغ فاکتور برابر باشد. با پرداخت کسری، سفارش بلافاصله به صورت خودکار نهایی می‌شود.</div>
+            </details>
+            <details class="faq-item">
+                <summary>آیا می‌توانم سفارشم را ویرایش کنم؟</summary>
+                <div class="faq-content">بله، تا پیش از نهایی شدن سفارش، شما مجاز هستید تا ۳ مرتبه در روز از طریق صفحه «جزئیات سفارش»، تاریخ ارسال یا تعداد را تغییر دهید.</div>
+            </details>
+            <details class="faq-item">
+                <summary>تحویل بار چه شرایطی دارد؟</summary>
+                <div class="faq-content">به دلیل حساسیت موجودات زنده، تحویل بار باید حداکثر تا ۲۴ ساعت پس از ارسال انجام شود. تاخیر در تحویل، مسئولیت سلب تضمین را بر عهده خریدار می‌گذارد.</div>
+            </details>
+
+            <div class="faq-category-title"><span>💳 کیف پول و پرداخت</span></div>
+            <details class="faq-item">
+                <summary>چگونه موجودی کیف پول خود را افزایش دهم؟</summary>
+                <div class="faq-content">از روش کارت به کارت استفاده کرده، تصویر رسید و شماره پیگیری را در صفحه کیف پول آپلود کنید. پس از تایید کارشناسان مالی، مبلغ بلافاصله به موجودی شما اضافه می‌شود.</div>
+            </details>
+            <details class="faq-item faq-warning">
+                <summary>شرایط استرداد وجه نقدی به چه صورت است؟</summary>
+                <div class="faq-content">با توجه به ماهیت محصولات و هزینه‌های تولید، امکان استرداد وجه نقدی وجود ندارد. طبق قوانین، جبران خسارات صرفاً به صورت واریز اعتبار به کیف پول انجام می‌شود.</div>
+            </details>
+
+            <div class="faq-category-title"><span>🥚 تضمین و محاسبات</span></div>
+            <details class="faq-item">
+                <summary>درصد تضمین نطفه‌داری چقدر است و محاسبات آن چگونه انجام می‌شود؟</summary>
+                <div class="faq-content">مجموعه دهکده جوجه، تضمین نطفه‌داری محصولات خود را بر اساس درصد تعیین شده ارائه می‌دهد. مبلغ محاسبه شده، بلافاصله به عنوان اعتبار خرید به موجودی کیف پول شما افزوده می‌شود.</div>
+            </details>
+        </section>
+
+        <section class="bottom-ticket-cta">
+            <h3>پاسخ سوال خود را پیدا نکردید؟</h3>
+            <p>در صورت بروز چالش خاص، مغایرت در سفارش، یا نیاز به بررسی کارشناسانه، از طریق دکمه زیر تیکت ثبت کنید.</p>
+            <button onclick="openTicketModal()" class="btn-ticket">🎫 ثبت تیکت پشتیبانی</button>
+        </section>
+
+        <section class="eitaa-support">
+            <h3>💬 نیاز به ارتباط سریع‌تر دارید؟</h3>
+            <p>در صورت تمایل به گفتگو در پیام‌رسان، می‌توانید از طریق ایتا با ما در تماس باشید. <br><strong>(لطفاً کد سفارش خود را در پیام ذکر کنید)</strong></p>
+            <a href="https://eitaa.com/Jfmy1402" target="_blank" class="btn">ورود به چت ایتا</a>
+        </section>
+    </div>
+
+    <!-- مودال ثبت تیکت -->
+    <div class="modal-overlay" id="ticketModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎫 ثبت تیکت جدید</h3>
+                <button onclick="closeTicketModal()" style="background:none; border:none; font-size:20px; color:#c0392b; cursor:pointer;">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="ticket-alert" class="alert"></div>
+                <div class="form-group">
+                    <label>دسته‌بندی</label>
+                    <select id="ticket-cat" class="form-control">
+                        <option value="order">سفارشات</option>
+                        <option value="payment">مالی و پرداخت</option>
+                        <option value="hatch_warranty">تضمین نطفه</option>
+                        <option value="account">حساب کاربری</option>
+                        <option value="general">عمومی</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>موضوع</label>
+                    <input type="text" id="ticket-subject" class="form-control" placeholder="مثلاً: پیگیری سفارش DJ-...">
+                </div>
+                <div class="form-group">
+                    <label>متن پیام</label>
+                    <textarea id="ticket-msg" class="form-control" rows="4" placeholder="توضیحات خود را کامل بنویسید..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="submitTicket()" id="btnSubmitTicket" class="btn-submit">ارسال تیکت</button>
+                <button onclick="closeTicketModal()" class="btn-close">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+
+        function openTicketModal() {
+            if (!token) return window.location.href = 'login.html';
+            document.getElementById('ticketModal').classList.add('active');
+        }
+
+        function closeTicketModal() {
+            document.getElementById('ticketModal').classList.remove('active');
+        }
+
+        async function submitTicket() {
+            const btn = document.getElementById('btnSubmitTicket');
+            const alertBox = document.getElementById('ticket-alert');
+            alertBox.style.display = 'none';
+
+            const cat = document.getElementById('ticket-cat').value;
+            const subject = document.getElementById('ticket-subject').value.trim();
+            const msg = document.getElementById('ticket-msg').value.trim();
+
+            if (subject.length < 3) {
+                alertBox.innerText = 'موضوع باید حداقل ۳ کاراکتر باشد.';
+                alertBox.className = 'alert alert-error';
+                alertBox.style.display = 'block';
+                return;
+            }
+            if (msg.length < 10) {
+                alertBox.innerText = 'متن پیام باید حداقل ۱۰ کاراکتر باشد.';
+                alertBox.className = 'alert alert-error';
+                alertBox.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'در حال ارسال...';
+
+            try {
+                const res = await fetch(API_BASE + 'customer/ticket_create.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ category: cat, subject: subject, message: msg })
+                });
+                const data = await res.json();
+
+                if (data.ok) {
+                    alertBox.innerText = '✅ ' + data.message;
+                    alertBox.className = 'alert alert-success';
+                    alertBox.style.display = 'block';
+                    document.getElementById('ticket-subject').value = '';
+                    document.getElementById('ticket-msg').value = '';
+                    setTimeout(() => closeTicketModal(), 2000);
+                } else {
+                    alertBox.innerText = '❌ ' + data.message;
+                    alertBox.className = 'alert alert-error';
+                    alertBox.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerText = 'ارسال تیکت';
+                }
+            } catch (err) {
+                alertBox.innerText = 'خطا در ارتباط با سرور.';
+                alertBox.className = 'alert alert-error';
+                alertBox.style.display = 'block';
+                btn.disabled = false;
+                btn.innerText = 'ارسال تیکت';
+            }
+        }
+    </script>
+</body>
+  </html>
