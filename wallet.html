@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>کیف پول | دهکده جوجه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ═══ استایل‌های دقیقاً کپی شده از wallet.php سایت ═══ */
+        body { font-family: 'Vazirmatn', Tahoma, sans-serif; background-color: #fcfbf9; padding-bottom: 70px; margin: 0; }
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 50; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+        .header-icons { display: flex; gap: 10px; }
+        .icon-btn { width: 35px; height: 35px; border-radius: 8px; border: 1px solid #d4a437; display: flex; justify-content: center; align-items: center; color: #d4a437; cursor: pointer; text-decoration: none; background: rgba(255,255,255,0.05); }
+        
+        .main-content { padding: 15px; max-width: 600px; margin: 0 auto; }
+        
+        /* کارت کیف پول مشکی */
+        .wallet-card { background: linear-gradient(135deg, #0a2616 0%, #06120b 100%); border-radius: 24px; padding: 30px 25px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.1); margin-bottom: 25px; min-height: 220px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .wc-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 140px; font-weight: 900; color: rgba(255, 255, 255, 0.02); font-family: 'Segoe UI', sans-serif; pointer-events: none; }
+        .wc-top-row { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; }
+        .wc-brand { font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #fff; opacity: 0.9; }
+        .wallet-chip { width: 45px; height: 32px; background: linear-gradient(135deg, #e0e0e0 0%, #a0a0a0 50%, #e0e0e0 100%); border-radius: 6px; box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.5); }
+        .wc-bottom { position: relative; z-index: 2; margin-top: auto; display: flex; flex-direction: column; justify-content: flex-end; margin-top: 50px; }
+        .wallet-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 5px; }
+        .wallet-balance { font-size: 52px; font-weight: 900; display: flex; align-items: baseline; gap: 10px; direction: ltr; font-family: 'Segoe UI', sans-serif; color: #ffffff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.25); }
+        .wallet-balance span { font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.6); direction: rtl; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+
+        /* دکمه شارژ */
+        .wallet-action-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 30px; }
+        .btn-charge { background: linear-gradient(135deg, #d4a437, #f0c75e); border: none; color: #0a2616; padding: 14px 35px; border-radius: 50px; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 220px; box-shadow: 0 6px 20px rgba(212, 164, 55, 0.4); }
+        .btn-charge:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(212, 164, 55, 0.6); }
+
+        /* تاریخچه */
+        .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .history-header h3 { font-size: 16px; color: #1a202c; font-weight: 800; margin: 0; }
+        .tx-filters { display: flex; gap: 10px; overflow-x: auto; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; scrollbar-width: none; }
+        .tx-filter-tab { background: transparent; border: none; border-bottom: 2px solid transparent; color: #64748b; padding: 8px 5px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .tx-filter-tab.active { border-bottom-color: #d4a437; color: #1a4d2e; }
+        
+        .tx-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #fff; border: 1px solid #f1f5f9; border-radius: 16px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .tx-info { display: flex; align-items: center; gap: 12px; }
+        .tx-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .tx-icon.in { background: #ecfdf5; color: #059669; }
+        .tx-icon.out { background: #fef2f2; color: #dc2626; }
+        .tx-icon.pending { background: #fffbeb; color: #d97706; }
+        .tx-details h4 { margin: 0 0 4px; font-size: 13px; color: #1e293b; font-weight: 700; }
+        .tx-details span { font-size: 11px; color: #64748b; }
+        .tx-amount { font-size: 15px; font-weight: 800; direction: ltr; font-family: 'Segoe UI', sans-serif; }
+        .tx-amount.in { color: #059669; }
+        .tx-amount.out { color: #dc2626; }
+        .tx-amount.pending { color: #d97706; }
+        .tx-action-btn { background: transparent; border: none; font-size: 16px; cursor: pointer; color: #cbd5e1; }
+        .tx-action-btn:hover { color: #dc2626; }
+
+        /* مودال شارژ */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,51,32,0.85); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 15px; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: #fff; border-radius: 24px; padding: 25px 20px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; }
+        .modal-close { position: absolute; top: 15px; left: 15px; background: #f4f1ed; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; color: #8a7565; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        
+        .charge-tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid #f0e8de; padding-bottom: 10px; }
+        .charge-tab { background: none; border: none; padding: 8px 16px; font-family: inherit; font-size: 13px; font-weight: 800; color: #8a7565; cursor: pointer; border-radius: 8px; }
+        .charge-tab.active { background: #eaf7ee; color: #1a4d2e; }
+        .charge-content { display: none; } .charge-content.active { display: block; }
+        
+        .form-group { margin-bottom: 15px; } 
+        .form-group label { display: block; font-size: 12.5px; font-weight: 800; color: #1a4d2e; margin-bottom: 6px; }
+        .form-group input { width: 100%; padding: 12px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 14px; background: #fdfbf9; outline: none; box-sizing: border-box; }
+        .form-group input:focus { border-color: #d4a437; background: #fff; }
+        
+        .upload-wrapper { border: 2px dashed #d4a437; border-radius: 14px; padding: 20px 15px; text-align: center; background: #fffdf5; cursor: pointer; position: relative; }
+        .upload-wrapper input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+        .upload-icon { font-size: 32px; margin-bottom: 8px; }
+        .upload-text { font-size: 13px; font-weight: 800; color: #1a4d2e; margin-bottom: 4px; }
+        
+        .btn-submit { width: 100%; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #1a4d2e, #0f3320); color: #fff; font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer; margin-top: 10px; }
+
+        /* منوی پایین */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; height: 65px; z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: bold; gap: 5px; }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: #d4a437; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-title"><h1>کیف پول</h1></div>
+        <div class="header-icons">
+            <a href="dashboard.html" class="icon-btn"><i class="fa-solid fa-house"></i></a>
+        </div>
+    </header>
+
+    <div class="main-content">
+        
+        <!-- کارت موجودی -->
+        <div class="wallet-card">
+            <div class="wc-watermark">DJ</div>
+            <div class="wc-top-row">
+                <div class="wallet-chip"></div>
+                <div class="wc-brand">DEHKADE JOJEH</div>
+            </div>
+            <div class="wc-bottom">
+                <div class="wallet-label">موجودی کیف پول شما</div>
+                <div class="wallet-balance" id="balance-display">0 <span>تومان</span></div>
+            </div>
+        </div>
+
+        <!-- دکمه افزایش موجودی -->
+        <div class="wallet-action-wrapper">
+            <button class="btn-charge" onclick="openChargeModal()">
+                <i class="fa-solid fa-plus"></i> افزایش موجودی
+            </button>
+        </div>
+
+        <!-- تاریخچه تراکنش‌ها -->
+        <div class="history-header">
+            <h3>📜 تاریخچه تراکنش‌ها</h3>
+        </div>
+
+        <div class="tx-filters" id="txFilters">
+            <button class="tx-filter-tab active" onclick="filterTx('all', this)">همه</button>
+            <button class="tx-filter-tab" onclick="filterTx('deposit', this)">واریزها</button>
+            <button class="tx-filter-tab" onclick="filterTx('withdraw', this)">برداشت‌ها</button>
+            <button class="tx-filter-tab" onclick="filterTx('pending', this)">در انتظار</button>
+        </div>
+
+        <div id="transactions-list">
+            <div style="text-align:center; padding:20px; color:#888;">در حال بارگذاری...</div>
+        </div>
+
+    </div>
+
+    <!-- منوی پایین -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i><span>خانه</span></a>
+        <a href="shop.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i><span>فروشگاه</span></a>
+        <a href="orders.html" class="nav-item"><i class="fa-solid fa-box"></i><span>سفارشات</span></a>
+        <a href="wallet.html" class="nav-item active"><i class="fa-solid fa-wallet"></i><span>کیف پول</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>پنل‌ها</span></a>
+    </nav>
+
+    <!-- مودال شارژ -->
+    <div class="modal-overlay" id="chargeModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeChargeModal()">✕</button>
+            
+            <div class="charge-tabs">
+                <button class="charge-tab active" onclick="switchTab('card')">💳 کارت به کارت</button>
+                <button class="charge-tab" onclick="switchTab('gift')">🎁 کد هدیه</button>
+            </div>
+
+            <div id="tab-card" class="charge-content active">
+                <div class="form-group">
+                    <label>شماره کارت مقصد</label>
+                    <input type="text" id="cardNumber" readonly style="text-align:center; letter-spacing:1px; font-weight:bold; direction:ltr;">
+                </div>
+                <div class="form-group">
+                    <label>۴ رقم آخر کارت شما</label>
+                    <input type="text" id="cardLast4" maxlength="4" placeholder="----">
+                </div>
+                <div class="form-group">
+                    <label>نام صاحب حساب</label>
+                    <input type="text" id="cardOwnerName" placeholder="نام و نام خانوادگی">
+                </div>
+                <div class="form-group">
+                    <label>مبلغ واریزی (تومان)</label>
+                    <input type="text" id="chargeAmount" placeholder="مثلاً 500,000">
+                </div>
+                <div class="form-group">
+                    <label>شماره پیگیری</label>
+                    <input type="text" id="trackingCode" placeholder="شماره پیگیری بانکی">
+                </div>
+                <div class="form-group">
+                    <label>تصویر رسید</label>
+                    <div class="upload-wrapper">
+                        <input type="file" id="receiptFile" accept="image/*" onchange="previewImage(event)">
+                        <div class="upload-icon">📸</div>
+                        <div class="upload-text" id="fileNameDisplay">برای آپلود کلیک کنید</div>
+                    </div>
+                </div>
+                <button class="btn-submit" onclick="submitCharge()">ثبت رسید</button>
+            </div>
+
+            <div id="tab-gift" class="charge-content">
+                <div class="form-group">
+                    <label>کد هدیه خود را وارد کنید</label>
+                    <input type="text" id="giftCode" placeholder="کد هدیه">
+                </div>
+                <button class="btn-submit" style="background:#d4a437; color:#1a4d2e;" onclick="submitGift()">اعمال کد</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+        if (!token) window.location.href = 'login.html';
+
+        let currentTransactions = [];
+        let selectedFile = null;
+
+        async function fetchWallet() {
+            try {
+                const res = await fetch(API_BASE + 'customer/wallet.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    // آپدیت موجودی
+                    document.getElementById('balance-display').innerHTML = Number(data.balance).toLocaleString() + ' <span>تومان</span>';
+                    
+                    // آپدیت شماره کارت در فرم
+                    document.getElementById('cardNumber').value = data.card_number;
+                    
+                    // رندر تراکنش‌ها
+                    currentTransactions = data.transactions;
+                    renderTransactions(currentTransactions);
+                }
+            } catch (err) {
+                console.error('Error fetching wallet:', err);
+            }
+        }
+
+        function renderTransactions(txs) {
+            const container = document.getElementById('transactions-list');
+            if (!txs || txs.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:30px; background:#fff; border-radius:16px; border:1px dashed #cbd5e1; color:#64748b;">هنوز تراکنشی ثبت نشده است.</div>';
+                return;
+            }
+
+            let html = '';
+            txs.forEach(tx => {
+                if (tx.is_hidden_by_user == 1) return; // مخفی شده‌ها را نشان نده
+
+                const isDeposit = ['deposit', 'bonus', 'refund', 'adjustment'].includes(tx.entry_type);
+                const isPending = tx.status === 'pending';
+                
+                let iconClass = isDeposit ? 'in' : 'out';
+                let icon = isDeposit ? '💵' : '🏦';
+                if (isPending) { iconClass = 'pending'; icon = '⏳'; }
+
+                const sign = isDeposit ? '+' : '';
+                
+                html += `
+                    <div class="tx-item" data-type="${isDeposit ? 'deposit' : 'withdraw'}" data-status="${tx.status}">
+                        <div class="tx-info">
+                            <div class="tx-icon ${iconClass}">${icon}</div>
+                            <div class="tx-details">
+                                <h4>${tx.description.substring(0, 30)}...</h4>
+                                <span>${tx.created_at.split(' ')[0]}</span>
+                            </div>
+                        </div>
+                        <div class="tx-amount ${iconClass}">
+                            ${sign}${Number(tx.amount).toLocaleString()} <span style="font-size:10px;">تومان</span>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            filterTx('all', document.querySelector('.tx-filter-tab.active'));
+        }
+
+        function filterTx(type, btn) {
+            document.querySelectorAll('.tx-filter-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.tx-item').forEach(item => {
+                const itemType = item.getAttribute('data-type');
+                const itemStatus = item.getAttribute('data-status');
+                
+                if (type === 'all') {
+                    item.style.display = 'flex';
+                } else if (type === 'pending') {
+                    item.style.display = itemStatus === 'pending' ? 'flex' : 'none';
+                } else {
+                    item.style.display = itemType === type ? 'flex' : 'none';
+                }
+            });
+        }
+
+        function openChargeModal() { document.getElementById('chargeModal').classList.add('active'); }
+        function closeChargeModal() { document.getElementById('chargeModal').classList.remove('active'); }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.charge-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.charge-content').forEach(c => c.classList.remove('active'));
+            if(tab === 'card') {
+                document.querySelector('.charge-tab:nth-child(1)').classList.add('active');
+                document.getElementById('tab-card').classList.add('active');
+            } else {
+                document.querySelector('.charge-tab:nth-child(2)').classList.add('active');
+                document.getElementById('tab-gift').classList.add('active');
+            }
+        }
+
+        function previewImage(event) {
+            selectedFile = event.target.files[0];
+            if (selectedFile) {
+                document.getElementById('fileNameDisplay').innerText = selectedFile.name;
+            }
+        }
+
+        async function submitCharge() {
+            const last4 = document.getElementById('cardLast4').value.trim();
+            const owner = document.getElementById('cardOwnerName').value.trim();
+            const amount = document.getElementById('chargeAmount').value.replace(/,/g, '');
+            const tracking = document.getElementById('trackingCode').value.trim();
+
+            if (!last4 || !owner || !amount || !tracking || !selectedFile) {
+                alert('لطفاً همه فیلدها را پر کنید و تصویر رسید را آپلود کنید.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('amount', amount);
+            formData.append('tracking_code', tracking);
+            formData.append('card_last4', last4);
+            formData.append('card_owner_name', owner);
+            formData.append('receipt', selectedFile);
+
+            try {
+                const res = await fetch(API_BASE + 'customer/wallet_charge.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    body: formData
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    alert('✅ رسید با موفقیت ثبت شد و در انتظار تایید مدیر است.');
+                    closeChargeModal();
+                    fetchWallet(); // آپدیت مجدد لیست
+                } else {
+                    alert('❌ ' + data.message);
+                }
+            } catch (err) {
+                alert('❌ خطا در ارتباط با سرور');
+            }
+        }
+
+        async function submitGift() {
+            const code = document.getElementById('giftCode').value.trim();
+            if (!code) return alert('کد را وارد کنید');
+
+            try {
+                const res = await fetch(API_BASE + 'customer/wallet_gift.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    alert('✅ کد هدیه با موفقیت اعمال شد.');
+                    closeChargeModal();
+                    fetchWallet(); // آپدیت مجدد لیست
+                } else {
+                    alert('❌ ' + data.message);
+                }
+            } catch (err) {
+                alert('❌ خطا در ارتباط با سرور');
+            }
+        }
+
+        // شروع
+        fetchWallet();
+
+    </script>
+</body>
+</html>
