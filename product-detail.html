@@ -42,11 +42,19 @@
     <script>
         const token = localStorage.getItem('user_token');
         const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const BASE_IMG_URL = 'https://dehkadejoje.ir/';
         const slug = new URLSearchParams(window.location.search).get('slug');
         let currentProductId = null;
+        
         if (!token) window.location.href = 'login.html';
         else if (!slug) window.location.href = 'shop.html';
         else fetchDetail();
+
+        function getImageUrl(path) {
+            if (!path || path === 'assets/logo.jpg') return 'icon-192.png';
+            if (path.startsWith('http')) return path;
+            return BASE_IMG_URL + path;
+        }
         
         async function fetchDetail() {
             const container = document.getElementById('product-content');
@@ -57,7 +65,7 @@
                     const p = data.product;
                     currentProductId = p.id;
                     const price = p.sale_price ? p.sale_price : p.price;
-                    const imgUrl = p.image_main && p.image_main !== 'assets/logo.jpg' ? p.image_main : 'icon-192.png';
+                    const imgUrl = getImageUrl(p.image_main);
                     
                     let featuresHtml = '';
                     if (p.features && p.features.length > 0) {
@@ -69,7 +77,7 @@
                         <div class="content">
                             <h1 class="title">${p.name}</h1>
                             <div class="tags">
-                                <span class="tag">${p.category}</span>
+                                <span class="tag">${p.category || 'محصول'}</span>
                                 <span class="tag">${p.unit}</span>
                             </div>
                             <p class="desc">${p.description || p.short_description || 'بدون توضیحات'}</p>
