@@ -9,30 +9,43 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
         body { background-color: #fcfbf9; padding-bottom: 70px; }
+        
         .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 50; }
-        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; }
-        .header-title p { font-size: 11px; color: #d4d4d4; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+        .header-title p { font-size: 11px; color: #d4d4d4; margin-top: 2px; }
         .header-icons { display: flex; gap: 10px; }
         .icon-btn { width: 35px; height: 35px; border-radius: 8px; border: 1px solid #d4a437; display: flex; justify-content: center; align-items: center; color: #d4a437; cursor: pointer; text-decoration: none; }
-        .welcome-banner { background-color: #1a4d2e; margin: 15px; border-radius: 15px; padding: 25px 15px; text-align: center; color: white; box-shadow: 0 6px 15px rgba(26,77,46,0.2); }
+        
+        .main-content { padding: 15px; max-width: 600px; margin: 0 auto; }
+        
+        .welcome-banner { background-color: #1a4d2e; margin-bottom: 20px; border-radius: 15px; padding: 25px 15px; text-align: center; color: white; box-shadow: 0 6px 15px rgba(26,77,46,0.2); }
         .welcome-banner h2 { font-size: 16px; font-weight: 900; margin-bottom: 8px; }
         .welcome-banner p { font-size: 12px; line-height: 1.8; color: #e5e7eb; margin-bottom: 12px; }
         .welcome-badge { display: inline-block; background-color: rgba(212,164,55,0.2); border: 1px solid #d4a437; color: #f4d03f; padding: 5px 15px; border-radius: 50px; font-size: 12px; font-weight: bold; }
-        .grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 15px; margin-bottom: 20px; }
-        .card { background: white; border: 1px solid #eaded2; border-radius: 15px; padding: 15px; text-align: center; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        
+        /* گرید کارت‌ها */
+        .grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .card { background: white; border: 1px solid #eaded2; border-radius: 15px; padding: 15px; text-align: center; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: 0.2s; }
+        .card:hover { border-color: #d4a437; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(212,164,55,0.15); }
+        
         .wallet-card { background: linear-gradient(135deg, #1a4d2e, #0f3320); color: white; border: none; }
         .wallet-card .title { font-size: 12px; color: #d4d4d4; margin-bottom: 5px; }
-        .wallet-card .amount { font-size: 22px; font-weight: 900; color: #f4d03f; direction: ltr; text-align: right; }
-        .wallet-card .amount span { font-size: 12px; font-weight: normal; color: #d4d4d4; }
+        .wallet-card .amount { font-size: 20px; font-weight: 900; color: #f4d03f; direction: ltr; text-align: right; font-family: Tahoma, sans-serif; }
+        .wallet-card .amount span { font-size: 12px; font-weight: normal; color: #d4d4d4; font-family: 'Vazirmatn'; }
         .wallet-card .action { font-size: 11px; color: #f4d03f; margin-top: 10px; font-weight: bold; }
+        
         .card-icon { font-size: 28px; margin-bottom: 10px; }
         .card-title { font-size: 13px; font-weight: 900; color: #1a4d2e; }
         .card-value { font-size: 16px; font-weight: 900; color: #1a4d2e; margin-top: 5px; }
         .card-action { font-size: 11px; color: #d4a437; margin-top: 10px; font-weight: bold; }
-        .section-title { font-size: 15px; font-weight: 900; color: #1a4d2e; margin: 20px 15px 10px; }
-        .quick-access { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 15px; }
-        .quick-card { background: white; border: 1px solid #eaded2; border-radius: 15px; padding: 20px 10px; text-align: center; text-decoration: none; color: #1a4d2e; font-weight: bold; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        
+        .section-title { font-size: 15px; font-weight: 900; color: #1a4d2e; margin-bottom: 10px; margin-top: 25px; }
+        
+        .quick-access { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .quick-card { background: white; border: 1px solid #eaded2; border-radius: 15px; padding: 15px 10px; text-align: center; text-decoration: none; color: #1a4d2e; font-weight: bold; font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: 0.2s; }
+        .quick-card:hover { border-color: #d4a437; }
         .quick-card i { font-size: 24px; color: #555; }
+        
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; height: 65px; z-index: 100; }
         .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: bold; gap: 5px; }
         .nav-item i { font-size: 20px; }
@@ -40,49 +53,71 @@
     </style>
 </head>
 <body>
+
     <header class="header">
-        <div class="header-title"><h1>داشبورد من</h1><p id="user-name-display">کاربر عزیز</p></div>
+        <div class="header-title">
+            <h1>داشبورد من</h1>
+            <p id="user-name-display">کاربر عزیز</p>
+        </div>
         <div class="header-icons">
-            <a href="#" class="icon-btn"><i class="fa-solid fa-house"></i></a>
+            <a href="dashboard.html" class="icon-btn"><i class="fa-solid fa-house"></i></a>
             <a href="#" onclick="logout()" class="icon-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
         </div>
     </header>
-    <div class="welcome-banner">
-        <h2>خوش آمدید، <span id="welcome-name">کاربر</span> عزیز</h2>
-        <p>در پنل کاربری دهکده جوجه می‌توانید سفارشات، کیف پول و اطلاعات خود را مدیریت کنید.</p>
-        <div class="welcome-badge">نقش: مشتری 👤</div>
+
+    <div class="main-content">
+        
+        <!-- بنر خوش‌آمدگویی -->
+        <div class="welcome-banner">
+            <h2>خوش آمدید، <span id="welcome-name">کاربر</span> عزیز</h2>
+            <p>در پنل کاربری دهکده جوجه می‌توانید سفارشات، کیف پول و اطلاعات خود را مدیریت کنید.</p>
+            <div class="welcome-badge" id="user-role-badge">نقش: 👤 مشتری</div>
+        </div>
+
+        <!-- گرید کارت‌های اصلی -->
+        <div class="grid-container">
+            <!-- کیف پول -->
+            <a href="wallet.html" class="card wallet-card">
+                <div class="title">کیف پول</div>
+                <div class="amount" id="wallet-balance">0 <span>تومان</span></div>
+                <div class="action">مدیریت ←</div>
+            </a>
+
+            <!-- باشگاه تضمین -->
+            <a href="warranty.html" class="card" style="border: 1.5px solid #d4a437; background: linear-gradient(135deg, #ffffff, #fffdf5);">
+                <div class="card-icon">🥚</div>
+                <div class="card-title">باشگاه محاسبات تضمین</div>
+                <div class="card-action" style="color: #d4a437;">ورود به باشگاه ←</div>
+            </a>
+
+            <!-- سفارشات فعال -->
+            <a href="orders.html" class="card">
+                <div class="card-icon">📦</div>
+                <div class="card-title">سفارشات فعال</div>
+                <div class="card-value" id="active-orders">0 <span style="font-size:12px; font-weight:normal">سفارش</span></div>
+                <div class="card-action">پیگیری ←</div>
+            </a>
+
+            <!-- پنل مدیریت فارم -->
+            <a href="farm-dashboard.html" class="card">
+                <div class="card-icon">🏡</div>
+                <div class="card-title">پنل مدیریت فارم</div>
+                <div class="card-value">فعال</div>
+                <div class="card-action">ورود به پنل ←</div>
+            </a>
+        </div>
+
+        <div class="section-title">دسترسی سریع</div>
+        <div class="quick-access">
+            <a href="shop.html" class="quick-card"><i class="fa-solid fa-cart-shopping" style="color: #e91e63;"></i>ثبت سفارش</a>
+            <a href="support.html" class="quick-card"><i class="fa-solid fa-ticket"></i>تیکت پشتیبانی</a>
+            <a href="profile.html" class="quick-card"><i class="fa-solid fa-user" style="color: #3f51b5;"></i>پروفایل</a>
+            <a href="courses.html" class="quick-card"><i class="fa-solid fa-graduation-cap" style="color: #ff9800;"></i>دوره‌های من</a>
+        </div>
+
     </div>
-    <div class="grid-container">
-        <a href="wallet.html" class="card wallet-card">
-            <div class="title">کیف پول</div>
-            <div class="amount" id="wallet-balance">0 <span>تومان</span></div>
-            <div class="action">مدیریت ←</div>
-        </a>
-        <a href="#" class="card" style="border: 1.5px solid #d4a437; background: linear-gradient(135deg, #ffffff, #fffdf5);">
-            <div class="card-icon">🥚</div>
-            <div class="card-title">باشگاه محاسبات تضمین</div>
-            <div class="card-action" style="color: #d4a437;">ورود به باشگاه ←</div>
-        </a>
-        <a href="orders.html" class="card">
-            <div class="card-icon">📦</div>
-            <div class="card-title">سفارشات فعال</div>
-            <div class="card-value" id="active-orders">0 <span style="font-size:12px; font-weight:normal">سفارش</span></div>
-            <div class="card-action">پیگیری ←</div>
-        </a>
-        <a href="#" class="card">
-            <div class="card-icon">🏡</div>
-            <div class="card-title">پنل مدیریت فارم</div>
-            <div class="card-value">فعال</div>
-            <div class="card-action">ورود به پنل ←</div>
-        </a>
-    </div>
-    <div class="section-title">دسترسی سریع</div>
-    <div class="quick-access">
-        <a href="shop.html" class="quick-card"><i class="fa-solid fa-cart-shopping" style="color: #e91e63;"></i>ثبت سفارش</a>
-        <a href="#" class="quick-card"><i class="fa-solid fa-ticket"></i>تیکت پشتیبانی</a>
-        <a href="profile.html" class="quick-card"><i class="fa-solid fa-user" style="color: #3f51b5;"></i>پروفایل</a>
-        <a href="#" class="quick-card"><i class="fa-solid fa-graduation-cap" style="color: #ff9800;"></i>دوره‌های من</a>
-    </div>
+
+    <!-- منوی پایین -->
     <nav class="bottom-nav">
         <a href="dashboard.html" class="nav-item active"><i class="fa-solid fa-house"></i><span>خانه</span></a>
         <a href="shop.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i><span>فروشگاه</span></a>
@@ -90,28 +125,55 @@
         <a href="wallet.html" class="nav-item"><i class="fa-solid fa-wallet"></i><span>کیف پول</span></a>
         <a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>پنل‌ها</span></a>
     </nav>
+
     <script>
         const token = localStorage.getItem('user_token');
         const userData = JSON.parse(localStorage.getItem('user_data'));
         const API_BASE = 'https://dehkadejoje.ir/api/v1/';
-        if (!token) window.location.href = 'login.html';
-        else {
-            if(userData) {
+
+        if (!token) {
+            window.location.href = 'login.html';
+        } else {
+            if (userData) {
                 document.getElementById('user-name-display').innerText = userData.full_name || 'کاربر';
                 document.getElementById('welcome-name').innerText = userData.full_name || 'کاربر';
+                
+                if (userData.role === 'farm_owner') {
+                    document.getElementById('user-role-badge').innerText = 'نقش: 🏡 صاحب فارم';
+                } else if (userData.role === 'admin') {
+                    document.getElementById('user-role-badge').innerText = 'نقش: ⚙️ مدیر';
+                }
             }
             fetchDashboardData();
         }
-        function logout() { localStorage.clear(); window.location.href = 'login.html'; }
+
+        function logout() { 
+            localStorage.clear(); 
+            window.location.href = 'login.html'; 
+        }
+
         async function fetchDashboardData() {
             try {
-                const res = await fetch(API_BASE + 'customer/dashboard.php', { headers: { 'Authorization': 'Bearer ' + token } });
+                const res = await fetch(API_BASE + 'customer/dashboard.php', { 
+                    headers: { 'Authorization': 'Bearer ' + token } 
+                });
                 const data = await res.json();
-                if(data.ok) {
-                    document.getElementById('wallet-balance').innerHTML = Number(data.data.wallet.balance).toLocaleString() + ' <span>تومان</span>';
-                    document.getElementById('active-orders').innerHTML = data.data.orders_summary.active_count + ' <span style="font-size:12px; font-weight:normal">سفارش</span>';
+                
+                if (data.ok) {
+                    const d = data.data;
+                    // آپدیت کیف پول
+                    if(d.wallet) {
+                        document.getElementById('wallet-balance').innerHTML = Number(d.wallet.balance).toLocaleString('en-US') + ' <span>تومان</span>';
+                    }
+                    // آپدیت سفارشات
+                    if(d.orders_summary) {
+                        document.getElementById('active-orders').innerHTML = d.orders_summary.active_count + ' <span style="font-size:12px; font-weight:normal">سفارش</span>';
+                    }
                 }
-            } catch (err) { console.error('Error:', err); }
+            } catch (err) { 
+                console.error('Error fetching dashboard data:', err); 
+                // اگر خطا داد، اعداد صفر می‌مانند تا برنامه کرش نکند
+            }
         }
     </script>
 </body>
