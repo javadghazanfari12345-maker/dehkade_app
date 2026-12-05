@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سفارشات فارم | دهکده جوجه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ═══ استایل‌های دقیقاً کپی شده از farm/orders.php سایت ═══ */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 20px; }
+        
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; position: sticky; top: 0; z-index: 50; border-radius: 0 0 20px 20px; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+
+        .main-content { max-width: 800px; margin: 0 auto; padding: 15px; }
+
+        .orders-hero { background: linear-gradient(135deg, #133e24, #1a4d2e); border-radius: 16px; padding: 24px 20px; color: #fff; margin-bottom: 24px; box-shadow: 0 8px 20px rgba(15,51,32,0.15); border: 1px solid rgba(212,164,55,0.4); text-align: center; }
+        .orders-hero h1 { margin: 0 0 8px; font-size: 20px; font-weight: 900; color: #f0c75e; }
+        .orders-hero p { margin: 0; font-size: 13px; color: #d1d5db; line-height: 1.8; }
+
+        .orders-filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 24px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .orders-filters::-webkit-scrollbar { display: none; }
+        .orders-filter { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: #fff; border: 1.5px solid #eaded2; border-radius: 12px; font-size: 13px; font-weight: 800; color: #4a3220; text-decoration: none; transition: all 0.2s; white-space: nowrap; flex-shrink: 0; cursor: pointer; }
+        .orders-filter:hover { border-color: #d4a437; background: #fffaf0; }
+        .orders-filter.active { background: #1a4d2e; color: #fff; border-color: #1a4d2e; box-shadow: 0 4px 12px rgba(26,77,46,0.2); }
+        .orders-filter .count { background: rgba(0,0,0,0.06); padding: 2px 8px; border-radius: 8px; font-size: 11px; font-family: Tahoma, sans-serif; direction: ltr; }
+        .orders-filter.active .count { background: rgba(255,255,255,0.2); color: #fff; }
+
+        .orders-list { display: flex; flex-direction: column; gap: 16px; }
+        .orders-item { background: #fff; border: 1px solid #eaded2; border-radius: 16px; padding: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: all 0.2s; display: flex; flex-direction: column; gap: 16px; }
+        .orders-item:hover { border-color: #d4a437; box-shadow: 0 8px 25px rgba(212,164,55,0.1); transform: translateY(-2px); }
+
+        .orders-item.status-pending_review { border-right: 5px solid #d4a437; background: #fffdf5; }
+        .orders-item.status-confirmed      { border-right: 5px solid #1565c0; background: #f8fbff; }
+        .orders-item.status-preparing      { border-right: 5px solid #1565c0; background: #f8fbff; }
+        .orders-item.status-shipped        { border-right: 5px solid #6a1b9a; background: #faf5fc; }
+        .orders-item.status-delivered      { border-right: 5px solid #2e7d32; background: #f7fcf8; }
+        .orders-item.status-completed      { border-right: 5px solid #2e7d32; background: #f7fcf8; }
+
+        .orders-item-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed rgba(0,0,0,0.08); }
+        .orders-item-code { font-family: 'Segoe UI', monospace; font-size: 15px; font-weight: 900; color: #1a4d2e; direction: ltr; }
+        .orders-item-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+        .orders-field { display: flex; flex-direction: column; gap: 6px; }
+        .orders-field-label { font-size: 11.5px; color: #8a7565; font-weight: 800; }
+        .orders-field-value { font-size: 13.5px; color: #2c2c2c; font-weight: 800; }
+        .orders-price { color: #1a4d2e !important; font-weight: 900 !important; direction: ltr; text-align: right; font-family: Tahoma, sans-serif; }
+
+        .financial-box { background: #fdfbf9; border: 1px solid #eaded2; border-radius: 12px; padding: 14px; }
+        .financial-box-title { font-size: 12px; font-weight: 900; color: #1a4d2e; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; border-bottom: 1px dashed #eaded2; padding-bottom: 8px; }
+        .financial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+        .financial-field { display: flex; flex-direction: column; gap: 4px; }
+        .financial-label { font-size: 11px; color: #8a7565; font-weight: 800; }
+        .financial-value { font-size: 14px; font-weight: 900; font-family: Tahoma, sans-serif; direction: rtl; }
+        .financial-value.sales { color: #1a4d2e; }
+        .financial-value.commission { color: #d4a437; }
+        .financial-value.deduction { color: #c0392b; }
+        .financial-value.net { color: #1565c0; font-size: 15px; }
+
+        .escrow-status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 800; margin-top: 4px; }
+        .escrow-status-badge.held { background: #fff8e6; color: #d4a437; border: 1px solid #f0ddaa; }
+        .escrow-status-badge.released { background: #eaf7ee; color: #166534; border: 1px solid #b7ddc3; }
+
+        .orders-status { display: inline-block; padding: 5px 12px; border-radius: 8px; font-size: 11.5px; font-weight: 900; }
+        .orders-status.pending_review { background: #fef3c7; color: #92400e; }
+        .orders-status.confirmed      { background: #e0f2fe; color: #0369a1; }
+        .orders-status.preparing      { background: #e0f2fe; color: #0369a1; }
+        .orders-status.shipped        { background: #f3e8ff; color: #6b21a8; }
+        .orders-status.delivered      { background: #dcfce7; color: #166534; }
+        .orders-status.completed      { background: #dcfce7; color: #166534; }
+
+        .orders-item-foot { display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 14px; }
+
+        .orders-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 800; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: all 0.2s; }
+        .orders-btn-primary { background: #1a4d2e; color: #fff; }
+        .orders-btn-primary:hover { background: #0f3320; transform: translateY(-1px); }
+        .orders-btn-danger { background: #fff; color: #c0392b; border-color: #f5c6c6; }
+        .orders-btn-danger:hover { background: #fdecec; }
+        .orders-btn-view { background: #fdfbf9; color: #1a4d2e; border: 1.5px solid #1a4d2e; }
+        .orders-btn-view:hover { background: #eaf7ee; }
+
+        .countdown-timer { display: inline-flex; align-items: center; gap: 4px; font-family: Tahoma, sans-serif; direction: ltr; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 8px; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .countdown-timer.expired { background: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+
+        .orders-empty { background: #fff; border: 1px dashed #eaded2; border-radius: 16px; padding: 50px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .orders-empty-icon { font-size: 60px; margin-bottom: 16px; opacity: 0.3; }
+        .orders-empty h3 { margin: 0 0 8px; font-size: 18px; color: #1a4d2e; font-weight: 900; }
+        .orders-empty p { margin: 0 0 24px; font-size: 13px; color: #8a7565; line-height: 1.8; }
+
+        @media (max-width: 600px) {
+            .orders-item-foot { flex-direction: column; align-items: stretch; }
+            .orders-btn { width: 100%; }
+            .orders-item-body { grid-template-columns: 1fr 1fr; }
+            .financial-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-title"><h1>سفارشات فارم</h1></div>
+        <a href="farm-dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
+    </header>
+
+    <div class="main-content">
+        <div class="orders-hero">
+            <h1>📦 سفارشات فارم</h1>
+            <p>مدیریت و پیگیری سفارشات تخصیص‌یافته به فارم شما</p>
+        </div>
+
+        <div class="orders-filters" id="filters-container">
+            <div class="orders-filter active" onclick="filterOrders('all', this)">همه <span class="count" id="count-all">0</span></div>
+            <div class="orders-filter" onclick="filterOrders('pending', this)">⏳ در انتظار <span class="count" id="count-pending">0</span></div>
+            <div class="orders-filter" onclick="filterOrders('accepted', this)">✅ قبول‌شده <span class="count" id="count-accepted">0</span></div>
+            <div class="orders-filter" onclick="filterOrders('preparing', this)">⚙️ آماده‌سازی <span class="count" id="count-preparing">0</span></div>
+            <div class="orders-filter" onclick="filterOrders('shipped', this)">🚚 ارسال‌شده <span class="count" id="count-shipped">0</span></div>
+            <div class="orders-filter" onclick="filterOrders('delivered', this)">📬 تحویل/تکمیل <span class="count" id="count-delivered">0</span></div>
+        </div>
+
+        <div id="orders-container" class="orders-list">
+            <div style="text-align:center; padding:20px; color:#888;">در حال بارگذاری...</div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+        let currentFilter = 'all';
+
+        if (!token) window.location.href = 'login.html';
+
+        const statusMap = {
+            'assigned':              { label: 'در انتظار تایید شما', class: 'pending_review', icon: '⏳' },
+            'offered_to_farms':      { label: 'پیشنهاد شده',         class: 'pending_review', icon: '📬' },
+            'accepted_by_farm':      { label: 'قبول شده',            class: 'confirmed',      icon: '✅' },
+            'preparing':             { label: 'در حال آماده‌سازی',   class: 'preparing',      icon: '⚙️' },
+            'farm_shipped':          { label: 'ارسال شده',           class: 'preparing',      icon: '🚚' },
+            'shipped':               { label: 'ارسال به مشتری',      class: 'shipped',        icon: '🚚' },
+            'shipped_snapp':         { label: 'ارسال با اسنپ',       class: 'shipped',        icon: '🛵' },
+            'shipped_freight':       { label: 'ارسال با باربری',     class: 'shipped',        icon: '🚚' },
+            'shipped_freight_48':    { label: 'ارسال با باربری ۴۸',  class: 'shipped',        icon: '🚚' },
+            'delivered':             { label: 'تحویل شده',           class: 'delivered',      icon: '📬' },
+            'completed':             { label: 'تکمیل شده',           class: 'completed',      icon: '✔️' },
+        };
+
+        // شروع
+        fetchOrders();
+
+        async function fetchOrders() {
+            const container = document.getElementById('orders-container');
+            try {
+                const res = await fetch(API_BASE + 'farm/orders.php?status=' + currentFilter, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    updateCounts(data.counts);
+                    renderOrders(data.orders);
+                } else {
+                    container.innerHTML = `<div class="orders-empty"><div class="orders-empty-icon">⚠️</div><h3>خطا</h3><p>${data.message}</p></div>`;
+                }
+            } catch (err) {
+                container.innerHTML = `<div class="orders-empty"><div class="orders-empty-icon">⚠️</div><h3>خطای ارتباط</h3><p>لطفا اینترنت خود را بررسی کنید.</p></div>`;
+            }
+        }
+
+        function updateCounts(counts) {
+            document.getElementById('count-all').innerText = counts.all || 0;
+            document.getElementById('count-pending').innerText = counts.pending || 0;
+            document.getElementById('count-accepted').innerText = counts.accepted || 0;
+            document.getElementById('count-preparing').innerText = counts.preparing || 0;
+            document.getElementById('count-shipped').innerText = counts.shipped || 0;
+            document.getElementById('count-delivered').innerText = counts.delivered || 0;
+        }
+
+        function filterOrders(filter, element) {
+            currentFilter = filter;
+            document.querySelectorAll('.orders-filter').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            fetchOrders();
+        }
+
+        function renderOrders(orders) {
+            const container = document.getElementById('orders-container');
+            if (!orders || orders.length === 0) {
+                container.innerHTML = `
+                    <div class="orders-empty">
+                        <div class="orders-empty-icon">📭</div>
+                        <h3>سفارشی یافت نشد</h3>
+                        <p>در حال حاضر سفارشی با این وضعیت برای فارم شما وجود ندارد.</p>
+                    </div>`;
+                return;
+            }
+
+            let html = '';
+            orders.forEach(o => {
+                const statusKey = o.status || 'assigned';
+                const s = statusMap[statusKey] || { label: 'در حال بررسی', class: 'pending_review', icon: '📌' };
+                const isPending = ['assigned', 'offered_to_farms'].includes(statusKey);
+                
+                const fin = o.financials || {};
+                
+                // فرمت اعداد
+                const fmt = num => Number(num || 0).toLocaleString();
+
+                html += `
+                    <div class="orders-item status-${s.class}" data-order-id="${o.id}">
+                        
+                        <div class="orders-item-head">
+                            <span class="orders-item-code">${o.order_code}</span>
+                            <div style="display:flex; gap:8px; align-items:center;">
+                                ${isPending && o.deadline_timestamp ? `<span class="countdown-timer" data-deadline="${o.deadline_timestamp}">⏳ محاسبه...</span>` : ''}
+                                <span class="orders-status ${s.class}">${s.icon} ${s.label}</span>
+                            </div>
+                        </div>
+
+                        <div class="orders-item-body">
+                            <div class="orders-field">
+                                <span class="orders-field-label">محصول</span>
+                                <span class="orders-field-value">${o.product_name || '—'}</span>
+                            </div>
+                            <div class="orders-field">
+                                <span class="orders-field-label">تعداد</span>
+                                <span class="orders-field-value">${o.quantity} ${o.unit || ''}</span>
+                            </div>
+                            <div class="orders-field">
+                                <span class="orders-field-label">مشتری</span>
+                                <span class="orders-field-value">${o.customer_name || '—'}</span>
+                            </div>
+                            <div class="orders-field">
+                                <span class="orders-field-label">مبلغ نهایی پرداخت‌شده</span>
+                                <span class="orders-field-value orders-price">${fmt(fin.total_price)} ت</span>
+                            </div>
+                        </div>
+
+                        <div class="financial-box">
+                            <div class="financial-box-title">💼 ریز مالی سفارش (تسویه با فارم)</div>
+                            <div class="financial-grid">
+                                <div class="financial-field">
+                                    <span class="financial-label">مبلغ فروش اصلی</span>
+                                    <span class="financial-value sales">${fmt(fin.total_price)} ت</span>
+                                </div>
+                                <div class="financial-field">
+                                    <span class="financial-label">کسر کمیسیون</span>
+                                    <span class="financial-value commission">- ${fmt(fin.commission)} ت</span>
+                                </div>
+                                <div class="financial-field">
+                                    <span class="financial-label">کسر تضمین</span>
+                                    <span class="financial-value deduction">- ${fmt(fin.warranty_deducted)} ت</span>
+                                </div>
+                                <div class="financial-field">
+                                    <span class="financial-label">سهم خالص فارم</span>
+                                    <span class="financial-value net">${fmt(fin.net_farm_share)} ت</span>
+                                    ${fin.escrow_status === 'held' ? `<span class="escrow-status-badge held">⏳ در حساب امانی</span>` : ''}
+                                    ${fin.escrow_status === 'released' ? `<span class="escrow-status-badge released">✅ آزاد شده به کیف پول</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="orders-item-foot" id="action-buttons-${o.id}">
+                            <a href="#" class="orders-btn orders-btn-view" onclick="alert('صفحه جزئیات سفارش در نسخه بعدی اضافه می‌شود.'); return false;">
+                                👁 مشاهده جزئیات
+                            </a>
+
+                            ${isPending ? `
+                                <button type="button" class="orders-btn orders-btn-primary" onclick="farmOrderAction(${o.id}, 'accept')">
+                                    ✅ قبول
+                                </button>
+                                <button type="button" class="orders-btn orders-btn-danger" onclick="farmOrderAction(${o.id}, 'reject')">
+                                    ❌ رد
+                                </button>
+                            ` : ''}
+
+                            ${statusKey === 'accepted_by_farm' ? `
+                                <button type="button" class="orders-btn orders-btn-primary" onclick="farmOrderAction(${o.id}, 'start_preparing')">
+                                    ⚙️ شروع آماده‌سازی
+                                </button>
+                            ` : ''}
+
+                            ${statusKey === 'preparing' ? `
+                                <button type="button" class="orders-btn orders-btn-primary" onclick="farmOrderAction(${o.id}, 'ship')">
+                                    🚚 ارسال شد
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            startTimers();
+        }
+
+        let timerInterval = null;
+        function startTimers() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            function updateTimers() {
+                document.querySelectorAll('.countdown-timer').forEach(function(timer) {
+                    var deadline = parseInt(timer.getAttribute('data-deadline'));
+                    var now = Math.floor(Date.now() / 1000);
+                    var diff = deadline - now;
+
+                    if (diff > 0) {
+                        var mins = Math.floor(diff / 60);
+                        var secs = diff % 60;
+                        timer.innerHTML = '⏳ ' + mins + ' دقیقه و ' + secs + ' ثانیه';
+                        if (diff < 300) {
+                            timer.style.background = '#fdecec';
+                            timer.style.color = '#c0392b';
+                            timer.style.borderColor = '#f5c6c6';
+                        }
+                    } else {
+                        timer.innerHTML = '⏰ زمان به پایان رسید';
+                        timer.classList.add('expired');
+                        
+                        var orderId = timer.closest('.orders-item').getAttribute('data-order-id');
+                        var btnContainer = document.getElementById('action-buttons-' + orderId);
+                        if (btnContainer && !btnContainer.classList.contains('disabled-actions')) {
+                            btnContainer.classList.add('disabled-actions');
+                            btnContainer.innerHTML = '<span style="color:#c0392b; font-weight:900; font-size:12px; width:100%; text-align:center;">⚠️ زمان انقضا گذشته است.</span>';
+                        }
+                    }
+                });
+            }
+            
+            updateTimers();
+            timerInterval = setInterval(updateTimers, 1000);
+        }
+
+        // ─── عملیات فارم ───
+        async function farmOrderAction(orderId, action) {
+            var labels = { accept: 'قبول سفارش', reject: 'رد سفارش', start_preparing: 'شروع آماده‌سازی', ship: 'ثبت ارسال' };
+            if (!confirm(labels[action] + ' — مطمئن هستید؟')) return;
+
+            try {
+                const res = await fetch(API_BASE + 'farm/order_action.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ order_id: orderId, action: action })
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    alert('✅ ' + data.message);
+                    fetchOrders(); // بارگذاری مجدد لیست
+                } else {
+                    alert('❌ ' + (data.message || 'خطا در انجام عملیات'));
+                }
+            } catch (err) {
+                alert('❌ خطا در ارتباط با سرور');
+            }
+        }
+    </script>
+</body>
+  </html>
