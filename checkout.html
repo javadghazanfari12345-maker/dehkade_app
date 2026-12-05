@@ -3,96 +3,355 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ثبت سفارش | دهکده جوجه</title>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <title>تسویه حساب | دهکده جوجه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --primary-green: #1a4d2e; --primary-gold: #d4a437; --bg-cream: #faf6ee; --border-color: #eaded2; }
-        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; }
-        body { background-color: var(--bg-cream); margin: 0; padding: 20px; }
-        .app-header { text-align: center; color: var(--primary-green); margin-bottom: 20px; font-weight: 900; font-size: 18px; }
-        .card { background: #fff; border-radius: 15px; padding: 20px; border: 1px solid var(--border-color); margin-bottom: 15px; }
-        .summary-item { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; color: #555; }
-        .summary-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; color: var(--primary-green); border-top: 1px dashed var(--border-color); padding-top: 15px; margin-top: 15px; }
-        .btn-submit { width: 100%; background: var(--primary-green); color: var(--primary-gold); border: 1px solid var(--primary-gold); padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer; }
-        .alert { display: none; padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; margin-bottom: 15px; }
-        .alert-error { background: #fdecec; color: #c0392b; }
-        .alert-success { background: #e8f5e9; color: #1a4d2e; }
+        /* ═══ استایل‌های دقیقاً کپی شده از سایت ═══ */
+        body { font-family: 'Vazirmatn', Tahoma, sans-serif; background-color: #fcfbf9; padding-bottom: 70px; margin: 0; }
+        
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 50; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+        .header-icons { display: flex; gap: 10px; }
+        .icon-btn { width: 35px; height: 35px; border-radius: 8px; border: 1px solid #d4a437; display: flex; justify-content: center; align-items: center; color: #d4a437; cursor: pointer; text-decoration: none; background: rgba(255,255,255,0.05); }
+        
+        .main-content { padding: 15px; max-width: 600px; margin: 0 auto; }
+
+        /* کارت اصلی فرم */
+        .checkout-card { background: #ffffff; border: 1px solid #eaded2; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 20px; }
+        .checkout-card h2 { color: #1a4d2e; font-size: 16px; font-weight: 900; margin-top: 0; margin-bottom: 15px; border-bottom: 2px dashed #f0e8de; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 12.5px; font-weight: 800; color: #4a3220; margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 13.5px; background: #fdfbf9; outline: none; box-sizing: border-box; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #d4a437; background: #fff; box-shadow: 0 0 0 3px rgba(212, 164, 55, 0.1); }
+        
+        .qty-control { display: flex; align-items: center; gap: 10px; }
+        .qty-control button { width: 40px; height: 40px; border: none; background: #1a4d2e; color: white; font-size: 20px; border-radius: 8px; cursor: pointer; }
+        .qty-control input { text-align: center; font-size: 16px; font-weight: bold; }
+        
+        /* تقویم */
+        .calendar-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; margin-top: 10px; max-height: 200px; overflow-y: auto; padding: 5px; }
+        .cal-day { background: #fff; border: 1px solid #eaded2; border-radius: 10px; padding: 10px 5px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .cal-day:hover { border-color: #d4a437; }
+        .cal-day.active { background: #1a4d2e; color: #fff; border-color: #1a4d2e; }
+        .cal-day.disabled { background: #f8f9fa; color: #ccc; cursor: not-allowed; border-color: #eee; }
+        .cal-day span { display: block; font-size: 11px; margin-top: 4px; }
+        .cal-day strong { font-size: 16px; }
+
+        /* خلاصه سفارش */
+        .summary-box { background: #eaf7ee; border: 1px solid #b7ddc3; border-radius: 12px; padding: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .summary-box .title { font-size: 13px; font-weight: 800; color: #1a4d2e; }
+        .summary-box .price { font-size: 18px; font-weight: 900; color: #1a4d2e; }
+
+        .btn-submit { width: 100%; padding: 15px; background: linear-gradient(135deg, #1a4d2e, #0f3320); color: white; border: none; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 15px rgba(26,77,46,0.3); transition: 0.2s; margin-top: 10px; }
+        .btn-submit:hover { transform: translateY(-2px); }
+        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; height: 65px; z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: bold; gap: 5px; }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: #d4a437; }
+
+        .loading-state { text-align: center; padding: 40px; color: #8a7565; }
     </style>
 </head>
 <body>
-    <div class="app-header">تایید و ثبت سفارش</div>
-    <div id="alertBox" class="alert"></div>
-    
-    <div class="card">
-        <div class="summary-item">
-            <span>محصول:</span>
-            <span id="cName" style="font-weight:bold; color:var(--primary-green);"></span>
+
+    <!-- هدر -->
+    <header class="header">
+        <div class="header-title"><h1>تسویه حساب</h1></div>
+        <div class="header-icons">
+            <a href="shop.html" class="icon-btn"><i class="fa-solid fa-arrow-right"></i></a>
         </div>
-        <div class="summary-item">
-            <span>تعداد:</span>
-            <span id="cQty"></span>
-        </div>
-        <div class="summary-total">
-            <span>مبلغ قابل پرداخت:</span>
-            <span id="cTotal"></span>
+    </header>
+
+    <div class="main-content" id="main-content">
+        <div class="loading-state">
+            <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><br>
+            در حال دریافت اطلاعات...
         </div>
     </div>
 
-    <button class="btn-submit" id="btnSubmit" onclick="submitOrder()">ثبت نهایی سفارش</button>
+    <!-- منوی پایین -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i><span>خانه</span></a>
+        <a href="shop.html" class="nav-item active"><i class="fa-solid fa-cart-shopping"></i><span>فروشگاه</span></a>
+        <a href="orders.html" class="nav-item"><i class="fa-solid fa-box"></i><span>سفارشات</span></a>
+        <a href="wallet.html" class="nav-item"><i class="fa-solid fa-wallet"></i><span>کیف پول</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-layer-group"></i><span>پنل‌ها</span></a>
+    </nav>
 
     <script>
-        const API_BASE_URL = 'https://dehkadejoje.ir/api/v1'; 
-        let productData = null;
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+        const userData = JSON.parse(localStorage.getItem('user_data'));
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        const slug = urlParams.get('slug');
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const stored = localStorage.getItem('checkout_product');
-            if (!stored) { window.location.href = 'shop.html'; return; }
-            
-            productData = JSON.parse(stored);
-            document.getElementById('cName').innerText = productData.name;
-            document.getElementById('cQty').innerText = productData.qty;
-            document.getElementById('cTotal').innerHTML = `${Number(productData.price * productData.qty).toLocaleString('fa-IR')} تومان`;
-        });
+        if (!token) window.location.href = 'login.html';
+        if (!productId && !slug) window.location.href = 'shop.html';
 
-        async function submitOrder() {
-            const token = localStorage.getItem('dehkade_token');
-            const btn = document.getElementById('btnSubmit');
-            const alertBox = document.getElementById('alertBox');
+        let currentProduct = null;
+        let selectedDate = null;
+
+        // شروع فرایند
+        initCheckout();
+
+        async function initCheckout() {
+            try {
+                // 1. دریافت اطلاعات محصول
+                const productRes = await fetch(`${API_BASE}shop/product_detail.php?id=${productId || ''}&slug=${slug || ''}`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const productData = await productRes.json();
+                
+                if (!productData.ok) {
+                    alert(productData.message);
+                    window.location.href = 'shop.html';
+                    return;
+                }
+                currentProduct = productData.product;
+                
+                // 2. ساخت فرم اولیه
+                renderForm();
+                
+                // 3. دریافت تقویم
+                fetchCalendar(currentProduct.min_quantity || 1);
+
+            } catch (err) {
+                console.error(err);
+                alert('خطا در ارتباط با سرور');
+            }
+        }
+
+        function renderForm() {
+            const isCourse = currentProduct.type === 'course';
+            const price = currentProduct.sale_price ? currentProduct.sale_price : currentProduct.price;
+            const imgUrl = currentProduct.image_main && currentProduct.image_main !== 'assets/logo.jpg' ? currentProduct.image_main : 'icon-192.png';
+
+            let html = `
+                <div class="checkout-card">
+                    <div style="display:flex; gap:15px; align-items:center; margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:15px;">
+                        <img src="${imgUrl}" style="width:70px; height:70px; border-radius:10px; object-fit:cover; border:1px solid #eee;">
+                        <div>
+                            <h3 style="margin:0 0 5px; font-size:15px; color:#1a4d2e;">${currentProduct.name}</h3>
+                            <p style="margin:0; font-size:12px; color:#888;">قیمت واحد: ${Number(price).toLocaleString()} تومان</p>
+                        </div>
+                    </div>
+            `;
+
+            if (!isCourse) {
+                html += `
+                    <div class="form-group">
+                        <label>تعداد سفارش (${currentProduct.unit})</label>
+                        <div class="qty-control">
+                            <button type="button" onclick="changeQty(1)">+</button>
+                            <input type="number" id="qty-input" value="${currentProduct.min_quantity}" min="${currentProduct.min_quantity}" max="${currentProduct.max_quantity}" step="${currentProduct.step_quantity}" onchange="onQtyChange()">
+                            <button type="button" onclick="changeQty(-1)">-</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>تاریخ ارسال (از تقویم انتخاب کنید)</label>
+                        <div id="calendar-wrapper" style="border:1px solid #eee; border-radius:10px; padding:10px;">
+                            <div style="text-align:center; color:#888; font-size:12px;">در حال دریافت تقویم...</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += `
+                    <div class="form-group">
+                        <label>استان</label>
+                        <input type="text" id="province" value="${userData.province || ''}" placeholder="مثلاً تهران">
+                    </div>
+                    <div class="form-group">
+                        <label>شهر</label>
+                        <input type="text" id="city" value="${userData.city || ''}" placeholder="مثلاً تهران">
+                    </div>
+                    <div class="form-group">
+                        <label>آدرس دقیق</label>
+                        <textarea id="address" rows="2" placeholder="آدرس پستی خود را وارد کنید">${userData.address || ''}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>کد پستی</label>
+                        <input type="text" id="postal_code" value="${userData.postal_code || ''}" placeholder="کد پستی 10 رقمی">
+                    </div>
+                    <div class="form-group">
+                        <label>روش تحویل</label>
+                        <select id="delivery_method">
+                            <option value="shipping">ارسال با پست/باربری</option>
+                            <option value="pickup">تحویل حضوری در فارم</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>توضیحات (اختیاری)</label>
+                        <input type="text" id="notes" placeholder="اگر توضیحی دارید بنویسید">
+                    </div>
+            `;
+
+            if (!isCourse) {
+                html += `
+                    <div class="summary-box">
+                        <span class="title">مبلغ قابل پرداخت (از کیف پول):</span>
+                        <span class="price" id="total-price-display">0 تومان</span>
+                    </div>
+                `;
+            }
+
+            html += `
+                    <button type="button" class="btn-submit" id="btn-submit-order" onclick="submitOrder()">
+                        تایید و ثبت سفارش
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('main-content').innerHTML = html;
+            calculateTotal();
+        }
+
+        function changeQty(dir) {
+            const input = document.getElementById('qty-input');
+            let val = parseInt(input.value) || currentProduct.min_quantity;
+            val += (dir * currentProduct.step_quantity);
+            if (val < currentProduct.min_quantity) val = currentProduct.min_quantity;
+            if (val > currentProduct.max_quantity) val = currentProduct.max_quantity;
+            input.value = val;
+            onQtyChange();
+        }
+
+        function onQtyChange() {
+            const input = document.getElementById('qty-input');
+            let val = parseInt(input.value) || currentProduct.min_quantity;
+            if (val < currentProduct.min_quantity) val = currentProduct.min_quantity;
+            if (val > currentProduct.max_quantity) val = currentProduct.max_quantity;
+            input.value = val;
             
-            btn.disabled = true; btn.innerText = 'در حال ثبت...';
+            calculateTotal();
+            fetchCalendar(val); // آپدیت تقویم با تعداد جدید
+        }
+
+        function calculateTotal() {
+            if (currentProduct.type === 'course') return;
+            const qty = parseInt(document.getElementById('qty-input').value) || 1;
+            const price = currentProduct.sale_price ? currentProduct.sale_price : currentProduct.price;
+            const total = qty * price;
+            document.getElementById('total-price-display').innerText = Number(total).toLocaleString() + ' تومان';
+        }
+
+        async function fetchCalendar(qty) {
+            const wrapper = document.getElementById('calendar-wrapper');
+            if (!wrapper) return;
+            
+            wrapper.innerHTML = '<div style="text-align:center; color:#888; font-size:12px;">در حال بارگذاری تقویم...</div>';
             
             try {
-                const response = await fetch(`${API_BASE_URL}/shop/order-create.php`, {
-                    method: 'POST',
-                    headers: { 
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}` 
-                    },
-                    body: JSON.stringify({
-                        product_id: productData.id,
-                        quantity: productData.qty
-                    })
+                const res = await fetch(`${API_BASE}shop/capacity.php?slug=${currentProduct.slug}&qty=${qty}`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
                 });
+                const data = await res.json();
                 
-                const result = await response.json();
-                
-                if (result.ok) {
-                    alertBox.className = 'alert alert-success';
-                    alertBox.innerText = 'سفارش با موفقیت ثبت شد!';
-                    alertBox.style.display = 'block';
-                    localStorage.removeItem('checkout_product');
-                    setTimeout(() => { window.location.href = 'orders.html'; }, 2000);
+                if (data.ok && data.calendar) {
+                    renderCalendar(data.calendar);
                 } else {
-                    alertBox.className = 'alert alert-error';
-                    alertBox.innerText = result.message || 'خطا در ثبت سفارش';
-                    alertBox.style.display = 'block';
-                    btn.disabled = false; btn.innerText = 'ثبت نهایی سفارش';
+                    wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px;">خطا در دریافت تقویم</div>';
                 }
-            } catch (e) {
-                alertBox.className = 'alert alert-error';
-                alertBox.innerText = 'خطای شبکه در ارتباط با سرور.';
-                alertBox.style.display = 'block';
-                btn.disabled = false; btn.innerText = 'ثبت نهایی سفارش';
+            } catch (err) {
+                wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px;">خطا در ارتباط با سرور</div>';
+            }
+        }
+
+        function renderCalendar(calendar) {
+            const wrapper = document.getElementById('calendar-wrapper');
+            const availableDays = calendar.filter(d => d.can_order);
+            
+            if (availableDays.length === 0) {
+                wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px; text-align:center;">ظرفیت برای این تعداد پر است.</div>';
+                return;
+            }
+
+            let html = '<div class="calendar-container">';
+            // نمایش ۳۰ روز اول که قابل سفارش هستند
+            availableDays.slice(0, 30).forEach(day => {
+                html += `
+                    <div class="cal-day ${selectedDate === day.date ? 'active' : ''}" onclick="selectDate('${day.date}', this)">
+                        <strong>${day.jalali_day_num}</strong>
+                        <span>${day.jalali_month_name.split(' ')[0]}</span>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            wrapper.innerHTML = html;
+        }
+
+        function selectDate(date, element) {
+            selectedDate = date;
+            document.querySelectorAll('.cal-day').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        async function submitOrder() {
+            const btn = document.getElementById('btn-submit-order');
+            
+            if (currentProduct.type !== 'course' && !selectedDate) {
+                alert('لطفاً تاریخ ارسال را از تقویم انتخاب کنید.');
+                return;
+            }
+
+            const province = document.getElementById('province').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const postalCode = document.getElementById('postal_code').value.trim();
+            const deliveryMethod = document.getElementById('delivery_method').value;
+            const notes = document.getElementById('notes').value.trim();
+            
+            if (currentProduct.type !== 'course') {
+                if (!province || !city || !address) {
+                    alert('لطفاً استان، شهر و آدرس را کامل وارد کنید.');
+                    return;
+                }
+            }
+
+            const qty = currentProduct.type === 'course' ? 1 : (parseInt(document.getElementById('qty-input').value) || 1);
+
+            const payload = {
+                product_id: currentProduct.id,
+                quantity: qty,
+                ship_date: selectedDate || new Date().toISOString().split('T')[0],
+                province: province || 'آنلاین',
+                city: city || 'آنلاین',
+                address: address || 'دوره آنلاین',
+                postal_code: postalCode || '0000000000',
+                notes: notes,
+                delivery_method: deliveryMethod,
+                agreed_terms: 1
+            };
+
+            btn.disabled = true;
+            btn.innerText = 'در حال ثبت سفارش...';
+
+            try {
+                const res = await fetch(API_BASE + 'shop/order_create.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.ok) {
+                    alert('✅ ' + data.message);
+                    window.location.href = 'orders.html'; // انتقال به سفارشات
+                } else {
+                    alert('❌ ' + data.message);
+                    btn.disabled = false;
+                    btn.innerText = 'تایید و ثبت سفارش';
+                }
+            } catch (err) {
+                alert('❌ خطا در ارتباط با سرور');
+                btn.disabled = false;
+                btn.innerText = 'تایید و ثبت سفارش';
             }
         }
     </script>
