@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دوره‌های من | دهکده جوجه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 20px; }
+        
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; position: sticky; top: 0; z-index: 50; border-radius: 0 0 20px 20px; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+
+        .main-content { padding: 15px; max-width: 900px; margin: 0 auto; }
+
+        /* ⬅️ استایل‌های دقیقاً کپی شده از courses.php سایت */
+        .course-timer { display: inline-flex; align-items: center; gap: 4px; background: #eaf7ee; color: #1a4d2e; padding: 4px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 800; border: 1px solid #b7ddc3; margin-top: 5px; }
+        .course-timer.warning { background: #fdecec; color: #c0392b; border-color: #f5c6c6; animation: pulse-red 2s infinite; }
+        @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(192, 57, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0); } }
+        .course-card-expired { opacity: 0.8; filter: grayscale(0.5); position: relative; }
+        .expired-overlay { position: absolute; inset: 0; background: rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; z-index: 2; }
+        .expired-badge { background: #c0392b; color: #fff; padding: 6px 15px; border-radius: 20px; font-weight: 900; font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        .course-card { background: #fff; border: 1px solid #e5d8cc; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .course-img-wrap { height: 150px; background: #f4f1ed; position: relative; }
+        .course-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .course-info { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+        .course-title { font-size: 16px; color: #1a4d2e; margin: 0 0 10px; font-weight: 800; }
+        .course-meta { font-size: 12px; color: #765a43; margin-bottom: 10px; }
+        .course-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #eee; padding-top: 12px; }
+        .btn-action { background: #d4a437; color: #0f3320; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 800; font-size: 12px; }
+        .btn-renew { background: linear-gradient(135deg, #1a4d2e, #0f3320); color: #fff; box-shadow: 0 4px 10px rgba(26,77,46,0.2); }
+
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .empty-state { background: #fff; padding: 30px; border-radius: 12px; text-align: center; border: 1px solid #e5d8cc; }
+        
+        .section-title { color: #1a4d2e; font-size: 18px; margin-bottom: 15px; font-weight: 900; }
+        .section-title.expired { color: #c0392b; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-title"><h1>دوره‌های من</h1></div>
+        <a href="dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
+    </header>
+
+    <div class="main-content" id="main-content">
+        <div style="text-align:center; padding:40px; color:#888;">در حال دریافت اطلاعات...</div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+
+        if (!token) window.location.href = 'login.html';
+
+        fetchCourses();
+
+        async function fetchCourses() {
+            const container = document.getElementById('main-content');
+            try {
+                const res = await fetch(API_BASE + 'customer/courses.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    renderPage(data.active, data.expired);
+                } else {
+                    container.innerHTML = `<div style="text-align:center; color:#c0392b;">${data.message}</div>`;
+                }
+            } catch (err) {
+                container.innerHTML = '<div style="text-align:center; color:#c0392b;">خطا در ارتباط با سرور</div>';
+            }
+        }
+
+        function renderPage(active, expired) {
+            const container = document.getElementById('main-content');
+            let html = '';
+
+            if ((!active || active.length === 0) && (!expired || expired.length === 0)) {
+                html = `
+                    <div class="empty-state">
+                        <p style="color: #765a43; margin-bottom: 15px;">شما هنوز در هیچ دوره‌ای ثبت‌نام نکرده‌اید.</p>
+                        <a href="shop.html" style="display: inline-block; background: #1a4d2e; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold;">مشاهده دوره‌های فروشگاه</a>
+                    </div>
+                `;
+                container.innerHTML = html;
+                return;
+            }
+
+            if (active && active.length > 0) {
+                html += `<h2 class="section-title">✅ دوره‌های فعال</h2><div class="grid-container">`;
+                active.forEach(c => {
+                    // فرمت کردن تاریخ انقضا
+                    let expireHtml = 'نامحدود';
+                    let timerHtml = '';
+                    if (c.effective_expires) {
+                        // فرض بر این است که API تاریخ را به شمسی برمی‌گرداند (یا ما در JS تبدیل می‌کنیم)
+                        // چون در API تاریخ را خام فرستادیم، برای سادگی همان تاریخ را نشان می‌دهیم
+                        expireHtml = c.effective_expires.split(' ')[0]; // فقط بخش تاریخ
+                        const timestamp = Math.floor(new Date(c.effective_expires.replace(' ', 'T')).getTime() / 1000);
+                        timerHtml = `<div class="course-timer" data-expires="${timestamp}">در حال محاسبه...</div>`;
+                    }
+
+                    html += `
+                        <div class="course-card">
+                            <div class="course-img-wrap">
+                                <img src="https://dehkadejoje.ir/${c.image_main}" onerror="this.src='icon-192.png'">
+                            </div>
+                            <div class="course-info">
+                                <h3 class="course-title">${c.course_name}</h3>
+                                <div class="course-meta">
+                                    ⏱ اعتبار دسترسی: <strong style="color: #1a4d2e;">${expireHtml}</strong>
+                                    ${timerHtml}
+                                </div>
+                                <div class="course-footer">
+                                    <span style="font-size: 11px; color: #888;">تاریخ اعطا: ${c.granted_at.split(' ')[0]}</span>
+                                    <a href="#" onclick="alert('ورود به کلاس در نسخه نهایی فعال می‌شود.')" class="btn-action">ورود به کلاس</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            if (expired && expired.length > 0) {
+                html += `<h2 class="section-title expired">❌ دوره‌های منقضی شده</h2><div class="grid-container">`;
+                expired.forEach(c => {
+                    html += `
+                        <div class="course-card course-card-expired">
+                            <div class="course-img-wrap">
+                                <img src="https://dehkadejoje.ir/${c.image_main}" onerror="this.src='icon-192.png'">
+                                <div class="expired-overlay"><span class="expired-badge">منقضی شده</span></div>
+                            </div>
+                            <div class="course-info">
+                                <h3 class="course-title">${c.course_name}</h3>
+                                <p style="font-size: 12px; color: #c0392b; margin-bottom: 15px; font-weight: bold;">⚠️ دسترسی شما به این دوره به پایان رسیده است.</p>
+                                <div class="course-footer">
+                                    <span style="font-size: 11px; color: #888;">تاریخ اعطا: ${c.granted_at.split(' ')[0]}</span>
+                                    <a href="product-detail.html?slug=${c.slug}" class="btn-action btn-renew">🔄 تمدید / خرید مجدد</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+            updateTimers();
+            setInterval(updateTimers, 1000);
+        }
+
+        function updateTimers() {
+            var timers = document.querySelectorAll('.course-timer');
+            var now = Math.floor(Date.now() / 1000);
+            
+            timers.forEach(function(el) {
+                var expires = parseInt(el.getAttribute('data-expires'));
+                var diff = expires - now;
+                
+                if (diff <= 0) {
+                    el.innerHTML = 'منقضی شد';
+                    el.classList.add('warning');
+                    return;
+                }
+                
+                var days = Math.floor(diff / (24 * 3600));
+                diff %= (24 * 3600);
+                var hours = Math.floor(diff / 3600);
+                diff %= 3600;
+                var minutes = Math.floor(diff / 60);
+                var seconds = diff % 60;
+                
+                var str = '⏳ ';
+                if (days > 0) str += days + ' روز و ';
+                str += hours.toString().padStart(2, '0') + ':' + minutes.toString().padStart(2, '0') + ':' + seconds.toString().padStart(2, '0');
+                
+                el.innerHTML = str;
+                
+                if (days < 3) {
+                    el.classList.add('warning');
+                } else {
+                    el.classList.remove('warning');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
