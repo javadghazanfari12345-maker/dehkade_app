@@ -23,8 +23,12 @@
         
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; font-size: 12.5px; font-weight: 800; color: #4a3220; margin-bottom: 6px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 13.5px; background: #fdfbf9; outline: none; box-sizing: border-box; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 13.5px; background: #fdfbf9; outline: none; box-sizing: border-box; transition: all 0.3s ease; }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #d4a437; background: #fff; box-shadow: 0 0 0 3px rgba(212, 164, 55, 0.1); }
+        
+        /* استایل فیلد خطا دار */
+        .input-error { border-color: #c0392b !important; background-color: #fdf2f2 !important; animation: shake 0.4s ease; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } }
         
         .qty-control { display: flex; align-items: center; gap: 10px; }
         .qty-control button { width: 40px; height: 40px; border: none; background: #1a4d2e; color: white; font-size: 20px; border-radius: 8px; cursor: pointer; }
@@ -86,6 +90,19 @@
         .nav-item.active { color: #d4a437; }
 
         .loading-state { text-align: center; padding: 40px; color: #8a7565; }
+
+        /* ═══ سیستم اعلان (Toast) سفارشی ═══ */
+        .custom-toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
+            padding: 14px 20px; border-radius: 12px; color: #fff; font-weight: 800; font-size: 13px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 999999;
+            display: flex; align-items: center; gap: 10px; opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90%; text-align: center; pointer-events: none;
+        }
+        .custom-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .custom-toast.error { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+        .custom-toast.success { background: linear-gradient(135deg, #1a4d2e, #27ae60); }
+        .custom-toast i { font-size: 18px; }
     </style>
 </head>
 <body>
@@ -103,6 +120,9 @@
             در حال دریافت اطلاعات...
         </div>
     </div>
+
+    <!-- کانتینر اعلان‌ها -->
+    <div id="toast-container"></div>
 
     <nav class="bottom-nav">
         <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-house"></i><span>خانه</span></a>
@@ -128,6 +148,39 @@
         let editCalendarDataMonths = [];
         let editCurrentMonthIndex = 0;
 
+        // ═══ توابع نمایش اعلان زیبا ═══
+        function showToast(message, type = 'error') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `custom-toast ${type}`;
+            
+            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // ═══ تابع اعتبارسنجی فیلد ═══
+        function validateField(inputId, errorMsg) {
+            const el = document.getElementById(inputId);
+            if (!el.value.trim()) {
+                el.classList.add('input-error');
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast(errorMsg, 'error');
+                el.focus();
+                return false;
+            }
+            el.classList.remove('input-error');
+            return true;
+        }
+
         // شروع فرایند
         initCheckout();
 
@@ -139,8 +192,8 @@
                 const productData = await productRes.json();
                 
                 if (!productData.ok) {
-                    alert(productData.message);
-                    window.location.href = 'shop.html';
+                    showToast(productData.message || 'خطا در دریافت محصول', 'error');
+                    setTimeout(() => window.location.href = 'shop.html', 2000);
                     return;
                 }
                 currentProduct = productData.product;
@@ -150,7 +203,7 @@
 
             } catch (err) {
                 console.error(err);
-                alert('خطا در ارتباط با سرور');
+                showToast('خطا در ارتباط با سرور', 'error');
             }
         }
 
@@ -181,7 +234,7 @@
                         </div>
                     </div>
                     
-                    <div class="form-group">
+                    <div class="form-group" id="calendar-group">
                         <label>تاریخ ارسال (از تقویم انتخاب کنید)</label>
                         <div id="calendar-wrapper">
                             <div style="text-align:center; color:#888; font-size:12px; padding:10px;">در حال دریافت تقویم...</div>
@@ -305,7 +358,6 @@
             });
 
             if (editCalendarDataMonths.length > 0) {
-                // پیدا کردن ماه جاری برای شروع
                 editCurrentMonthIndex = 0;
                 for (let j = 0; j < editCalendarDataMonths.length; j++) {
                     if (editCalendarDataMonths[j].days.some(d => d.original.is_today)) {
@@ -322,7 +374,7 @@
             const wrapper = document.getElementById('calendar-wrapper');
             const month = editCalendarDataMonths[editCurrentMonthIndex];
             
-            let html = '<div class="dj-calendar-wrapper">';
+            let html = '<div class="dj-calendar-wrapper" id="dj-calendar-box">';
             html += '<div class="dj-calendar-header"><div class="dj-calendar-month"><span>📅</span> انتخاب تاریخ</div><div class="dj-calendar-nav"><button type="button" class="dj-calendar-nav-btn" onclick="changeMonth(-1)">›</button><button type="button" class="dj-calendar-nav-btn" onclick="changeMonth(1)">‹</button></div></div>';
             html += `<div class="dj-calendar-month-label" id="editMonthLabel">${month.name}</div>`;
             html += '<div class="dj-calendar-weekdays"><div class="dj-calendar-weekday">ش</div><div class="dj-calendar-weekday">ی</div><div class="dj-calendar-weekday">د</div><div class="dj-calendar-weekday">س</div><div class="dj-calendar-weekday">چ</div><div class="dj-calendar-weekday">پ</div><div class="dj-calendar-weekday friday">ج</div></div>';
@@ -407,18 +459,34 @@
             
             selectedDate = date;
             
-            // حذف کلاس active از بقیه روزها
+            // حذف خطای تقویم در صورت وجود
+            const calendarGroup = document.getElementById('calendar-group');
+            if (calendarGroup) calendarGroup.classList.remove('input-error');
+
             document.querySelectorAll('.dj-calendar-day').forEach(el => el.classList.remove('selected'));
-            // اضافه کردن کلاس active به روز انتخاب شده
             btn.classList.add('selected');
         }
 
         async function submitOrder() {
             const btn = document.getElementById('btn-submit-order');
             
+            // اعتبارسنجی تاریخ تقویم
             if (currentProduct.type !== 'course' && !selectedDate) {
-                alert('لطفاً تاریخ ارسال را از تقویم انتخاب کنید.');
+                const calendarBox = document.getElementById('dj-calendar-box');
+                if (calendarBox) {
+                    calendarBox.style.borderColor = '#c0392b';
+                    calendarBox.style.boxShadow = '0 0 0 3px rgba(192, 57, 43, 0.1)';
+                    calendarBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                showToast('لطفاً یک تاریخ از تقویم انتخاب کنید.', 'error');
                 return;
+            }
+
+            // اعتبارسنجی فیلدها
+            if (currentProduct.type !== 'course') {
+                if (!validateField('province', 'لطفاً استان را وارد کنید.')) return;
+                if (!validateField('city', 'لطفاً شهر را وارد کنید.')) return;
+                if (!validateField('address', 'لطفاً آدرس دقیق را وارد کنید.')) return;
             }
 
             const province = document.getElementById('province').value.trim();
@@ -428,13 +496,6 @@
             const deliveryMethod = document.getElementById('delivery_method').value;
             const notes = document.getElementById('notes').value.trim();
             
-            if (currentProduct.type !== 'course') {
-                if (!province || !city || !address) {
-                    alert('لطفاً استان، شهر و آدرس را کامل وارد کنید.');
-                    return;
-                }
-            }
-
             const qty = currentProduct.type === 'course' ? 1 : (parseInt(document.getElementById('qty-input').value) || 1);
 
             const payload = {
@@ -462,19 +523,26 @@
                 const data = await res.json();
 
                 if (data.ok) {
-                    alert('✅ ' + data.message);
-                    window.location.href = 'orders.html'; // انتقال به سفارشات
+                    showToast(data.message, 'success');
+                    setTimeout(() => window.location.href = 'orders.html', 1500);
                 } else {
-                    alert('❌ ' + data.message);
+                    showToast(data.message, 'error');
                     btn.disabled = false;
                     btn.innerText = 'تایید و ثبت سفارش';
                 }
             } catch (err) {
-                alert('❌ خطا در ارتباط با سرور');
+                showToast('خطا در ارتباط با سرور', 'error');
                 btn.disabled = false;
                 btn.innerText = 'تایید و ثبت سفارش';
             }
         }
+
+        // پاک کردن خطای فیلد هنگام تایپ
+        document.addEventListener('input', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                e.target.classList.remove('input-error');
+            }
+        });
     </script>
 </body>
 </html>
