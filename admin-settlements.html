@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مدیریت تسویه‌ها | دهکده جوجه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ═══ استایل‌های دقیقاً کپی شده از admin/settlements.php سایت ═══ */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 20px; }
+        
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; position: sticky; top: 0; z-index: 50; border-radius: 0 0 20px 20px; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+
+        .main-content { max-width: 1000px; margin: 0 auto; padding: 15px; }
+
+        .st-header { margin-bottom: 20px; border-bottom: 2px solid #e0e0e0; padding-bottom: 16px; }
+        .st-title h1 { font-size: 20px; font-weight: 800; color: #1a1a1a; margin: 0 0 6px; }
+        .st-title p { font-size: 13px; color: #666; margin: 0; }
+
+        .st-tabs { display: flex; gap: 16px; border-bottom: 1px solid #e0e0e0; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+        .st-tabs::-webkit-scrollbar { display: none; }
+        .st-tab { padding: 10px 4px; font-size: 13px; font-weight: 700; color: #666; text-decoration: none; border-bottom: 3px solid transparent; transition: 0.2s; display: flex; align-items: center; gap: 6px; flex-shrink: 0; cursor: pointer; }
+        .st-tab:hover { color: #1a4d2e; }
+        .st-tab.active { color: #1a4d2e; border-bottom-color: #1a4d2e; }
+        .st-tab .badge { background: #f0f0f0; color: #333; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-family: Tahoma, sans-serif; }
+        .st-tab.active .badge { background: #1a4d2e; color: #fff; }
+
+        .st-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media(min-width: 768px) { .st-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+
+        .st-card { background: #fff; border: 1px solid #dcdcdc; border-radius: 8px; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: 0.2s; }
+        .st-card:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-color: #b0b0b0; }
+        
+        .st-card-header { padding: 10px 14px; border-bottom: 1px solid #eee; background: #fafafa; display: flex; justify-content: space-between; align-items: center; border-radius: 8px 8px 0 0; }
+        .st-farm-name { font-size: 13px; font-weight: 800; color: #1a4d2e; }
+        .st-date { font-size: 11px; color: #777; font-family: Tahoma; }
+        
+        .st-card-body { padding: 14px; flex: 1; }
+        
+        .st-info-box { background: #f8f9fa; border: 1px solid #eee; border-radius: 6px; padding: 10px; margin-bottom: 14px; }
+        .st-info-row { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; }
+        .st-info-row:last-child { margin-bottom: 0; }
+        .st-info-row span:first-child { color: #555; }
+        .st-info-row span:last-child { font-family: Tahoma; direction: ltr; font-weight: 800; color: #1a1a1a; }
+        
+        .st-amount-box { text-align: center; background: #fff8e6; border: 1px solid #f0ddaa; border-radius: 6px; padding: 12px; margin-bottom: 14px; }
+        .st-amount-box .label { font-size: 11px; color: #8a6914; font-weight: 700; margin-bottom: 4px; }
+        .st-amount-box .value { font-size: 20px; font-weight: 900; color: #c0392b; font-family: Tahoma; direction: ltr; }
+        .st-amount-box .value span { font-size:12px; color:#8a6914; font-family: Vazirmatn; }
+
+        .st-card-footer { padding: 12px 14px; border-top: 1px solid #eee; background: #fafafa; display: flex; gap: 8px; border-radius: 0 0 8px 8px; }
+        .st-btn { flex: 1; padding: 10px; border-radius: 6px; font-family: inherit; font-size: 12.5px; font-weight: 800; border: none; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .st-btn-approve { background: #1a4d2e; color: #fff; }
+        .st-btn-approve:hover { background: #0f3320; }
+        .st-btn-reject { background: #fff; color: #c0392b; border: 1.5px solid #c0392b; }
+        .st-btn-reject:hover { background: #fdecec; }
+        
+        .st-status-text { text-align: center; font-size: 12px; font-weight: 700; padding: 4px; width: 100%; }
+        .st-status-text.paid { color: #2e7d32; }
+        .st-status-text.rejected { color: #c0392b; }
+
+        .st-empty { text-align: center; padding: 40px 15px; background: #fff; border-radius: 8px; border: 1px dashed #ccc; }
+        .st-empty h3 { font-size: 15px; color: #333; font-weight: 800; margin: 0 0 8px; }
+        .st-empty p { font-size: 12px; color: #777; margin: 0; }
+
+        /* مودال‌ها */
+        .st-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 15px; }
+        .st-modal-overlay.active { display: flex; }
+        .st-modal { background: #fff; border-radius: 8px; width: 100%; max-width: 400px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border-top: 4px solid #1a4d2e; }
+        .st-modal-title { font-size: 15px; font-weight: 800; color: #1a1a1a; margin: 0 0 14px; }
+        .st-modal-field { margin-bottom: 14px; }
+        .st-modal-field label { display: block; font-size: 12px; font-weight: 700; color: #444; margin-bottom: 6px; }
+        .st-modal-field input, .st-modal-field textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; font-size: 13px; outline: none; }
+        .st-modal-field input:focus, .st-modal-field textarea:focus { border-color: #1a4d2e; }
+        .st-modal-actions { display: flex; gap: 8px; margin-top: 20px; }
+        .st-modal-btn { flex: 1; padding: 11px; border-radius: 6px; font-family: inherit; font-size: 12.5px; font-weight: 800; border: none; cursor: pointer; }
+        .st-modal-btn.cancel { background: #f0f0f0; color: #333; }
+        .st-modal-btn.confirm-approve { background: #1a4d2e; color: #fff; }
+        .st-modal-btn.confirm-reject { background: #c0392b; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-title"><h1>مدیریت تسویه‌ها</h1></div>
+        <a href="admin-dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
+    </header>
+
+    <div class="main-content" id="main-content">
+        <div style="text-align:center; padding:40px; color:#888;">در حال دریافت اطلاعات...</div>
+    </div>
+
+    <!-- مودال تایید -->
+    <div class="st-modal-overlay" id="approveModal">
+        <div class="st-modal">
+            <h3 class="st-modal-title">ثبت کد پیگیری پرداخت</h3>
+            <div class="st-modal-field">
+                <label>کد پیگیری بانکی (شماره تراکنش):</label>
+                <input type="text" id="approveReferenceCode" placeholder="مثلاً 123456789" style="text-align: center; font-weight:800; letter-spacing:1px;">
+                <div style="font-size: 11px; color: #666; margin-top: 6px; text-align: center;">* این کد برای رهگیری توسط فارم استفاده می‌شود.</div>
+            </div>
+            <div class="st-modal-actions">
+                <button type="button" class="st-modal-btn cancel" onclick="closeModal('approveModal')">انصراف</button>
+                <button type="button" class="st-modal-btn confirm-approve" id="btnConfirmApprove" onclick="submitSettlementAction('approve')">تایید نهایی</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال رد -->
+    <div class="st-modal-overlay" id="rejectModal">
+        <div class="st-modal" style="border-top-color: #c0392b;">
+            <h3 class="st-modal-title" style="color: #c0392b;">رد درخواست تسویه</h3>
+            <div class="st-modal-field">
+                <label>دلیل رد درخواست (الزامی):</label>
+                <textarea id="rejectReason" rows="3" placeholder="مثلاً: اطلاعات شبا نامعتبر است..." required></textarea>
+            </div>
+            <div class="st-modal-actions">
+                <button type="button" class="st-modal-btn cancel" onclick="closeModal('rejectModal')">انصراف</button>
+                <button type="button" class="st-modal-btn confirm-reject" id="btnConfirmReject" onclick="submitSettlementAction('reject')">ثبت رد</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+        const userData = JSON.parse(localStorage.getItem('user_data'));
+
+        if (!token || (userData && userData.role !== 'admin')) {
+            window.location.href = 'dashboard.html';
+        }
+
+        let currentFilter = 'pending';
+        let currentSettlementId = 0;
+
+        // شروع
+        fetchSettlements(currentFilter);
+
+        async function fetchSettlements(status) {
+            currentFilter = status;
+            const container = document.getElementById('main-content');
+            // Don't clear innerHTML completely to keep header if we want, but loading state is fine
+            // container.innerHTML = '<div style="text-align:center; padding:40px; color:#888;">در حال دریافت اطلاعات...</div>';
+            
+            try {
+                const res = await fetch(`${API_BASE}admin/settlements.php?status=${status}`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    renderPage(data);
+                } else {
+                    container.innerHTML = `<div style="text-align:center; padding:20px; color:#c0392b;">${data.message}</div>`;
+                }
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = '<div style="text-align:center; padding:20px; color:#c0392b;">خطا در ارتباط با سرور</div>';
+            }
+        }
+
+        function renderPage(data) {
+            const container = document.getElementById('main-content');
+            const counts = data.counts;
+            const settlements = data.settlements;
+            const fmt = num => Number(num || 0).toLocaleString();
+
+            let html = `
+                <div class="st-header">
+                    <div class="st-title">
+                        <h1>مدیریت تسویه حساب فارم‌ها</h1>
+                        <p>بررسی درخواست‌های برداشت اعتبار و ثبت کد پیگیری پرداخت</p>
+                    </div>
+                </div>
+
+                <div class="st-tabs">
+                    <div class="st-tab ${currentFilter === 'pending' ? 'active' : ''}" onclick="fetchSettlements('pending')">
+                        در انتظار بررسی <span class="badge">${fmt(counts.pending)}</span>
+                    </div>
+                    <div class="st-tab ${currentFilter === 'paid' ? 'active' : ''}" onclick="fetchSettlements('paid')">
+                        پرداخت شده <span class="badge">${fmt(counts.paid)}</span>
+                    </div>
+                    <div class="st-tab ${currentFilter === 'rejected' ? 'active' : ''}" onclick="fetchSettlements('rejected')">
+                        رد شده <span class="badge">${fmt(counts.rejected)}</span>
+                    </div>
+                </div>
+            `;
+
+            if (!settlements || settlements.length === 0) {
+                const statusLabel = currentFilter === 'pending' ? 'در انتظار بررسی' : (currentFilter === 'paid' ? 'پرداخت شده' : 'رد شده');
+                html += `
+                    <div class="st-empty">
+                        <h3>هیچ درخواستی در این وضعیت وجود ندارد</h3>
+                        <p>در حال حاضر هیچ درخواست تسویه‌ای در وضعیت «${statusLabel}» ثبت نشده است.</p>
+                    </div>
+                `;
+            } else {
+                html += `<div class="st-grid">`;
+                
+                settlements.forEach(s => {
+                    html += `
+                        <div class="st-card">
+                            <div class="st-card-header">
+                                <span class="st-farm-name">${s.farm_name || 'نامشخص'}</span>
+                                <span class="st-date">${s.requested_at_jalali}</span>
+                            </div>
+
+                            <div class="st-card-body">
+                                <div class="st-amount-box">
+                                    <div class="label">اعتبار درخواستی</div>
+                                    <div class="value">${fmt(s.amount)} <span>تومان</span></div>
+                                </div>
+
+                                <div class="st-info-box">
+                                    <div class="st-info-row">
+                                        <span>شماره شبا:</span>
+                                        <span style="direction: ltr; text-align: left;">${s.sheba_number || '—'}</span>
+                                    </div>
+                                    <div class="st-info-row">
+                                        <span>صاحب حساب:</span>
+                                        <span style="direction: rtl;">${s.sheba_owner_name || '—'}</span>
+                                    </div>
+                    `;
+
+                    if (s.status === 'paid') {
+                        html += `
+                            <div class="st-info-row" style="margin-top:8px; border-top:1px dashed #ccc; padding-top:8px;">
+                                <span>کد پیگیری پرداخت:</span>
+                                <span style="color:#2e7d32;">${s.reference_code || '—'}</span>
+                            </div>
+                        `;
+                    } else if (s.status === 'rejected') {
+                        html += `
+                            <div class="st-info-row" style="margin-top:8px; border-top:1px dashed #ccc; padding-top:8px;">
+                                <span>دلیل رد:</span>
+                                <span style="color:#c0392b; direction: rtl;">${s.rejected_reason || '—'}</span>
+                            </div>
+                        `;
+                    }
+
+                    html += `</div></div>`;
+
+                    if (s.status === 'pending') {
+                        html += `
+                            <div class="st-card-footer">
+                                <button type="button" class="st-btn st-btn-approve" onclick="openApproveModal(${s.id})">
+                                    تایید و ثبت پرداخت
+                                </button>
+                                <button type="button" class="st-btn st-btn-reject" onclick="openRejectModal(${s.id})">
+                                    رد درخواست
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        html += `
+                            <div class="st-card-footer" style="justify-content: center;">
+                                <div class="st-status-text ${s.status}">
+                                    وضعیت: ${s.status === 'paid' ? 'پرداخت شده' : 'رد شده'}
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    html += `</div>`; // End st-card
+                });
+
+                html += `</div>`; // End st-grid
+            }
+
+            container.innerHTML = html;
+        }
+
+        function openApproveModal(id) {
+            currentSettlementId = id;
+            document.getElementById('approveReferenceCode').value = '';
+            document.getElementById('approveModal').classList.add('active');
+        }
+
+        function openRejectModal(id) {
+            currentSettlementId = id;
+            document.getElementById('rejectReason').value = '';
+            document.getElementById('rejectModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        async function submitSettlementAction(action) {
+            let btn, payload = { settlement_id: currentSettlementId, action: action };
+
+            if (action === 'approve') {
+                btn = document.getElementById('btnConfirmApprove');
+                const refCode = document.getElementById('approveReferenceCode').value.trim();
+                if (refCode === '') {
+                    alert('لطفاً کد پیگیری پرداخت را وارد کنید.');
+                    return;
+                }
+                payload.reference_code = refCode;
+            } else {
+                btn = document.getElementById('btnConfirmReject');
+                const reason = document.getElementById('rejectReason').value.trim();
+                if (reason === '') {
+                    alert('لطفاً دلیل رد را وارد کنید.');
+                    return;
+                }
+                payload.rejected_reason = reason;
+            }
+
+            const origText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = 'در حال پردازش...';
+
+            try {
+                const res = await fetch(API_BASE + 'admin/settlement_action.php', {
+                    method: 'POST',
+                    headers: { 
+                        'Authorization': 'Bearer ' + token, 
+                        'Content-Type': 'application/json' 
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    alert('✅ ' + data.message);
+                    closeModal('approveModal');
+                    closeModal('rejectModal');
+                    fetchSettlements(currentFilter); // بارگذاری مجدد لیست
+                } else {
+                    alert('❌ ' + (data.message || 'خطا در انجام عملیات'));
+                    btn.disabled = false;
+                    btn.innerHTML = origText;
+                }
+            } catch (err) {
+                alert('❌ خطا در ارتباط با سرور');
+                btn.disabled = false;
+                btn.innerHTML = origText;
+            }
+        }
+    </script>
+</body>
+</html>
