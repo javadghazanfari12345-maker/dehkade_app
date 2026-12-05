@@ -4,203 +4,382 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>مدیریت فارم‌ها | دهکده جوجه</title>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --primary-green: #1a4d2e; --dark-green: #133e24; --primary-gold: #d4a437; --bg-cream: #faf6ee; --text-brown: #8a7565; --border-color: #eaded2; }
-        * { box-sizing: border-box; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg-cream); margin: 0; padding-bottom: 70px; }
-
-        .app-header { background-color: var(--primary-green); color: var(--primary-gold); padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--primary-gold); position: sticky; top: 0; z-index: 100; }
-        .header-title { font-size: 15px; font-weight: 800; }
-        .header-actions { display: flex; gap: 8px; }
-        .action-btn { background: transparent; border: 1px solid var(--primary-gold); color: var(--primary-gold); width: 35px; height: 35px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 16px; cursor: pointer; }
-
-        .acc-content { padding: 15px; }
-
-        .farm-card { background: #fff; border: 1px solid var(--border-color); border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-        .farm-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--border-color); padding-bottom: 10px; margin-bottom: 10px; }
-        .farm-name { font-size: 14px; font-weight: 900; color: var(--primary-green); }
-        .farm-code { font-size: 11px; color: var(--text-brown); font-family: Tahoma; }
+        /* ═══ استایل‌های دقیقاً کپی شده از admin/farms.php سایت ═══ */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 20px; }
         
-        .status-badge { font-size: 11px; padding: 4px 8px; border-radius: 6px; font-weight: bold; }
-        .status-approved { background: #e8f5e9; color: #27ae60; }
-        .status-pending { background: #fff3e0; color: #f39c12; }
-        .status-banned { background: #fdecec; color: #c0392b; }
-        .status-suspended { background: #e3f2fd; color: #1565c0; }
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; position: sticky; top: 0; z-index: 50; border-radius: 0 0 20px 20px; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
 
-        .farm-owner { font-size: 12px; color: #555; margin-bottom: 15px; }
+        .main-content { max-width: 900px; margin: 0 auto; padding: 15px; }
 
-        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-action { flex: 1; min-width: 45%; padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 800; border: none; cursor: pointer; text-align: center; transition: 0.2s; }
-        .btn-approve { background: var(--primary-green); color: var(--primary-gold); border: 1px solid var(--primary-gold); }
-        .btn-reject { background: #c0392b; color: #fff; }
-        .btn-deactivate { background: #f39c12; color: #fff; }
-        .btn-delete { background: #333; color: #fff; flex: 0 0 auto; width: 100%; margin-top: 5px; } /* دکمه حذف در خط جدید */
+        .ad-page-title h1 { font-size: 18px; font-weight: 900; color: #1a4d2e; margin: 0 0 4px; }
+        .ad-page-title p { font-size: 12px; color: #8a7565; margin: 0 0 15px; }
 
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; justify-content: space-around; padding: 10px 0 5px 0; border-top: 1px solid var(--border-color); z-index: 100; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-brown); text-decoration: none; font-size: 10px; cursor: pointer; gap: 4px; }
-        .nav-item.active { color: var(--primary-green); font-weight: 800; }
-        .nav-icon { font-size: 20px; }
+        /* آمار کلیک‌پذیر */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+        @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(5, 1fr); gap: 12px; } }
+        .stat-widget { background: #fff; border: 1px solid #eae3db; border-radius: 12px; padding: 10px 6px; text-align: center; text-decoration: none; color: inherit; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.02); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+        .stat-widget.active { border-color: #1a4d2e; background: #f8fbf9; box-shadow: inset 0 0 0 1px #1a4d2e; }
+        .stat-widget .icon { font-size: 16px; opacity: 0.9; }
+        .stat-widget .num { font-size: 18px; font-weight: 900; font-family: 'Segoe UI', Tahoma, sans-serif; direction: ltr; line-height: 1; }
+        .stat-widget .lbl { font-size: 9.5px; color: #7a6b5d; font-weight: 800; }
 
-        .empty-state { text-align: center; padding: 20px; color: var(--text-brown); font-size: 13px; }
+        /* تب‌های فیلتر */
+        .filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 16px; }
+        .filter-tab { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 12px; border-radius: 50px; border: 1px solid #e0d6cc; background: #fff; color: #6b5a4d; text-decoration: none; font-size: 11px; font-weight: 800; white-space: nowrap; transition: all 0.2s ease; cursor: pointer; }
+        .filter-tab.active { background: #1a4d2e; color: #fff; border-color: #1a4d2e; box-shadow: 0 2px 8px rgba(26,77,46,0.25); }
+
+        /* راهنما */
+        .guide-box { background: #f8fbf9; border: 1px solid #b7ddc3; border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+        .guide-box summary { padding: 10px 14px; cursor: pointer; font-size: 12px; font-weight: 800; color: #1a4d2e; display: flex; align-items: center; gap: 6px; list-style: none; }
+        .guide-box summary::-webkit-details-marker { display: none; }
+        .guide-box summary::before { content: '❓'; font-size: 14px; }
+        .guide-content { padding: 0 14px 14px; display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 11.5px; color: #4a3220; }
+        @media (min-width: 600px) { .guide-content { grid-template-columns: 1fr 1fr; } }
+        .guide-item { display: flex; align-items: center; gap: 8px; background: #fff; padding: 8px; border-radius: 8px; border: 1px solid #eae3db; }
+        .guide-item .g-icon { font-size: 16px; }
+        .guide-item .g-text { line-height: 1.5; }
+
+        /* فرم جستجو */
+        .filter-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; background: #fff; padding: 10px; border-radius: 12px; border: 1px solid #eaded2; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .search-input { flex: 1; min-width: 150px; border: 1px solid #eaded2; border-radius: 8px; padding: 8px 12px; font-family: inherit; font-size: 12px; outline: none; background: #fdfbf9; }
+        .search-select { border: 1px solid #eaded2; border-radius: 8px; padding: 8px 12px; font-family: inherit; font-size: 12px; background: #fff; outline: none; cursor: pointer; font-weight: 700; color: #4a3220; }
+        .btn-action { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 4px !important; padding: 5px 10px !important; border-radius: 6px !important; font-size: 11px !important; font-weight: 800 !important; cursor: pointer !important; transition: 0.2s !important; text-decoration: none !important; border: 1.5px solid transparent !important; width: auto !important; flex: 0 0 auto !important; }
+        .btn-search { background: #1a4d2e; color: #fff; border-color: #1a4d2e; }
+
+        /* کارت‌های فارم */
+        .farm-card { background: #fff; border: 1px solid #eae3db; border-radius: 16px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.03); position: relative; display: flex; flex-direction: column; overflow: hidden; gap: 10px; }
+        .farm-card::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 4px; }
+        .farm-card.status-approved::before { background: #1a4d2e; }
+        .farm-card.status-pending::before { background: #d4a437; }
+        .farm-card.status-suspended::before { background: #8a7565; }
+        .farm-card.status-banned::before { background: #c0392b; }
+
+        .fc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed #f0e8de; padding-bottom: 10px; gap: 8px; flex-wrap: wrap;}
+        .fc-title h3 { margin: 0 0 4px; font-size: 14px; color: #1a4d2e; font-weight: 900; }
+        .fc-code { display: inline-flex; align-items: center; gap: 6px; background: #f7f4f0; padding: 3px 8px; border-radius: 6px; font-size: 10px; color: #8a7565; font-family: monospace; direction: ltr; }
+        .fc-badge { color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+
+        .fc-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        @media (min-width: 768px) { .fc-body { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+        .fc-info-item { display: flex; align-items: center; gap: 8px; background: #fcfbf9; padding: 6px 8px; border-radius: 8px; border: 1px solid #f0e8de; }
+        .fc-info-icon { width: 26px; height: 26px; border-radius: 6px; background: #fff; border: 1px solid #eae3db; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #1a4d2e; flex-shrink: 0; }
+        .fc-info-text { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+        .fc-info-text strong { color: #8a7565; font-size: 9px; font-weight: 700; }
+        .fc-info-text span { color: #1a4d2e; font-weight: 800; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .fc-info-text span.ltr { font-family: Tahoma, sans-serif; direction: ltr; text-align: right; }
+
+        .fc-capacity-new { background: #fdfbf9; border: 1px solid #f0e8de; border-radius: 8px; padding: 8px 10px; display: flex; gap: 10px; }
+        .fc-cap-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; border: 1px solid #eaded2; border-radius: 8px; padding: 6px; }
+        .fc-cap-box.highlight { border-color: #d4a437; background: #fffdf5; }
+        .fc-cap-box .lbl { font-size: 9.5px; color: #8a7565; font-weight: 800; margin-bottom: 4px; }
+        .fc-cap-box .val { font-size: 14px; color: #1a4d2e; font-weight: 900; direction: ltr; font-family: Tahoma; }
+        .fc-cap-box.highlight .lbl { color: #b8860b; }
+        .fc-cap-box.highlight .val { color: #b8860b; }
+
+        .fc-footer { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-top: 1px dashed #f0e8de; padding-top: 10px; margin-top: auto; }
+        .btn-view { background: #fff !important; color: #1a4d2e !important; border-color: #1a4d2e !important; }
+        .btn-edit { background: #fff !important; color: #d4a437 !important; border-color: #d4a437 !important; }
+        .btn-approve { background: #1a4d2e !important; color: #fff !important; border-color: #1a4d2e !important; }
+        .btn-reject { background: #fff !important; color: #c0392b !important; border-color: #c0392b !important; }
+        .btn-activate { background: #d4a437 !important; color: #0f3320 !important; border-color: #d4a437 !important; }
+        .btn-delete { background: #fff !important; color: #c0392b !important; border-color: #f5c6c6 !important; margin-right: auto !important; }
+
+        .empty-state { text-align: center; padding: 40px 20px; background: #fff; border-radius: 16px; border: 2px dashed #eae3db; }
+        .empty-state div { font-size: 40px; opacity: 0.4; margin-bottom: 10px; }
+        .empty-state h3 { color: #1a4d2e; margin: 0 0 8px; font-size: 15px; }
     </style>
 </head>
 <body>
-    <header class="app-header">
-        <div class="header-title">مدیریت فارم‌ها</div>
-        <div class="header-actions">
-            <button class="action-btn" onclick="window.location.href='admin.html'">🔙</button>
-        </div>
+
+    <header class="header">
+        <div class="header-title"><h1>مدیریت فارم‌ها</h1></div>
+        <a href="admin-dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
     </header>
 
-    <div class="acc-content" id="farmsContainer">
-        <div class="empty-state">در حال دریافت لیست فارم‌ها...</div>
+    <div class="main-content" id="main-content">
+        <div style="text-align:center; padding:40px; color:#888;">در حال دریافت اطلاعات...</div>
     </div>
 
-    <nav class="bottom-nav">
-        <a href="admin.html" class="nav-item"><div class="nav-icon">📊</div><span>داشبورد</span></a>
-        <a href="#" class="nav-item" onclick="alert('کاربران به زودی...')"><div class="nav-icon">👥</div><span>کاربران</span></a>
-        <a href="admin-farms.html" class="nav-item active"><div class="nav-icon">🏡</div><span>فارم‌ها</span></a>
-        <a href="#" class="nav-item" onclick="alert('تسویه‌ها به زودی...')"><div class="nav-icon">💵</div><span>تسویه‌ها</span></a>
-        <a href="dashboard.html" class="nav-item"><div class="nav-icon">👤</div><span>پنل من</span></a>
-    </nav>
-
     <script>
-        const API_BASE_URL = 'https://dehkadejoje.ir/api/v1';
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+        const userData = JSON.parse(localStorage.getItem('user_data'));
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const token = localStorage.getItem('dehkade_token');
-            const userStr = localStorage.getItem('dehkade_user');
-            
-            if (!token || !userStr) { window.location.href = 'login.html'; return; }
-            const user = JSON.parse(userStr);
-            if (user.role !== 'admin') { window.location.href = 'dashboard.html'; return; }
+        if (!token || (userData && userData.role !== 'admin')) {
+            window.location.href = 'dashboard.html';
+        }
 
-            loadFarms();
-        });
+        let currentStatus = 'all';
+        let currentSearch = '';
+        let currentSort = 'newest';
 
-        async function loadFarms() {
-            const token = localStorage.getItem('dehkade_token');
-            const container = document.getElementById('farmsContainer');
-            
+        // شروع
+        fetchFarms();
+
+        async function fetchFarms() {
+            const container = document.getElementById('main-content');
             try {
-                const response = await fetch(`${API_BASE_URL}/admin/farms.php`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
+                const url = `${API_BASE}admin/farms.php?status=${currentStatus}&q=${encodeURIComponent(currentSearch)}&sort=${currentSort}`;
+                const res = await fetch(url, {
+                    headers: { 'Authorization': 'Bearer ' + token }
                 });
-                const result = await response.json();
+                const data = await res.json();
+                
+                if (data.ok) {
+                    renderPage(data);
+                } else {
+                    container.innerHTML = `<div style="text-align:center; padding:20px; color:#c0392b;">${data.message}</div>`;
+                }
+            } catch (err) {
+                container.innerHTML = '<div style="text-align:center; padding:20px; color:#c0392b;">خطا در ارتباط با سرور</div>';
+            }
+        }
 
-                if (result.ok && result.farms && result.farms.length > 0) {
-                    container.innerHTML = '';
-                    result.farms.forEach(farm => {
-                        let statusClass = 'status-pending';
-                        let statusLabel = 'در انتظار بررسی';
-                        if (farm.status === 'approved') { statusClass = 'status-approved'; statusLabel = 'تایید شده'; }
-                        else if (farm.status === 'banned') { statusClass = 'status-banned'; statusLabel = 'رد شده'; }
-                        else if (farm.status === 'suspended') { statusClass = 'status-suspended'; statusLabel = 'غیرفعال'; }
+        function renderPage(data) {
+            const container = document.getElementById('main-content');
+            const stats = data.stats;
+            const farms = data.farms;
 
-                        let actionButtons = '';
-                        if (farm.status === 'pending') {
-                            actionButtons = `
-                                <button class="btn-action btn-approve" onclick="performAction(${farm.id}, 'approve')">✅ تایید</button>
-                                <button class="btn-action btn-reject" onclick="performAction(${farm.id}, 'reject')">❌ رد</button>
-                            `;
-                        } else if (farm.status === 'approved') {
-                            actionButtons = `
-                                <button class="btn-action btn-deactivate" onclick="performAction(${farm.id}, 'deactivate')">⏸️ غیرفعال</button>
-                            `;
-                        } else {
-                            actionButtons = `
-                                <button class="btn-action btn-approve" onclick="performAction(${farm.id}, 'approve')">✅ فعال‌سازی</button>
-                            `;
-                        }
+            let html = `
+                <div class="ad-page-title">
+                    <h1>🏡 مدیریت فارم‌ها</h1>
+                    <p>مدیریت، فیلتر و بررسی وضعیت فارم‌ها</p>
+                </div>
 
-                        // دکمه حذف برای همه فارم‌ها (مگر اینکه فارم داخلی باشد - API خودش چک می‌کند)
-                        if (farm.type !== 'internal') {
-                            actionButtons += `
-                                <button class="btn-action btn-delete" onclick="deleteFarm(${farm.id}, '${farm.name}')">🗑️ حذف کامل فارم</button>
-                            `;
-                        }
+                <!-- آمار -->
+                <div class="stats-grid">
+                    <div class="stat-widget ${currentStatus === 'all' ? 'active' : ''}" onclick="filterStatus('all')">
+                        <div class="icon">🗂</div><div class="num" style="color: #1a4d2e;">${stats.all}</div><div class="lbl">کل فارم‌ها</div>
+                    </div>
+                    <div class="stat-widget ${currentStatus === 'pending' ? 'active' : ''}" onclick="filterStatus('pending')">
+                        <div class="icon">⏳</div><div class="num" style="color: #d4a437;">${stats.pending}</div><div class="lbl">در انتظار</div>
+                    </div>
+                    <div class="stat-widget ${currentStatus === 'approved' ? 'active' : ''}" onclick="filterStatus('approved')">
+                        <div class="icon">✅</div><div class="num" style="color: #1a4d2e;">${stats.approved}</div><div class="lbl">تایید شده</div>
+                    </div>
+                    <div class="stat-widget ${currentStatus === 'suspended' ? 'active' : ''}" onclick="filterStatus('suspended')">
+                        <div class="icon">⛔</div><div class="num" style="color: #8a7565;">${stats.suspended}</div><div class="lbl">غیرفعال</div>
+                    </div>
+                    <div class="stat-widget ${currentStatus === 'banned' ? 'active' : ''}" onclick="filterStatus('banned')">
+                        <div class="icon">🚫</div><div class="num" style="color: #c0392b;">${stats.banned}</div><div class="lbl">مسدود</div>
+                    </div>
+                </div>
 
-                        container.innerHTML += `
-                            <div class="farm-card">
-                                <div class="farm-header">
-                                    <div>
-                                        <div class="farm-name">${farm.name}</div>
-                                        <div class="farm-code">کد: ${farm.code || '---'}</div>
-                                    </div>
-                                    <span class="status-badge ${statusClass}">${statusLabel}</span>
+                <!-- تب‌های فیلتر -->
+                <div class="filter-tabs">
+                    <div class="filter-tab ${currentStatus === 'all' ? 'active' : ''}" onclick="filterStatus('all')">🗂 همه</div>
+                    <div class="filter-tab ${currentStatus === 'pending' ? 'active' : ''}" onclick="filterStatus('pending')">⏳ در انتظار</div>
+                    <div class="filter-tab ${currentStatus === 'approved' ? 'active' : ''}" onclick="filterStatus('approved')">✅ تایید شده</div>
+                    <div class="filter-tab ${currentStatus === 'suspended' ? 'active' : ''}" onclick="filterStatus('suspended')">⛔ غیرفعال</div>
+                    <div class="filter-tab ${currentStatus === 'banned' ? 'active' : ''}" onclick="filterStatus('banned')">🚫 مسدود</div>
+                </div>
+
+                <!-- راهنما -->
+                <details class="guide-box">
+                    <summary>راهنمای کامل کلیدهای عملیات (کلیک کنید)</summary>
+                    <div class="guide-content">
+                        <div class="guide-item"><span class="g-icon">👁</span><span class="g-text"><strong>مشاهده:</strong> ورود به صفحه جزئیات فارم.</span></div>
+                        <div class="guide-item"><span class="g-icon">✏️</span><span class="g-text"><strong>ویرایش:</strong> تغییر اطلاعات پایه فارم.</span></div>
+                        <div class="guide-item"><span class="g-icon">✅</span><span class="g-text"><strong>تایید:</strong> تایید فارم در انتظار.</span></div>
+                        <div class="guide-item"><span class="g-icon">❌</span><span class="g-text"><strong>رد:</strong> رد درخواست فارم.</span></div>
+                        <div class="guide-item"><span class="g-icon">⛔</span><span class="g-text"><strong>غیرفعال:</strong> مسدود کردن موقت.</span></div>
+                        <div class="guide-item"><span class="g-icon">🚫</span><span class="g-text"><strong>مسدود:</strong> مسدود کردن دائمی.</span></div>
+                        <div class="guide-item"><span class="g-icon">🗑</span><span class="g-text"><strong>حذف:</strong> حذف کامل از سیستم.</span></div>
+                    </div>
+                </details>
+
+                <!-- فرم جستجو -->
+                <form class="filter-form" onsubmit="handleSearch(event)">
+                    <input type="text" id="search-input" class="search-input" placeholder="🔍 جستجو: کد، نام، مدیر، تلفن..." value="${currentSearch}">
+                    <select id="sort-select" class="search-select" onchange="handleSort(this.value)">
+                        <option value="newest" ${currentSort === 'newest' ? 'selected' : ''}>جدیدترین</option>
+                        <option value="oldest" ${currentSort === 'oldest' ? 'selected' : ''}>قدیمی‌ترین</option>
+                        <option value="capacity" ${currentSort === 'capacity' ? 'selected' : ''}>بیشترین ظرفیت</option>
+                    </select>
+                    <button type="submit" class="btn-action btn-search">🔍 جستجو</button>
+                    ${currentSearch || currentStatus !== 'all' ? `<button type="button" class="btn-action" onclick="clearFilters()" style="background:#eee; color:#555; border-color:#ddd;">✕ پاک کردن</button>` : ''}
+                </form>
+
+                <!-- لیست فارم‌ها -->
+            `;
+
+            if (!farms || farms.length === 0) {
+                html += `
+                    <div class="empty-state">
+                        <div>📭</div>
+                        <h3>هیچ فارمی یافت نشد</h3>
+                    </div>
+                `;
+            } else {
+                farms.forEach(f => {
+                    const rawSt = (f.status || '').toLowerCase();
+                    let cardClass = 'status-banned', stLabel = 'مسدود / رد شده', stColor = '#c0392b';
+                    if (['approved', 'active', '1'].includes(rawSt)) { cardClass = 'status-approved'; stLabel = 'تایید شده'; stColor = '#1a4d2e'; }
+                    else if (['pending', '0', ''].includes(rawSt) || !f.status) { cardClass = 'status-pending'; stLabel = 'در انتظار تایید'; stColor = '#d4a437'; }
+                    else if (rawSt === 'suspended') { cardClass = 'status-suspended'; stLabel = 'غیرفعال'; stColor = '#8a7565'; }
+
+                    const isApproved = cardClass === 'status-approved';
+                    const isPending = cardClass === 'status-pending';
+
+                    html += `
+                        <div class="farm-card ${cardClass}" id="farm-card-${f.id}">
+                            <div class="fc-header">
+                                <div class="fc-title">
+                                    <h3>${f.name || 'بدون نام'}</h3>
+                                    <div class="fc-code"><span>ID: ${f.id}</span><span>|</span><span>Code: ${f.code || '---'}</span></div>
                                 </div>
-                                <div class="farm-owner">مالک: ${farm.owner_name || 'نامشخص'}</div>
-                                <div class="btn-group">
-                                    ${actionButtons}
-                                </div>
+                                <div class="fc-badge" style="background: ${stColor};">${stLabel}</div>
+                            </div>
+                            <div class="fc-body">
+                                <div class="fc-info-item"><div class="fc-info-icon">👤</div><div class="fc-info-text"><strong>مدیر</strong><span>${f.manager_name || '—'}</span></div></div>
+                                <div class="fc-info-item"><div class="fc-info-icon">📞</div><div class="fc-info-text"><strong>تلفن</strong><span class="ltr">${f.phone || '—'}</span></div></div>
+                                <div class="fc-info-item"><div class="fc-info-icon">📍</div><div class="fc-info-text"><strong>موقعیت</strong><span>${f.city || '—'}</span></div></div>
+                                <div class="fc-info-item"><div class="fc-info-icon">🤝</div><div class="fc-info-text"><strong>مالک</strong><span>${f.owner_name || '—'}</span></div></div>
+                            </div>
+                    `;
+
+                    if (isApproved) {
+                        html += `
+                            <div class="fc-capacity-new">
+                                <div class="fc-cap-box"><span class="lbl">ظرفیت تولید روزانه</span><span class="val">${Number(f.real_cap || 0).toLocaleString()}</span></div>
+                                <div class="fc-cap-box highlight"><span class="lbl">موجودی انبار</span><span class="val">${Number(f.real_inv || 0).toLocaleString()}</span></div>
                             </div>
                         `;
-                    });
+                    }
+
+                    html += `
+                            <div class="fc-footer">
+                                <a href="#" class="btn-action btn-view" onclick="alert('صفحه جزئیات در نسخه بعدی'); return false;">👁 مشاهده</a>
+                                <a href="#" class="btn-action btn-edit" onclick="alert('صفحه ویرایش در نسخه بعدی'); return false;">✏️ ویرایش</a>
+                    `;
+
+                    if (isPending) {
+                        html += `
+                            <button class="btn-action btn-approve" onclick="farmAction(${f.id}, 'approve', '${f.name.replace(/'/g, "\\'")}')">✅ تایید</button>
+                            <button class="btn-action btn-reject" onclick="farmAction(${f.id}, 'reject', '${f.name.replace(/'/g, "\\'")}')">❌ رد</button>
+                        `;
+                    } else if (isApproved && f.type !== 'internal') {
+                        html += `
+                            <button class="btn-action btn-reject" onclick="farmAction(${f.id}, 'deactivate', '${f.name.replace(/'/g, "\\'")}')">⛔ غیرفعال</button>
+                            <button class="btn-action btn-reject" onclick="farmAction(${f.id}, 'reject', '${f.name.replace(/'/g, "\\'")}')">🚫 مسدود</button>
+                        `;
+                    } else if (!isApproved && f.type !== 'internal') {
+                        html += `
+                            <button class="btn-action btn-activate" onclick="farmAction(${f.id}, 'approve', '${f.name.replace(/'/g, "\\'")}')">✅ فعال‌سازی</button>
+                        `;
+                    }
+
+                    if (f.type !== 'internal') {
+                        html += `<button class="btn-action btn-delete" onclick="deleteFarm(${f.id}, '${f.name.replace(/'/g, "\\'")}')">🗑 حذف</button>`;
+                    }
+
+                    html += `</div></div>`;
+                });
+            }
+
+            container.innerHTML = html;
+        }
+
+        function filterStatus(status) {
+            currentStatus = status;
+            fetchFarms();
+        }
+
+        function handleSearch(e) {
+            e.preventDefault();
+            currentSearch = document.getElementById('search-input').value;
+            fetchFarms();
+        }
+
+        function handleSort(sort) {
+            currentSort = sort;
+            fetchFarms();
+        }
+
+        function clearFilters() {
+            currentSearch = '';
+            currentStatus = 'all';
+            currentSort = 'newest';
+            fetchFarms();
+        }
+
+        async function farmAction(id, action, name) {
+            const messages = {
+                approve: `آیا فارم «${name}» تایید شود؟`,
+                reject: `آیا از رد کردن یا مسدود کردن فارم «${name}» مطمئن هستید؟`,
+                deactivate: `آیا فارم «${name}» غیرفعال شود؟`
+            };
+            if (!confirm(messages[action] || 'آیا مطمئن هستید؟')) return;
+
+            const btn = event.currentTarget;
+            const origText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '⏳';
+
+            try {
+                const res = await fetch(API_BASE + 'admin/farm_action.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: id, action: action })
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    alert('✅ ' + data.message);
+                    fetchFarms(); // بارگذاری مجدد
                 } else {
-                    container.innerHTML = '<div class="empty-state">هیچ فارمی یافت نشد.</div>';
+                    alert('❌ ' + (data.message || 'خطا در عملیات'));
+                    btn.disabled = false;
+                    btn.innerHTML = origText;
                 }
-            } catch (e) {
-                container.innerHTML = '<div class="empty-state" style="color:red;">خطا در ارتباط با سرور.</div>';
+            } catch (err) {
+                alert('❌ خطا در ارتباط با سرور');
+                btn.disabled = false;
+                btn.innerHTML = origText;
             }
         }
 
-        async function performAction(farmId, action) {
-            const confirmMsg = action === 'approve' ? 'آیا از تایید این فارم مطمئن هستید؟' : 
-                               action === 'reject' ? 'آیا از رد این فارم مطمئن هستید؟' : 
-                               'آیا از غیرفعال کردن این فارم مطمئن هستید؟';
-            
-            if (!confirm(confirmMsg)) return;
+        async function deleteFarm(id, name) {
+            if (!confirm(`⚠️ هشدار جدی!\nآیا از حذف فارم «${name}» مطمئن هستید؟`)) return;
+            if (!confirm('🚨 آخرین هشدار!\nتمام اطلاعات برای همیشه پاک می‌شود. مطمئن هستید؟')) return;
 
-            const token = localStorage.getItem('dehkade_token');
+            const btn = event.currentTarget;
+            const origText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '⏳';
+
             try {
-                const response = await fetch(`${API_BASE_URL}/admin/farm_action.php`, {
+                const res = await fetch(API_BASE + 'admin/farm_delete.php', {
                     method: 'POST',
-                    headers: { 
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}` 
-                    },
-                    body: JSON.stringify({ id: farmId, action: action })
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: id })
                 });
+                const data = await res.json();
                 
-                const result = await response.json();
-                
-                if (result.ok) {
-                    alert('✅ ' + result.message);
-                    loadFarms(); 
+                if (data.ok) {
+                    const card = document.getElementById('farm-card-' + id);
+                    if (card) {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.9)';
+                        setTimeout(() => card.remove(), 300);
+                    } else {
+                        fetchFarms();
+                    }
                 } else {
-                    alert('❌ ' + result.message);
+                    alert('❌ ' + (data.message || 'خطا در حذف'));
+                    btn.disabled = false;
+                    btn.innerHTML = origText;
                 }
-            } catch (e) {
-                alert('خطای شبکه در ارتباط با سرور.');
-            }
-        }
-
-        async function deleteFarm(farmId, farmName) {
-            if (!confirm(`⚠️ هشدار جدی!\nآیا از حذف کامل فارم "${farmName}" مطمئن هستید؟ این عملیات غیرقابل بازگشت است.`)) return;
-
-            const token = localStorage.getItem('dehkade_token');
-            try {
-                const response = await fetch(`${API_BASE_URL}/admin/farm_delete.php`, {
-                    method: 'POST',
-                    headers: { 
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}` 
-                    },
-                    body: JSON.stringify({ id: farmId })
-                });
-                
-                const result = await response.json();
-                
-                if (result.ok) {
-                    alert('✅ ' + result.message);
-                    loadFarms(); // رفرش لیست
-                } else {
-                    // اینجا پیغام خطای دقیق API (مثل داشتن سفارش فعال) نشون داده میشه
-                    alert('❌ ' + result.message); 
-                }
-            } catch (e) {
-                alert('خطای شبکه در ارتباط با سرور.');
+            } catch (err) {
+                alert('❌ خطا در ارتباط با سرور');
+                btn.disabled = false;
+                btn.innerHTML = origText;
             }
         }
     </script>
