@@ -164,7 +164,7 @@
             setTimeout(() => {
                 toast.classList.remove('show');
                 setTimeout(() => toast.remove(), 400);
-            }, 3500);
+            }, 5000); // 5 seconds to read the error
         }
 
         // ═══ تابع اعتبارسنجی فیلد ═══
@@ -218,7 +218,7 @@
                         <img src="${imgUrl}" style="width:70px; height:70px; border-radius:10px; object-fit:cover; border:1px solid #eee;">
                         <div>
                             <h3 style="margin:0 0 5px; font-size:15px; color:#1a4d2e;">${currentProduct.name}</h3>
-                            <p style="margin:0; font-size:12px; color:#888;">قیمت واحد: ${Number(price).toLocaleString()} تومان</p>
+                            <p style="margin:0; font-size:12px; color:#888;">قیمت واحد: ${Number(price).toLocaleString('en-US')} تومان</p>
                         </div>
                     </div>
             `;
@@ -258,7 +258,7 @@
                     </div>
                     <div class="form-group">
                         <label>کد پستی</label>
-                        <input type="text" id="postal_code" value="${userData.postal_code || ''}" placeholder="کد پستی 10 رقمی">
+                        <input type="text" id="postal_code" value="${userData.postal_code || ''}" placeholder="کد پستی 10 رقمی" style="direction:ltr; text-align:right;">
                     </div>
                     <div class="form-group">
                         <label>روش تحویل</label>
@@ -319,7 +319,7 @@
             const qty = parseInt(document.getElementById('qty-input').value) || 1;
             const price = currentProduct.sale_price ? currentProduct.sale_price : currentProduct.price;
             const total = qty * price;
-            document.getElementById('total-price-display').innerText = Number(total).toLocaleString() + ' تومان';
+            document.getElementById('total-price-display').innerText = Number(total).toLocaleString('en-US') + ' تومان';
         }
 
         async function fetchCalendar(qty) {
@@ -459,7 +459,6 @@
             
             selectedDate = date;
             
-            // حذف خطای تقویم در صورت وجود
             const calendarGroup = document.getElementById('calendar-group');
             if (calendarGroup) calendarGroup.classList.remove('input-error');
 
@@ -470,7 +469,6 @@
         async function submitOrder() {
             const btn = document.getElementById('btn-submit-order');
             
-            // اعتبارسنجی تاریخ تقویم
             if (currentProduct.type !== 'course' && !selectedDate) {
                 const calendarBox = document.getElementById('dj-calendar-box');
                 if (calendarBox) {
@@ -482,7 +480,6 @@
                 return;
             }
 
-            // اعتبارسنجی فیلدها
             if (currentProduct.type !== 'course') {
                 if (!validateField('province', 'لطفاً استان را وارد کنید.')) return;
                 if (!validateField('city', 'لطفاً شهر را وارد کنید.')) return;
@@ -520,7 +517,20 @@
                     headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                const data = await res.json();
+                
+                // خواندن پاسخ خام برای دیباگ
+                const rawText = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (jsonErr) {
+                    console.error("Server Response:", rawText);
+                    // نمایش متن خطا به کاربر برای دیباگ
+                    showToast('خطای سرور (PHP): ' + rawText.substring(0, 80) + '...', 'error');
+                    btn.disabled = false;
+                    btn.innerText = 'تایید و ثبت سفارش';
+                    return;
+                }
 
                 if (data.ok) {
                     showToast(data.message, 'success');
@@ -531,7 +541,8 @@
                     btn.innerText = 'تایید و ثبت سفارش';
                 }
             } catch (err) {
-                showToast('خطا در ارتباط با سرور', 'error');
+                console.error(err);
+                showToast('خطا در ارتباط با سرور (شبکه یا CORS)', 'error');
                 btn.disabled = false;
                 btn.innerText = 'تایید و ثبت سفارش';
             }
