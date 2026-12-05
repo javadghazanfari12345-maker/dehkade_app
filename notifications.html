@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>اعلان‌ها | دهکده جوجه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 20px; }
+        
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; position: sticky; top: 0; z-index: 50; border-radius: 0 0 20px 20px; }
+        .header-title h1 { font-size: 16px; font-weight: 900; margin: 0; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+
+        .main-content { padding: 15px; max-width: 700px; margin: 0 auto; }
+        .page-title { text-align: center; margin-bottom: 15px; }
+        .page-title h1 { font-size: 18px; color: #1a4d2e; font-weight: 900; }
+        .page-title p { font-size: 12px; color: #8a7565; }
+
+        /* جستجو */
+        .notif-search-form { position: relative; margin-bottom: 16px; width: 100%; }
+        .notif-search-input { width: 100%; border: 1.5px solid #eaded2; background: #fff; padding: 0 42px 0 42px; font-family: inherit; font-size: 13px; outline: none; color: #1a4d2e; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: all 0.2s; direction: rtl; height: 44px; }
+        .notif-search-input:focus { border-color: #d4a437; }
+        .search-icon-right { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #a89f91; pointer-events: none; }
+        .search-clear-btn { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #c0392b; background: #fdecec; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; }
+
+        /* تولبار */
+        .notif-toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .notif-status-badge { width: 100%; justify-content: center; padding: 8px; font-size: 12px; border-radius: 10px; display: flex; align-items: center; gap: 6px; font-weight: 800; }
+        .notif-status-badge.unread { color: #c0392b; background: #fdecec; border: 1px solid #f5c6c6; }
+        .notif-status-badge.all-read { color: #27ae60; background: #eaf7ee; border: 1px solid #b7ddc3; }
+        .notif-actions-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; width: 100%; }
+        .notif-action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 10px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none; transition: 0.2s; border: 1px solid transparent; background: #fff; }
+        .btn-mark-all { color: #1a4d2e; border-color: #c8e6c9; }
+        .btn-delete-read, .btn-delete-all { color: #c0392b; border-color: #f5c6c6; }
+
+        /* لیست اعلان‌ها */
+        .notif-list { display: flex; flex-direction: column; gap: 10px; }
+        .notif-card { background: #fff; border: 1px solid #eaded2; border-radius: 12px; padding: 14px; display: flex; gap: 12px; position: relative; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: 0.2s; }
+        .notif-card:hover { border-color: #d4a437; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .notif-card.unread { background: #fffdf5; border-color: #f0ddaa; }
+        .notif-card.unread::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 4px; background: #d4a437; border-radius: 0 12px 12px 0; }
+        .notif-card.read { background: #fafafa; border-color: #f0f0f0; opacity: 0.85; }
+        .notif-card .notif-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; background: #f4f1ed; }
+        
+        .notif-content { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+        .notif-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .notif-title-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .notif-title { font-size: 13px; font-weight: 800; color: #1a4d2e; margin: 0; }
+        .badge-new { background: #27ae60; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+        .notif-date { font-size: 10px; color: #8a7565; font-family: Tahoma; white-space: nowrap; }
+        .notif-message { font-size: 12px; color: #555; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+        
+        .btn-delete-single { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); background: #fff; border: 1px solid #f5c6c6; color: #c0392b; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; opacity: 0.7; }
+        .btn-delete-single:hover { background: #c0392b; color: #fff; border-color: #c0392b; opacity: 1; }
+
+        .empty-state { background: #fff; border: 1px dashed #d4a437; border-radius: 16px; padding: 30px; text-align: center; }
+        .empty-state .icon { font-size: 40px; margin-bottom: 10px; color: #d4a437; }
+        .empty-state h3 { font-size: 14px; color: #1a4d2e; margin-bottom: 6px; }
+        .empty-state p { font-size: 12px; color: #8a7565; }
+
+        /* مودال */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,51,32,0.7); backdrop-filter: blur(4px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 15px; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: #fff; border-radius: 16px; width: 100%; max-width: 420px; display: flex; flex-direction: column; border-top: 5px solid #d4a437; position: relative; }
+        .modal-header { padding: 15px 20px; border-bottom: 1px solid #eaded2; display: flex; align-items: center; gap: 10px; }
+        .modal-icon { font-size: 20px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: #fdfbf9; border-radius: 8px; border: 1px solid #eaded2; }
+        .modal-header-text { flex: 1; }
+        .modal-title { font-size: 14px; font-weight: 900; color: #1a4d2e; margin: 0; }
+        .modal-date { font-size: 10px; color: #8a7565; }
+        .modal-close { position: absolute; top: 15px; left: 15px; background: #f4f1ed; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #8a7565; }
+        .modal-body { padding: 20px; font-size: 13px; color: #4a3220; line-height: 1.9; max-height: 50vh; overflow-y: auto; }
+        .modal-footer { padding: 12px 20px; border-top: 1px solid #eaded2; text-align: left; }
+        .modal-btn-close { background: #fff; color: #765a43; border: 1.5px solid #eaded2; padding: 8px 20px; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 800; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-title"><h1>اعلان‌ها</h1></div>
+        <a href="dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
+    </header>
+
+    <div class="main-content">
+        <div class="page-title">
+            <h1>اعلان‌ها</h1>
+            <p>پیام‌ها و اعلان‌های حساب کاربری شما</p>
+        </div>
+
+        <div class="notif-search-form">
+            <input type="text" id="search-input" class="notif-search-input" placeholder="جستجو در اعلان‌ها...">
+            <div class="search-icon-right"><i class="fa-solid fa-magnifying-glass"></i></div>
+        </div>
+
+        <div class="notif-toolbar">
+            <div>
+                <span class="notif-status-badge unread" id="globalUnreadBadge" style="display:none;"></span>
+            </div>
+            <div class="notif-actions-wrap" id="action-buttons">
+                <!-- دکمه‌ها با JS پر می‌شوند -->
+            </div>
+        </div>
+
+        <div id="notifications-list" class="notif-list">
+            <div style="text-align:center; padding:20px; color:#888;">در حال بارگذاری...</div>
+        </div>
+    </div>
+
+    <!-- مودال -->
+    <div class="modal-overlay" id="notifModal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon">🔔</div>
+                <div class="modal-header-text">
+                    <h3 class="modal-title" id="modalTitle">عنوان</h3>
+                    <span class="modal-date" id="modalDate">تاریخ</span>
+                </div>
+            </div>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-body" id="modalMessage">متن...</div>
+            <div class="modal-footer">
+                <button class="modal-btn-close" onclick="closeModal()">بستن</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+        let currentSearch = '';
+
+        if (!token) window.location.href = 'login.html';
+
+        // تابع برای ارسال اکشن‌ها
+        async function doAction(action, id = 0) {
+            try {
+                const res = await fetch(API_BASE + 'customer/notifications.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: action, id: id })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    fetchNotifications(); // بارگذاری مجدد لیست
+                } else {
+                    alert(data.message || 'خطا در انجام عملیات');
+                }
+            } catch (err) {
+                alert('خطا در ارتباط با سرور');
+            }
+        }
+
+        // بارگذاری لیست
+        async function fetchNotifications() {
+            const container = document.getElementById('notifications-list');
+            container.innerHTML = '<div style="text-align:center; padding:20px; color:#888;">در حال بارگذاری...</div>';
+            
+            try {
+                const res = await fetch(API_BASE + 'customer/notifications.php?q=' + encodeURIComponent(currentSearch), {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    renderList(data.notifications, data.unread_count);
+                } else {
+                    container.innerHTML = `<div style="text-align:center; color:#c0392b;">${data.message}</div>`;
+                }
+            } catch (err) {
+                container.innerHTML = '<div style="text-align:center; color:#c0392b;">خطا در ارتباط با سرور</div>';
+            }
+        }
+
+        function renderList(notifications, unreadCount) {
+            const container = document.getElementById('notifications-list');
+            const badge = document.getElementById('globalUnreadBadge');
+            const actionButtons = document.getElementById('action-buttons');
+
+            // آپدیت نشانگر خوانده‌نشده
+            if (unreadCount > 0) {
+                badge.className = 'notif-status-badge unread';
+                badge.innerHTML = `<i class="fa-solid fa-bell"></i> شما ${unreadCount} اعلان خوانده‌نشده دارید`;
+                badge.style.display = 'flex';
+            } else {
+                badge.className = 'notif-status-badge all-read';
+                badge.innerHTML = `<i class="fa-solid fa-check"></i> همه اعلان‌ها خوانده شده‌اند`;
+                badge.style.display = 'flex';
+            }
+
+            // آپدیت دکمه‌های عملیات
+            if (unreadCount > 0) {
+                actionButtons.innerHTML = `
+                    <button class="notif-action-btn btn-mark-all" onclick="doAction('mark_all_read')">خواندن همه</button>
+                    <button class="notif-action-btn btn-delete-read" onclick="if(confirm('حذف موارد خوانده‌شده؟')) doAction('delete_read')">حذف خوانده‌ها</button>
+                `;
+            } else {
+                actionButtons.innerHTML = `
+                    <button class="notif-action-btn btn-delete-all" onclick="if(confirm('حذف تمام اعلان‌ها؟')) doAction('delete_all')">حذف همه اعلان‌ها</button>
+                `;
+            }
+
+            // نمایش لیست
+            if (!notifications || notifications.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">🔔</div>
+                        <h3>اعلان جدیدی ندارید</h3>
+                        <p>هر زمان اعلانی ثبت شود، اینجا نمایش داده می‌شود.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            notifications.forEach(n => {
+                const isUnread = n.is_read === 0;
+                html += `
+                    <div class="notif-card ${isUnread ? 'unread' : 'read'}" onclick="openModal(${n.id}, '${n.title.replace(/'/g, "\\'")}', '${n.message.replace(/'/g, "\\'")}', '${n.date_jalali}', '${n.icon}')">
+                        <div class="notif-icon">${n.icon}</div>
+                        <div class="notif-content">
+                            <div class="notif-header">
+                                <div class="notif-title-wrap">
+                                    <h4 class="notif-title">${n.title}</h4>
+                                    ${isUnread ? `<span class="badge-new">جدید</span>` : ''}
+                                </div>
+                                <span class="notif-date">${n.date_jalali}</span>
+                            </div>
+                            <p class="notif-message">${n.message}</p>
+                        </div>
+                        <button class="btn-delete-single" onclick="event.stopPropagation(); deleteSingle(${n.id})" title="حذف">🗑</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // جستجو
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            currentSearch = e.target.value;
+            clearTimeout(window.searchTimeout);
+            window.searchTimeout = setTimeout(() => {
+                fetchNotifications();
+            }, 500);
+        });
+
+        // مودال
+        function openModal(id, title, message, date, icon) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDate').innerText = date;
+            document.getElementById('modalMessage').innerHTML = message.replace(/\n/g, '<br>');
+            document.getElementById('modalIcon').innerText = icon;
+            
+            document.getElementById('notifModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // علامت‌گذاری به عنوان خوانده شده
+            doAction('mark_single_read', id);
+        }
+
+        function closeModal() {
+            document.getElementById('notifModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function deleteSingle(id) {
+            if (!confirm('حذف این اعلان؟')) return;
+            doAction('delete_single', id);
+        }
+
+        // شروع
+        fetchNotifications();
+    </script>
+</body>
+</html>
