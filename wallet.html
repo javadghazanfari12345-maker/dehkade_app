@@ -17,18 +17,18 @@
         
         .main-content { padding: 15px; max-width: 600px; margin: 0 auto; }
         
-        /* کارت کیف پول مشکی */
-        .wallet-card { background: linear-gradient(135deg, #0a2616 0%, #06120b 100%); border-radius: 24px; padding: 30px 25px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.1); margin-bottom: 25px; min-height: 220px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        /* کارت کیف پول */
+        .wallet-card { background: linear-gradient(135deg, #0a2616 0%, #06120b 100%); border-radius: 24px; padding: 25px 20px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.1); margin-bottom: 25px; min-height: 200px; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; justify-content: space-between; }
         .wc-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 140px; font-weight: 900; color: rgba(255, 255, 255, 0.02); font-family: 'Segoe UI', sans-serif; pointer-events: none; }
         .wc-top-row { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; }
-        .wc-brand { font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #fff; opacity: 0.9; }
-        .wallet-chip { width: 45px; height: 32px; background: linear-gradient(135deg, #e0e0e0 0%, #a0a0a0 50%, #e0e0e0 100%); border-radius: 6px; box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.5); }
-        .wc-bottom { position: relative; z-index: 2; margin-top: auto; display: flex; flex-direction: column; justify-content: flex-end; margin-top: 50px; }
-        .wallet-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 5px; }
+        .wc-brand { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #fff; opacity: 0.9; }
+        .wallet-chip { width: 40px; height: 28px; background: linear-gradient(135deg, #e0e0e0 0%, #a0a0a0 50%, #e0e0e0 100%); border-radius: 6px; box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.5); }
+        .wc-bottom { position: relative; z-index: 2; display: flex; flex-direction: column; margin-top: 30px; }
+        .wallet-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 5px; }
         
-        /* ⭐ اصلاح فونت و جهت اعداد ⭐ */
-        .wallet-balance { font-size: 48px; font-weight: 900; display: flex; align-items: baseline; gap: 10px; direction: ltr; color: #ffffff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.25); font-family: Tahoma, 'Segoe UI', sans-serif; }
-        .wallet-balance span { font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.6); direction: rtl; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        /* ⭐ اصلاح سایز و فونت اعداد ⭐ */
+        .wallet-balance { font-size: 32px; font-weight: 900; display: flex; align-items: baseline; gap: 6px; direction: ltr; color: #ffffff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.25); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+        .wallet-balance span { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.6); direction: rtl; font-family: 'Vazirmatn', Tahoma, sans-serif; }
 
         /* دکمه شارژ */
         .wallet-action-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 30px; }
@@ -43,22 +43,22 @@
         .tx-filter-tab.active { border-bottom-color: #d4a437; color: #1a4d2e; }
         
         .tx-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #fff; border: 1px solid #f1f5f9; border-radius: 16px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
-        .tx-info { display: flex; align-items: center; gap: 12px; }
-        .tx-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .tx-info { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+        .tx-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
         .tx-icon.in { background: #ecfdf5; color: #059669; }
         .tx-icon.out { background: #fef2f2; color: #dc2626; }
         .tx-icon.pending { background: #fffbeb; color: #d97706; }
-        .tx-details h4 { margin: 0 0 4px; font-size: 13px; color: #1e293b; font-weight: 700; }
-        .tx-details span { font-size: 11px; color: #64748b; }
         
-        /* ⭐ اصلاح فونت و جهت اعداد در تراکنش‌ها ⭐ */
-        .tx-amount { font-size: 15px; font-weight: 800; direction: ltr; font-family: Tahoma, 'Segoe UI', sans-serif; letter-spacing: 0.5px; }
-        .tx-amount span { font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 10px; font-weight: normal; direction: rtl; display: inline-block; margin-left: 3px; }
+        .tx-details { overflow: hidden; }
+        .tx-details h4 { margin: 0 0 4px; font-size: 12px; color: #1e293b; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tx-details span { font-size: 10px; color: #64748b; }
+        
+        /* ⭐ اصلاح فونت اعداد تراکنش‌ها ⭐ */
+        .tx-amount { font-size: 14px; font-weight: 800; direction: ltr; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; flex-shrink: 0; }
+        .tx-amount span { font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 9px; font-weight: normal; direction: rtl; display: inline-block; margin-left: 3px; color: #888; }
         .tx-amount.in { color: #059669; }
         .tx-amount.out { color: #dc2626; }
         .tx-amount.pending { color: #d97706; }
-        .tx-action-btn { background: transparent; border: none; font-size: 16px; cursor: pointer; color: #cbd5e1; }
-        .tx-action-btn:hover { color: #dc2626; }
 
         /* مودال شارژ */
         .modal-overlay { position: fixed; inset: 0; background: rgba(15,51,32,0.85); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 15px; }
@@ -165,7 +165,7 @@
                 </div>
                 <div class="form-group">
                     <label>۴ رقم آخر کارت شما</label>
-                    <input type="text" id="cardLast4" maxlength="4" placeholder="----">
+                    <input type="text" id="cardLast4" maxlength="4" placeholder="----" style="text-align:center; direction:ltr;">
                 </div>
                 <div class="form-group">
                     <label>نام صاحب حساب</label>
@@ -173,11 +173,11 @@
                 </div>
                 <div class="form-group">
                     <label>مبلغ واریزی (تومان)</label>
-                    <input type="text" id="chargeAmount" placeholder="مثلاً 500,000">
+                    <input type="text" id="chargeAmount" placeholder="مثلاً 500,000" style="direction:ltr; text-align:right;">
                 </div>
                 <div class="form-group">
                     <label>شماره پیگیری</label>
-                    <input type="text" id="trackingCode" placeholder="شماره پیگیری بانکی">
+                    <input type="text" id="trackingCode" placeholder="شماره پیگیری بانکی" style="direction:ltr; text-align:right;">
                 </div>
                 <div class="form-group">
                     <label>تصویر رسید</label>
@@ -193,7 +193,7 @@
             <div id="tab-gift" class="charge-content">
                 <div class="form-group">
                     <label>کد هدیه خود را وارد کنید</label>
-                    <input type="text" id="giftCode" placeholder="کد هدیه">
+                    <input type="text" id="giftCode" placeholder="کد هدیه" style="text-align:center;">
                 </div>
                 <button class="btn-submit" style="background:#d4a437; color:#1a4d2e;" onclick="submitGift()">اعمال کد</button>
             </div>
@@ -208,6 +208,13 @@
         let currentTransactions = [];
         let selectedFile = null;
 
+        // ⭐ تابع تبدیل اعداد فارسی/عربی به انگلیسی برای جلوگیری از خرابی فونت ⭐
+        function toEnglishDigits(str) {
+            return String(str)
+                .replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776)
+                .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
+        }
+
         async function fetchWallet() {
             try {
                 const res = await fetch(API_BASE + 'customer/wallet.php', {
@@ -216,8 +223,10 @@
                 const data = await res.json();
                 
                 if (data.ok) {
-                    // ⭐ اصلاح: استفاده از en-US برای نمایش اعداد به صورت انگلیسی استاندارد ⭐
-                    document.getElementById('balance-display').innerHTML = Number(data.balance).toLocaleString('en-US') + ' <span>تومان</span>';
+                    // تبدیل به عدد انگلیسی و فرمت کردن
+                    let cleanBalance = toEnglishDigits(data.balance);
+                    let formattedBalance = Number(cleanBalance).toLocaleString('en-US');
+                    document.getElementById('balance-display').innerHTML = formattedBalance + ' <span>تومان</span>';
                     
                     document.getElementById('cardNumber').value = data.card_number;
                     
@@ -249,18 +258,21 @@
 
                 const sign = isDeposit ? '+' : '';
                 
-                // ⭐ اصلاح: استفاده از en-US برای اعداد تراکنش‌ها ⭐
+                // پاکسازی و فرمت کردن اعداد تراکنش
+                let cleanAmount = toEnglishDigits(tx.amount);
+                let formattedAmount = Number(cleanAmount).toLocaleString('en-US');
+                
                 html += `
                     <div class="tx-item" data-type="${isDeposit ? 'deposit' : 'withdraw'}" data-status="${tx.status}">
                         <div class="tx-info">
                             <div class="tx-icon ${iconClass}">${icon}</div>
                             <div class="tx-details">
-                                <h4>${tx.description.substring(0, 30)}...</h4>
+                                <h4>${tx.description.substring(0, 35)}...</h4>
                                 <span>${tx.created_at.split(' ')[0]}</span>
                             </div>
                         </div>
                         <div class="tx-amount ${iconClass}">
-                            ${sign}${Number(tx.amount).toLocaleString('en-US')} <span>تومان</span>
+                            ${sign}${formattedAmount} <span>تومان</span>
                         </div>
                     </div>
                 `;
@@ -321,9 +333,9 @@
             }
 
             const formData = new FormData();
-            formData.append('amount', amount);
-            formData.append('tracking_code', tracking);
-            formData.append('card_last4', last4);
+            formData.append('amount', toEnglishDigits(amount));
+            formData.append('tracking_code', toEnglishDigits(tracking));
+            formData.append('card_last4', toEnglishDigits(last4));
             formData.append('card_owner_name', owner);
             formData.append('receipt', selectedFile);
 
