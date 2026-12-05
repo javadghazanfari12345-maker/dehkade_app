@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مالی و اطلاعات فارم | دهکده جوجه</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ═══ استایل‌های دقیقاً کپی شده از farm/finance.php سایت ═══ */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
+        body { background-color: #fcfbf9; padding-bottom: 20px; }
+        
+        .header { background-color: #1a4d2e; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #d4a437; position: sticky; top: 0; z-index: 50; border-radius: 0 0 20px 20px; }
+        .header-title h1 { font-size: 16px; font-weight: 900; color: #fff; margin: 0; }
+        .header-btn { color: #d4a437; text-decoration: none; font-size: 18px; }
+
+        .main-content { max-width: 800px; margin: 0 auto; padding: 15px; }
+
+        /* کارت‌های آمار */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .stat-card { background: #fff; border: 1px solid #eaded2; border-radius: 16px; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+        .stat-card::before { content: ''; position: absolute; top: 0; right: 0; left: 0; height: 4px; }
+        .stat-card.s-sales::before { background: #1a4d2e; }
+        .stat-card.s-commission::before { background: #d4a437; }
+        .stat-card.s-deduct::before { background: #c0392b; }
+        .stat-card.s-balance::before { background: #1565c0; }
+        .stat-card.s-withdrawn::before { background: #8e44ad; }
+        
+        .stat-title { font-size: 11px; font-weight: 800; color: #666; margin-bottom: 6px; }
+        .stat-value { font-size: 16px; font-weight: 900; color: #1a1a1a; font-family: Tahoma; direction: rtl; }
+        .stat-value span { font-size: 10px; color: #888; font-weight: normal; }
+        .stat-sub { font-size: 10px; color: #8a7565; font-weight: 700; margin-top: 4px; }
+
+        /* گرید اصلی */
+        .finance-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 24px; }
+        .wallet-card { background: linear-gradient(135deg, #1a4d2e, #0f3320); color: #fff; border-radius: 16px; padding: 25px 20px; position: relative; overflow: hidden; box-shadow: 0 8px 24px rgba(26,77,46,0.25); text-align: center; }
+        .wallet-card-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .wallet-title { font-size: 13px; color: #d4e0d4; margin-bottom: 10px; }
+        .wallet-amount { font-size: 32px; font-weight: 900; color: #f0c75e; line-height: 1.2; margin-bottom: 4px; }
+        .wallet-currency { font-size: 12px; color: #d4e0d4; font-weight: 600; margin-bottom: 20px; }
+        .btn-withdraw { width: 100%; padding: 12px; border-radius: 10px; border: none; background: linear-gradient(135deg, #d4a437, #f0c75e); color: #1a4d2e; font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer; transition: 0.2s; }
+        .btn-withdraw:disabled { opacity: 0.5; cursor: not-allowed; background: #64748b; color: #fff; }
+
+        /* فرم‌ها */
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+        .form-group label { font-size: 12px; font-weight: 700; color: #4a3220; }
+        .form-control { width: 100%; padding: 11px 14px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 13px; color: #2c2c2c; background: #fdfbf9; outline: none; }
+        .form-control:focus { border-color: #d4a437; background: #fff; }
+        .sheba-form .form-control { direction: ltr; text-align: left; }
+        .sheba-form .form-control.rtl { direction: rtl; text-align: right; }
+        .btn-submit { width: 100%; padding: 12px; border-radius: 10px; border: none; cursor: pointer; background: #1a4d2e; color: #fff; font-family: inherit; font-size: 13px; font-weight: 800; }
+
+        /* کارت وضعیت شبا */
+        .status-box { padding: 15px; border-radius: 12px; font-size: 12.5px; font-weight: 700; display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.8; }
+        .status-box-pending { background: #fff8e6; border: 1.5px solid #f0ddaa; color: #8a6914; }
+        .status-box-approved { background: #eaf7ee; border: 1.5px solid #b7ddc3; color: #1a4d2e; }
+        .status-box-rejected { background: #fdecec; border: 1.5px solid #f5c6c6; color: #c0392b; }
+        .sheba-receipt { background: #fff; border: 1px solid #eaded2; border-radius: 8px; padding: 12px; width: 100%; margin-top: 10px; }
+        .sheba-receipt-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #eaded2; font-size: 12px; }
+        .sheba-receipt-row:last-child { border-bottom: none; }
+        .sheba-receipt-row span:first-child { color: #8a7565; font-weight: 700; }
+        .sheba-receipt-row span:last-child { font-weight: 800; color: #1a4d2e; }
+        .sheba-receipt-row .ltr-val { font-family: Tahoma; direction: ltr; }
+        .alert-msg { padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 700; margin-bottom: 16px; display: none; text-align: center; }
+        .alert-success { background: #eaf7ee; color: #1a4d2e; border: 1px solid #b7ddc3; }
+        .alert-error { background: #fdecec; color: #c0392b; border: 1px solid #f5c6c6; }
+
+        /* تاریخچه */
+        .tx-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #fff; border: 1px solid #eaded2; border-radius: 12px; margin-bottom: 10px; }
+        .tx-info { display: flex; flex-direction: column; gap: 4px; }
+        .tx-badge { padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; display: inline-block; width: fit-content; }
+        .tx-badge.release { background: #eaf7ee; color: #166534; }
+        .tx-badge.withdrawal { background: #fff8e6; color: #d4a437; }
+        .tx-amount { font-family: Tahoma; font-weight: 900; font-size: 14px; direction: rtl; }
+        .tx-amount.plus { color: #166534; }
+        .tx-amount.minus { color: #c0392b; }
+        .tx-meta { font-size: 10px; color: #8a7565; font-family: Tahoma; }
+
+        /* مودال */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,51,32,0.8); backdrop-filter: blur(4px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 15px; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: #fff; border-radius: 16px; width: 100%; max-width: 400px; overflow: hidden; }
+        .modal-header { padding: 15px; text-align: center; font-weight: 900; color: #1a4d2e; font-size: 16px; border-bottom: 1px solid #eaded2; }
+        .modal-body { padding: 20px; }
+        .modal-footer { padding: 15px; background: #f8fafc; display: flex; gap: 10px; }
+        .modal-footer button { flex: 1; padding: 12px; border-radius: 8px; font-family: inherit; font-weight: 900; cursor: pointer; border: none; font-size: 13px; }
+        .modal-footer .cancel { background: #e2e8f0; color: #475569; }
+        .modal-footer .submit { background: #1a4d2e; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-title"><h1>مالی و اطلاعات فارم</h1></div>
+        <a href="farm-dashboard.html" class="header-btn"><i class="fa-solid fa-arrow-right"></i></a>
+    </header>
+
+    <div class="main-content" id="main-content">
+        <div style="text-align:center; padding:40px; color:#888;">در حال دریافت اطلاعات...</div>
+    </div>
+
+    <!-- مودال تسویه -->
+    <div class="modal-overlay" id="withdrawModal">
+        <div class="modal-content">
+            <div class="modal-header">💸 درخواست تسویه حساب</div>
+            <div class="modal-body">
+                <p style="font-size: 12px; color: #64748b; margin-bottom: 15px; text-align: center;">حداقل اعتبار قابل برداشت 50,000 تومان است. موجودی فعلی: <span id="modal-wallet-balance">0</span> تومان</p>
+                <div class="form-group">
+                    <label>اعتبار درخواستی (تومان)</label>
+                    <input type="number" id="withdrawAmount" class="form-control" style="text-align:center; font-size:16px; font-weight:800;" placeholder="مثلاً 100000">
+                </div>
+                <div id="withdrawAlert" class="alert-msg" style="margin-bottom:0;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel" onclick="closeWithdrawModal()">انصراف</button>
+                <button class="submit" id="btnSubmitWithdraw" onclick="submitWithdrawal()">ثبت درخواست</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://dehkadejoje.ir/api/v1/';
+        const token = localStorage.getItem('user_token');
+        let walletBalance = 0;
+        let shebaStatus = 'none';
+
+        if (!token) window.location.href = 'login.html';
+
+        // لیست بانک‌ها برای تشخیص زنده
+        const bankMap = { '010': 'بانک ملی ایران', '011': 'بانک ملی ایران', '012': 'بانک ملت', '013': 'بانک رفاه کارگران', '014': 'بانک مسکن', '015': 'بانک سپه', '016': 'بانک کشاورزی', '017': 'بانک ملی ایران', '018': 'بانک تجارت', '019': 'بانک صادرات ایران', '020': 'بانک ملت', '021': 'پست بانک ایران', '022': 'بانک توسعه تعاون', '051': 'موسسه اعتباری توسعه', '052': 'بانک قوامین', '053': 'بانک کارآفرین', '054': 'بانک پارسیان', '055': 'بانک اقتصاد نوین', '056': 'بانک سامان', '057': 'بانک پاسارگاد', '058': 'بانک سرمایه', '059': 'بانک سینا', '060': 'بانک مهر ایران', '061': 'بانک شهر', '062': 'بانک آینده', '063': 'بانک انصار', '064': 'بانک گردشگری', '065': 'بانک حکمت ایرانیان', '066': 'بانک دی', '069': 'بانک ایران زمین', '070': 'بانک قرض الحسنه رسالت', '073': 'بانک کشاورزی', '075': 'بانک پاسارگاد', '078': 'بانک خاورمیانه', '079': 'بانک قرض الحسنه مهر ایران', '080': 'بانک مهر اقتصاد', '081': 'بانک رفاه کارگران' };
+
+        // شروع
+        fetchFinanceData();
+
+        async function fetchFinanceData() {
+            try {
+                const res = await fetch(API_BASE + 'farm/finance.php', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    renderFinance(data.data);
+                } else {
+                    document.getElementById('main-content').innerHTML = `<div style="text-align:center; padding:20px; color:#c0392b;">${data.message}</div>`;
+                }
+            } catch (err) {
+                document.getElementById('main-content').innerHTML = '<div style="text-align:center; padding:20px; color:#c0392b;">خطا در ارتباط با سرور.</div>';
+            }
+        }
+
+        function renderFinance(data) {
+            walletBalance = data.wallet_balance;
+            shebaStatus = data.sheba_info.status;
+            const container = document.getElementById('main-content');
+
+            const fmt = num => Number(num || 0).toLocaleString();
+
+            // 1. Stats Grid
+            let html = `
+                <div class="stats-grid">
+                    <div class="stat-card s-sales">
+                        <div class="stat-title">📈 کل فروش</div>
+                        <div class="stat-value">${fmt(data.stats.total_sales)} <span>تومان</span></div>
+                    </div>
+                    <div class="stat-card s-commission">
+                        <div class="stat-title">💼 کمیسیون</div>
+                        <div class="stat-value">${fmt(data.stats.total_commission)} <span>تومان</span></div>
+                    </div>
+                    <div class="stat-card s-deduct">
+                        <div class="stat-title">✂️ کسر تضمین</div>
+                        <div class="stat-value">${fmt(data.stats.total_warranty_deducted)} <span>تومان</span></div>
+                    </div>
+                    <div class="stat-card s-balance">
+                        <div class="stat-title">💳 موجودی کیف پول</div>
+                        <div class="stat-value">${fmt(walletBalance)} <span>تومان</span></div>
+                    </div>
+                    <div class="stat-card s-withdrawn">
+                        <div class="stat-title">💸 کل برداشت‌ها</div>
+                        <div class="stat-value">${fmt(data.stats.total_withdrawn)} <span>تومان</span></div>
+                    </div>
+                </div>
+
+                <div class="finance-grid">
+                    <!-- کارت کیف پول -->
+                    <div class="wallet-card">
+                        <div class="wallet-card-inner">
+                            <div class="wallet-title">💳 کیف پول درآمد</div>
+                            <div class="wallet-amount">${fmt(walletBalance)}</div>
+                            <div class="wallet-currency">تومان (قابل برداشت)</div>
+                            <button class="btn-withdraw" onclick="openWithdrawModal()" ${shebaStatus !== 'approved' || walletBalance <= 0 ? 'disabled' : ''}>
+                                💸 درخواست تسویه
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- موقعیت جغرافیایی -->
+                    <div style="background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #eaded2;">
+                        <h2 style="font-size:15px; font-weight:900; color:#1a4d2e; margin:0 0 16px 0; text-align:center;">📍 موقعیت جغرافیایی</h2>
+                        <form id="locForm" onsubmit="submitLocation(event)">
+                            <div class="form-group">
+                                <label>استان</label>
+                                <input type="text" id="province" class="form-control" value="${data.location.province || ''}" required>
+                            </div>
+                            <div class="form-group">
+                                <label>شهر</label>
+                                <input type="text" id="city" class="form-control" value="${data.location.city || ''}" required>
+                            </div>
+                            <button type="submit" class="btn-submit">💾 ذخیره موقعیت</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- کارت شبا -->
+                <div style="background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #eaded2; margin-bottom:24px;">
+                    <h2 style="font-size:15px; font-weight:900; color:#1a4d2e; margin:0 0 16px 0; text-align:center;">🏦 اطلاعات بانکی (شبا)</h2>
+                    <div id="shebaAlert" class="alert-msg"></div>
+            `;
+
+            if (shebaStatus === 'pending') {
+                html += `
+                    <div class="status-box status-box-pending">
+                        <strong>⏳ در انتظار تایید ادمین</strong>
+                        <div class="sheba-receipt">
+                            <div class="sheba-receipt-row"><span>بانک:</span><span>${data.sheba_info.bank_name}</span></div>
+                            <div class="sheba-receipt-row"><span>شبا:</span><span class="ltr-val">${data.sheba_info.number}</span></div>
+                            <div class="sheba-receipt-row"><span>صاحب حساب:</span><span>${data.sheba_info.owner_name}</span></div>
+                        </div>
+                    </div>
+                `;
+            } else if (shebaStatus === 'approved') {
+                html += `
+                    <div class="status-box status-box-approved">
+                        <strong>✅ شبا تایید شده</strong>
+                        <div class="sheba-receipt">
+                            <div class="sheba-receipt-row"><span>بانک:</span><span>${data.sheba_info.bank_name}</span></div>
+                            <div class="sheba-receipt-row"><span>شبا:</span><span class="ltr-val">${data.sheba_info.number}</span></div>
+                            <div class="sheba-receipt-row"><span>صاحب حساب:</span><span>${data.sheba_info.owner_name}</span></div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                if (shebaStatus === 'rejected') {
+                    html += `<div class="status-box status-box-rejected" style="margin-bottom:15px;"><strong>❌ شبا رد شد</strong><p style="font-size:11px; margin-top:5px;">لطفاً اطلاعات صحیح را وارد کنید.</p></div>`;
+                }
+                html += `
+                    <form id="shebaForm" onsubmit="submitSheba(event)">
+                        <div class="form-group">
+                            <label>شماره شبا (با IR شروع شود)</label>
+                            <input type="text" id="shebaInput" class="form-control" placeholder="IR..." maxlength="26" required oninput="detectBank(this.value)">
+                            <div id="bankHint" style="font-size:11px; color:#1a4d2e; font-weight:800; margin-top:4px; display:none;"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>نام صاحب حساب</label>
+                            <input type="text" id="shebaOwner" class="form-control rtl" required>
+                        </div>
+                        <div class="form-group">
+                            <label>کد ملی صاحب حساب</label>
+                            <input type="text" id="shebaNational" class="form-control" maxlength="10" required>
+                        </div>
+                        <button type="submit" class="btn-submit" id="btnSheba">💾 ثبت اطلاعات بانکی</button>
+                    </form>
+                `;
+            }
+
+            html += `</div>`; // end sheba card
+
+            // 3. History
+            html += `<h2 style="font-size:15px; font-weight:900; color:#1a4d2e; margin-bottom:15px;">📜 تاریخچه تراکنش‌های مالی</h2>`;
+            if (data.transactions && data.transactions.length > 0) {
+                data.transactions.forEach(tx => {
+                    const isPlus = tx.type === 'release';
+                    const sign = isPlus ? '+' : '-';
+                    const colorClass = isPlus ? 'plus' : 'minus';
+                    const badgeClass = isPlus ? 'release' : 'withdrawal';
+                    const badgeLabel = isPlus ? 'آزادسازی از اسکرو' : 'درخواست تسویه';
+                    
+                    html += `
+                        <div class="tx-item">
+                            <div class="tx-info">
+                                <span class="tx-badge ${badgeClass}">${badgeLabel}</span>
+                                <span class="tx-meta">${tx.date_jalali} | مرجع: ${tx.ref}</span>
+                            </div>
+                            <div class="tx-amount ${colorClass}">${sign} ${fmt(tx.amount)} ت</div>
+                        </div>
+                    `;
+                });
+            } else {
+                html += `<div style="text-align:center; padding:20px; color:#8a7565; font-size:13px; background:#fff; border-radius:12px; border:1px dashed #eaded2;">هنوز تراکنشی ثبت نشده است.</div>`;
+            }
+
+            container.innerHTML = html;
+            document.getElementById('modal-wallet-balance').innerText = fmt(walletBalance);
+        }
+
+        // تشخیص زنده بانک
+        function detectBank(val) {
+            val = val.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            const hint = document.getElementById('bankHint');
+            if (val.startsWith('IR') && val.length >= 7) {
+                const code = val.substring(4, 7);
+                if (bankMap[code]) {
+                    hint.textContent = 'بانک: ' + bankMap[code];
+                    hint.style.display = 'block';
+                } else {
+                    hint.style.display = 'none';
+                }
+            } else {
+                hint.style.display = 'none';
+            }
+        }
+
+        // ارسال فرم شبا
+        async function submitSheba(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSheba');
+            const alertBox = document.getElementById('shebaAlert');
+            alertBox.style.display = 'none';
+            btn.innerText = 'در حال ارسال...';
+            btn.disabled = true;
+
+            const payload = {
+                sheba_number: document.getElementById('shebaInput').value,
+                sheba_owner_name: document.getElementById('shebaOwner').value,
+                sheba_national_code: document.getElementById('shebaNational').value
+            };
+
+            try {
+                const res = await fetch(API_BASE + 'farm/finance.php', {
+                    method: 'POST', // Assuming the API handles POST for updating sheba
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    alertBox.innerText = data.message || 'اطلاعات شبا ثبت شد.';
+                    alertBox.className = 'alert-msg alert-success';
+                    alertBox.style.display = 'block';
+                    setTimeout(() => window.location.reload(), 2000);
+                } else {
+                    alertBox.innerText = data.message || 'خطا در ثبت اطلاعات.';
+                    alertBox.className = 'alert-msg alert-error';
+                    alertBox.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerText = '💾 ثبت اطلاعات بانکی';
+                }
+            } catch (err) {
+                alertBox.innerText = 'خطا در ارتباط با سرور.';
+                alertBox.className = 'alert-msg alert-error';
+                alertBox.style.display = 'block';
+                btn.disabled = false;
+                btn.innerText = '💾 ثبت اطلاعات بانکی';
+            }
+        }
+
+        // ارسال فرم موقعیت
+        async function submitLocation(e) {
+            e.preventDefault();
+            const payload = {
+                province: document.getElementById('province').value,
+                city: document.getElementById('city').value
+            };
+            // برای سادگی فعلاً یک آلرت می‌دهیم، بعداً به API وصل می‌شود
+            alert('موقعیت جغرافیایی ذخیره شد (نسخه آزمایشی).');
+        }
+
+        // مودال
+        function openWithdrawModal() {
+            document.getElementById('withdrawModal').classList.add('active');
+        }
+
+        function closeWithdrawModal() {
+            document.getElementById('withdrawModal').classList.remove('active');
+        }
+
+        async function submitWithdrawal() {
+            const amount = parseInt(document.getElementById('withdrawAmount').value);
+            const alertBox = document.getElementById('withdrawAlert');
+            const btn = document.getElementById('btnSubmitWithdraw');
+
+            if (isNaN(amount) || amount < 50000) {
+                alertBox.innerText = 'حداقل مبلغ برداشت 50,000 تومان است.';
+                alertBox.className = 'alert-msg alert-error';
+                alertBox.style.display = 'block';
+                return;
+            }
+            if (amount > walletBalance) {
+                alertBox.innerText = 'مبلغ درخواستی بیشتر از موجودی است.';
+                alertBox.className = 'alert-msg alert-error';
+                alertBox.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'در حال ثبت...';
+            alertBox.style.display = 'none';
+
+            try {
+                const res = await fetch(API_BASE + 'farm/withdrawal_request.php', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount: amount })
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    alertBox.innerText = data.message || 'درخواست تسویه ثبت شد.';
+                    alertBox.className = 'alert-msg alert-success';
+                    alertBox.style.display = 'block';
+                    setTimeout(() => window.location.reload(), 2000);
+                } else {
+                    alertBox.innerText = data.message || 'خطا در ثبت درخواست.';
+                    alertBox.className = 'alert-msg alert-error';
+                    alertBox.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerText = 'ثبت درخواست';
+                }
+            } catch (err) {
+                alertBox.innerText = 'خطا در ارتباط با سرور.';
+                alertBox.className = 'alert-msg alert-error';
+                alertBox.style.display = 'block';
+                btn.disabled = false;
+                btn.innerText = 'ثبت درخواست';
+            }
+        }
+    </script>
+</body>
+</html>
