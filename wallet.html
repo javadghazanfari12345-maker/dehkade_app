@@ -18,35 +18,27 @@
         .main-content { padding: 15px; max-width: 600px; margin: 0 auto; }
         
         /* 💳 کارت کیف پول */
-        .wallet-card { background: linear-gradient(135deg, #0a2616 0%, #06120b 100%); border-radius: 20px; padding: 25px 20px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.1); margin-bottom: 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .wallet-card { background: linear-gradient(135deg, #0a2616 0%, #06120b 100%); border-radius: 24px; padding: 30px 25px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.1); margin-bottom: 25px; display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; border: 1px solid rgba(255, 255, 255, 0.05); }
         .wallet-card::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; }
         .wallet-card::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(to bottom right, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 100%); transform: rotate(30deg); pointer-events: none; z-index: 1; }
         .wc-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 120px; font-weight: 900; color: rgba(255, 255, 255, 0.02); font-family: 'Segoe UI', Tahoma, sans-serif; pointer-events: none; z-index: 1; white-space: nowrap; }
         
-        .wc-top-row { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; margin-bottom: 25px; }
+        .wc-top-row { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; margin-bottom: 20px; }
         .wc-brand { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #fff; text-transform: uppercase; font-family: 'Segoe UI', sans-serif; opacity: 0.9; }
         .wallet-chip { width: 40px; height: 28px; background: linear-gradient(135deg, #e0e0e0 0%, #a0a0a0 50%, #e0e0e0 100%); border-radius: 6px; position: relative; box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.5); }
         .wallet-chip::before { content: ''; position: absolute; inset: 4px; background: linear-gradient(to right, transparent 45%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.15) 55%, transparent 55%), linear-gradient(to bottom, transparent 45%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.15) 55%, transparent 55%); border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; }
         
         .wc-bottom { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; }
-        .wallet-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 8px; font-weight: 500; }
+        .wallet-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 6px; font-weight: 500; }
         
-        .wallet-balance { display: flex; align-items: baseline; gap: 8px; direction: ltr; line-height: 1; }
-        .wallet-balance .balance-number { 
-            font-size: clamp(26px, 8vw, 36px); 
-            font-weight: 900; 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            color: #ffffff; 
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2); 
-            letter-spacing: 1px;
-        }
-        .wallet-balance .wallet-currency { 
-            font-size: clamp(12px, 3vw, 14px); 
-            font-weight: 600; 
-            color: rgba(255,255,255,0.7); 
-            direction: rtl; 
-            font-family: 'Vazirmatn', Tahoma, sans-serif; 
-            text-shadow: none; 
+        /* سایز عدد موجودی */
+        .wallet-balance { display: flex; align-items: baseline; gap: 6px; direction: ltr; line-height: 1; }
+        .wallet-balance .balance-number { font-size: 32px; font-weight: 900; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.2); letter-spacing: 0.5px; }
+        .wallet-balance .wallet-currency { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.6); direction: rtl; font-family: 'Vazirmatn', Tahoma, sans-serif; text-shadow: none; }
+        
+        @media (max-width: 400px) {
+            .wallet-balance .balance-number { font-size: 28px; }
+            .wallet-balance .wallet-currency { font-size: 13px; }
         }
         
         .wallet-action-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 30px; }
@@ -55,7 +47,7 @@
 
         /* تاریخچه و هدر */
         .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-        .history-header h3 { font-size: 16px; color: #1a202c; font-weight: 800; margin: 0; }
+        .history-header h3 { font-size: 15px; color: #1a202c; font-weight: 800; margin: 0; }
         .btn-delete-all { background: transparent; border: 1px solid #fecaca; color: #dc2626; padding: 6px 12px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
         .btn-delete-all:hover { background: #fee2e2; }
         
@@ -65,7 +57,7 @@
         .tx-filter-tab.active { background: #ecfdf5 !important; border-color: #a7f3d0 !important; color: #047857 !important; font-weight: 800 !important; box-shadow: 0 2px 8px rgba(4, 120, 87, 0.1); }
         .tx-filter-tab.text-red { color: #dc2626 !important; }
         
-        /* ⭐ اصلاح ساختار تراکنش‌ها دقیقاً شبیه سایت ⭐ */
+        /* تراکنش‌ها */
         .tx-item { display: flex; justify-content: flex-start; align-items: flex-start; padding: 16px; background: #fff; border: 1px solid #f1f5f9; border-radius: 16px; margin-bottom: 12px; box-sizing: border-box; width: 100%; box-shadow: 0 2px 8px rgba(0,0,0,0.02); transition: 0.2s; gap: 12px; }
         .tx-item:hover { box-shadow: 0 6px 16px rgba(0,0,0,0.06); border-color: #e2e8f0; }
         
@@ -86,12 +78,11 @@
         .tx-amount.out { color: #dc2626; }
         .tx-amount.pending { color: #d97706; }
         
-        /* آیکون سطل زباله دقیقاً مثل سایت */
         .tx-action-btn { background: transparent; border: none; cursor: pointer; padding: 6px; transition: 0.2s; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: #cbd5e1; margin-top: 8px; }
         .tx-action-btn:hover { color: #dc2626; background: #fee2e2; }
         .tx-action-btn svg { width: 18px; height: 18px; }
 
-        /* مودال شارژ (بدون تغییر) */
+        /* مودال شارژ */
         .modal-overlay { position: fixed; inset: 0; background: rgba(15,51,32,0.85); backdrop-filter: blur(8px); z-index: 9999999; display: none; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
         .modal-overlay.active { display: flex !important; }
         .modal-content { background: #fff; border-radius: 24px; padding: 25px 20px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.4); animation: modalFadeIn 0.3s ease; box-sizing: border-box; }
@@ -119,35 +110,48 @@
 
         .bank-card-instruction { font-size: 12px; color: #8a7565; margin-bottom: 12px; text-align: center; line-height: 1.6; font-weight: 600; }
         
-        /* 🏦 کارت بانکی واقعی */
-        .bank-card-wrapper { border-radius: 16px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 10px 25px -8px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.4); margin-bottom: 25px; aspect-ratio: 1.586; width: 100%; max-width: 440px; margin-left: auto; margin-right: auto; direction: rtl; background: linear-gradient(135deg, #004b8c 0%, #0082e6 100%); }
+        /* ⭐ 🏦 کارت بانکی واقعی (اصلاح شده برای موبایل) ⭐ */
+        .bank-card-wrapper { border-radius: 16px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 10px 25px -8px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.4); margin-bottom: 25px; width: 100%; max-width: 440px; margin-left: auto; margin-right: auto; direction: rtl; background: linear-gradient(135deg, #004b8c 0%, #0082e6 100%); padding: 20px; box-sizing: border-box; aspect-ratio: 1.6; display: flex; flex-direction: column; justify-content: space-between; }
         .bank-card-wrapper::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 10% 90%, rgba(255,255,255,0.15) 0%, transparent 45%), radial-gradient(circle at 90% 10%, rgba(255,255,255,0.1) 0%, transparent 45%); pointer-events: none; z-index: 0; }
         .bank-card-wrapper::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 40%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.05) 60%, rgba(255,255,255,0) 100%); transform: rotate(30deg); pointer-events: none; z-index: 1; }
 
-        .bc-top-left { position: absolute !important; top: 20px !important; left: 20px !important; display: flex !important; align-items: center !important; gap: 8px !important; z-index: 2 !important; }
-        .bc-real-chip { width: 45px !important; height: 35px !important; background: linear-gradient(135deg, #fceabb 0%, #f8b500 50%, #d4af37 100%) !important; border-radius: 6px !important; position: relative !important; box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.4) !important; }
-        .bc-real-chip::before { content: '' !important; position: absolute !important; inset: 5px !important; border: 1px solid rgba(0,0,0,0.15) !important; border-radius: 4px !important; background: linear-gradient(to right, transparent 45%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.1) 55%, transparent 55%), linear-gradient(to bottom, transparent 45%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.1) 55%, transparent 55%) !important; }
-        .bc-nfc-icon { width: 24px !important; height: 24px !important; color: rgba(255,255,255,0.8) !important; transform: rotate(90deg) !important; }
+        /* ردیف بالا */
+        .bc-top-row { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; width: 100%; }
+        .bc-left { display: flex; align-items: center; gap: 6px; }
+        .bc-real-chip { width: 40px; height: 30px; background: linear-gradient(135deg, #fceabb 0%, #f8b500 50%, #d4af37 100%); border-radius: 6px; position: relative; box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.4); }
+        .bc-real-chip::before { content: ''; position: absolute; inset: 4px; border: 1px solid rgba(0,0,0,0.15); border-radius: 4px; background: linear-gradient(to right, transparent 45%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.1) 55%, transparent 55%), linear-gradient(to bottom, transparent 45%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.1) 55%, transparent 55%); }
+        .bc-nfc-icon { width: 22px; height: 22px; color: rgba(255,255,255,0.8); transform: rotate(90deg); }
+        .bc-right { text-align: left; }
+        .bc-bank-name-ar { font-size: 18px; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.4); line-height: 1.2; margin: 0; color: #fff; }
+        .bc-bank-name-en { font-size: 10px; font-weight: 600; opacity: 0.9; letter-spacing: 1px; margin-top: 2px; font-family: 'Segoe UI', sans-serif; margin: 0; color: #fff; }
 
-        .bc-top-right { position: absolute !important; top: 20px !important; right: 20px !important; text-align: right !important; z-index: 2 !important; display: flex !important; flex-direction: column !important; align-items: flex-end !important; }
-        .bc-bank-name-ar { font-size: 20px !important; font-weight: 900 !important; text-shadow: 0 2px 4px rgba(0,0,0,0.4) !important; font-family: 'Vazirmatn', Tahoma, sans-serif !important; line-height: 1.2 !important; margin: 0 !important; padding: 0 !important; color: #fff !important; }
-        .bc-bank-name-en { font-size: 11px !important; font-weight: 600 !important; opacity: 0.9 !important; letter-spacing: 1px !important; text-transform: capitalize !important; margin-top: 2px !important; font-family: 'Segoe UI', sans-serif !important; margin: 0 !important; padding: 0 !important; color: #fff !important; }
+        /* ردیف وسط (شماره کارت) */
+        .bc-middle { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; margin: 10px 0; }
+        .bc-label { font-size: 10px; color: rgba(255,255,255,0.8); margin-bottom: 4px; font-weight: 600; display: block; width: 100%; text-align: right; }
+        .bc-number-row { display: flex; align-items: center; justify-content: center; gap: 8px; direction: ltr; width: 100%; }
+        .bc-number { font-size: clamp(14px, 4.5vw, 20px); font-weight: 900; letter-spacing: 1.5px; font-family: 'Courier New', Courier, monospace; text-shadow: 1px 1px 3px rgba(0,0,0,0.6); color: #fff; white-space: nowrap; margin: 0; padding: 0; }
+        .bc-copy-btn { all: unset; cursor: pointer; font-size: 14px; color: rgba(255,255,255,0.6); display: inline-flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .bc-copy-btn:hover { color: #fff; }
 
-        .bc-middle { position: absolute !important; top: 50% !important; right: 20px !important; transform: translateY(-50%) !important; display: flex !important; flex-direction: column !important; align-items: flex-end !important; z-index: 2 !important; }
-        .bc-label { font-size: 10px !important; color: rgba(255,255,255,0.8) !important; margin-bottom: 4px !important; font-weight: 600 !important; margin: 0 !important; padding: 0 !important; }
-        .bc-number-row { display: flex !important; align-items: center !important; gap: 8px !important; direction: ltr !important; }
-        .bc-number { font-size: 22px !important; font-weight: 900 !important; letter-spacing: 2px !important; font-family: 'Courier New', Courier, monospace !important; text-shadow: 1px 1px 3px rgba(0,0,0,0.6) !important; color: #fff !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
-        .bc-copy-btn { all: unset !important; cursor: pointer !important; font-size: 14px !important; color: rgba(255,255,255,0.6) !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; transition: 0.2s !important; }
-        .bc-copy-btn:hover { color: #fff !important; }
+        /* ردیف پایین */
+        .bc-bottom-row { display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 2; width: 100%; gap: 10px; }
+        
+        .bc-bottom-left { text-align: right; flex: 1; min-width: 0; }
+        .bc-bottom-right { text-align: left; flex: 1; min-width: 0; }
+        
+        .bc-owner-name { font-size: clamp(12px, 3.5vw, 15px); font-weight: 800; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); white-space: nowrap; margin: 0; color: #fff; }
+        
+        .bc-sheba-row { display: flex; align-items: center; justify-content: flex-end; gap: 6px; direction: ltr; }
+        .bc-sheba-text { font-size: clamp(8px, 2.5vw, 10px); font-family: 'Courier New', monospace; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); color: #fff; letter-spacing: 0; margin: 0; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .bc-mini-copy { all: unset; cursor: pointer; font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.6); text-decoration: underline; transition: 0.2s; white-space: nowrap; }
+        .bc-mini-copy:hover { color: #fff; }
 
-        .bc-bottom-right { position: absolute !important; bottom: 20px !important; right: 20px !important; text-align: right !important; z-index: 2 !important; }
-        .bc-owner-name { font-size: 15px !important; font-weight: 800 !important; text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important; white-space: nowrap !important; font-family: 'Vazirmatn', Tahoma, sans-serif !important; margin: 0 !important; padding: 0 !important; color: #fff !important; }
-
-        .bc-bottom-left { position: absolute !important; bottom: 20px !important; left: 20px !important; text-align: left !important; z-index: 2 !important; }
-        .bc-sheba-row { display: flex !important; align-items: center !important; gap: 6px !important; direction: ltr !important; }
-        .bc-sheba-text { font-size: 11px !important; font-family: 'Courier New', monospace !important; text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important; color: #fff !important; letter-spacing: 0.5px !important; margin: 0 !important; padding: 0 !important; }
-        .bc-mini-copy { all: unset !important; cursor: pointer !important; font-size: 10px !important; font-weight: 600 !important; color: rgba(255,255,255,0.6) !important; text-decoration: underline !important; transition: 0.2s !important; }
-        .bc-mini-copy:hover { color: #fff !important; }
+        @media (max-width: 400px) {
+            .bank-card-wrapper { padding: 15px; aspect-ratio: auto; min-height: 170px; }
+            .bc-bank-name-ar { font-size: 16px; }
+            .bc-number { font-size: 14px; letter-spacing: 1px; }
+            .bc-real-chip { width: 35px; height: 25px; }
+        }
 
         .upload-wrapper { position: relative; border: 2px dashed #d4a437; border-radius: 14px; padding: 20px 15px; text-align: center; background: #fffdf5; cursor: pointer; transition: all 0.3s ease; }
         .upload-wrapper:hover { background: #fff8e6; border-color: #1a4d2e; transform: translateY(-2px); }
@@ -214,7 +218,7 @@
             </button>
         </div>
 
-        <!-- فیلترها (شبیه سایت) -->
+        <!-- فیلترها -->
         <div class="tx-filters" id="txFilters">
             <button class="tx-filter-tab active" data-filter="all" onclick="filterTx('all', this)">همه تراکنش‌ها</button>
             <button class="tx-filter-tab" data-filter="deposit" onclick="filterTx('deposit', this)">واریزها</button>
@@ -246,22 +250,25 @@
             
             <div class="charge-tabs">
                 <button class="charge-tab active" onclick="switchTab('card')">💳 کارت به کارت</button>
-                <button class="charge-tab" onclick="switchTab('gift')">🎁 کد هدیه</button>
+                <button class="charge-tab" onclick="switchTab('gift')">🎁 کد هدیه / جشنواره</button>
             </div>
 
             <div id="tab-card" class="charge-content active">
                 <div class="bank-card-instruction">لطفاً مبلغ مورد نظر را به شماره کارت زیر واریز نمایید و سپس اطلاعات رسید را ثبت کنید:</div>
                 
-                <!-- 🏦 کارت بانکی ثابت -->
+                <!-- ⭐ 🏦 کارت بانکی (طراحی جدید کاملاً ریسپانسیو) ⭐ -->
                 <div class="bank-card-wrapper">
-                    <div class="bc-top-left">
-                        <div class="bc-real-chip"></div>
-                        <svg class="bc-nfc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5a5 5 0 0 0 0 11"></path><path d="M5 5a9 9 0 0 0 0 14"></path><path d="M12 9a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2"></path><path d="M15 6a5 5 0 0 1 0 12"></path></svg>
+                    <div class="bc-top-row">
+                        <div class="bc-left">
+                            <div class="bc-real-chip"></div>
+                            <svg class="bc-nfc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5a5 5 0 0 0 0 11"></path><path d="M5 5a9 9 0 0 0 0 14"></path><path d="M12 9a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2"></path><path d="M15 6a5 5 0 0 1 0 12"></path></svg>
+                        </div>
+                        <div class="bc-right">
+                            <div class="bc-bank-name-ar">بانک سامان</div>
+                            <div class="bc-bank-name-en">Saman Bank</div>
+                        </div>
                     </div>
-                    <div class="bc-top-right">
-                        <div class="bc-bank-name-ar">بانک سامان</div>
-                        <div class="bc-bank-name-en">Saman Bank</div>
-                    </div>
+                    
                     <div class="bc-middle">
                         <span class="bc-label">شماره کارت</span>
                         <div class="bc-number-row">
@@ -269,15 +276,18 @@
                             <div class="bc-copy-btn" onclick="copyToClipboard('6219861918965277', this)" title="کپی">📋</div>
                         </div>
                     </div>
-                    <div class="bc-bottom-right">
-                        <span class="bc-label">صاحب حساب</span>
-                        <div class="bc-owner-name">جواد غضنفری</div>
-                    </div>
-                    <div class="bc-bottom-left">
-                        <span class="bc-label">شبا</span>
-                        <div class="bc-sheba-row">
-                            <span class="bc-sheba-text">IR370560611828005269877901</span>
-                            <div class="bc-mini-copy" onclick="copyToClipboard('IR370560611828005269877901', this)">کپی</div>
+                    
+                    <div class="bc-bottom-row">
+                        <div class="bc-bottom-left">
+                            <span class="bc-label">صاحب حساب</span>
+                            <div class="bc-owner-name">جواد غضنفری</div>
+                        </div>
+                        <div class="bc-bottom-right">
+                            <span class="bc-label">شبا</span>
+                            <div class="bc-sheba-row">
+                                <span class="bc-sheba-text">IR370560611828005269877901</span>
+                                <div class="bc-mini-copy" onclick="copyToClipboard('IR370560611828005269877901', this)">کپی</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -335,7 +345,6 @@
         let currentTransactions = [];
         let selectedFile = null;
 
-        // ⭐ نقشه عنوان تراکنش‌ها (مثل سایت) ⭐
         const typeLabels = {
             'sale': 'فروش',
             'commission': 'کمیسیون',
@@ -355,7 +364,6 @@
                 .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
         }
 
-        // ⭐ تابع تبدیل تاریخ به شمسی به همراه ساعت ⭐
         function toJalaliWithTime(gregorianDateStr) {
             if (!gregorianDateStr || gregorianDateStr === 'undefined' || gregorianDateStr === 'null') return '—';
             try {
@@ -418,13 +426,12 @@
             let html = '';
             txs.forEach(tx => {
                 const isHidden = tx.is_hidden_by_user == 1;
-                if (isHidden) return; // در تب اصلی نمایش داده نمی‌شود
+                if (isHidden) return;
 
                 const isDeposit = ['deposit', 'bonus', 'refund', 'adjustment'].includes(tx.entry_type);
                 const isPending = tx.status === 'pending';
                 const isRejected = tx.status === 'rejected' || tx.status === 'failed';
                 
-                // تعیین عنوان (مثل سایت)
                 let txTitle = typeLabels[tx.entry_type] || 'تراکنش';
 
                 let iconClass = isDeposit ? 'in' : 'out';
@@ -436,7 +443,6 @@
 
                 let sign = '';
                 let amount = Number(toEnglishDigits(tx.amount));
-                // اعمال علامت منفی برای برداشت‌ها (مثل سایت)
                 if (isDeposit) {
                     if (amount > 0) sign = '+';
                 } else {
@@ -447,12 +453,10 @@
                 let formattedAmount = amount.toLocaleString('en-US');
                 let dateStr = toJalaliWithTime(tx.created_at);
                 
-                // تعیین گروه فیلتر
                 let filterGroup = 'other';
                 if (['deposit', 'bonus', 'refund', 'adjustment'].includes(tx.entry_type)) filterGroup = 'deposit';
                 else if (['withdrawal', 'sale', 'commission', 'penalty', 'course_sale'].includes(tx.entry_type)) filterGroup = 'withdraw';
 
-                // اصلاح توضیحات (حذف کلمات اضافه و شکستن خطوط)
                 let cleanDesc = (tx.description || '').replace('(حذف توسط مدیریت)', '(لغو سفارش)').replace('|', ' - ');
 
                 html += `
@@ -467,7 +471,6 @@
                         <div class="tx-amount-wrapper">
                             <div class="tx-amount ${iconClass}">${sign}${formattedAmount} <span>تومان</span></div>
                         </div>
-                        <!-- آیکون سطل زباله دقیقاً مثل سایت -->
                         <button class="tx-action-btn delete" onclick="deleteTransaction(event, ${tx.id})" title="حذف از لیست">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                         </button>
@@ -476,7 +479,6 @@
             });
             container.innerHTML = html;
             
-            // فیلتر مجدد بعد از رندر
             const activeTab = document.querySelector('.tx-filter-tab.active');
             if(activeTab) filterTx(activeTab.getAttribute('data-filter'), activeTab);
         }
@@ -653,4 +655,4 @@
         fetchWallet();
     </script>
 </body>
-    </html>
+</html>
