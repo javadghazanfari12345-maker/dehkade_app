@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dehkade-cache-v9';
+const CACHE_NAME = 'dehkade-cache-v10';
 const urlsToCache = [
   './index.html',
   './dashboard.html',
