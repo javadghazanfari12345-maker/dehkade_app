@@ -475,7 +475,8 @@
             btn.innerText = 'در حال ثبت سفارش...';
 
             try {
-                const res = await fetch(API_BASE + 'shop/order_create.php', {
+                // ⭐ اصلاح نهایی: خط تیره به جای آندرلاین ⭐
+                const res = await fetch(API_BASE + 'shop/order-create.php', {
                     method: 'POST',
                     headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
