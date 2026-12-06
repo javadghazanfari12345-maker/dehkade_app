@@ -64,26 +64,30 @@
         async function fetchOrders() {
             const container = document.getElementById('orders-list');
             try {
-                const res = await fetch(API_BASE + 'shop/order_list.php', { headers: { 'Authorization': 'Bearer ' + token } });
+                // ⭐ اصلاح شد: order-list.php با خط تیره ⭐
+                const res = await fetch(API_BASE + 'shop/order-list.php', { headers: { 'Authorization': 'Bearer ' + token } });
                 const data = await res.json();
                 if (data.ok && data.orders && data.orders.length > 0) {
                     container.innerHTML = '';
                     data.orders.forEach(o => {
                         const st = statusMap[o.status] || { label: o.status, class: 'status-pending' };
+                        // ⭐ اصلاح شد: اضافه شدن تگ <a> برای رفتن به صفحه جزئیات ⭐
                         container.innerHTML += `
-                            <div class="order-card">
-                                <div class="order-header">
-                                    <span class="order-code">${o.order_code}</span>
-                                    <span class="order-status ${st.class}">${st.label}</span>
-                                </div>
-                                <div class="order-body">
-                                    <div>
-                                        <div class="order-product">${o.product_name}</div>
-                                        <div class="order-qty">تعداد: ${o.quantity} ${o.unit}</div>
+                            <a href="order-detail.html?id=${o.id}" style="text-decoration: none; color: inherit; display: block;">
+                                <div class="order-card">
+                                    <div class="order-header">
+                                        <span class="order-code">${o.order_code}</span>
+                                        <span class="order-status ${st.class}">${st.label}</span>
                                     </div>
-                                    <div class="order-price">${Number(o.final_price).toLocaleString()} <span>تومان</span></div>
+                                    <div class="order-body">
+                                        <div>
+                                            <div class="order-product">${o.product_name}</div>
+                                            <div class="order-qty">تعداد: ${o.quantity} ${o.unit || 'عدد'}</div>
+                                        </div>
+                                        <div class="order-price">${Number(o.final_price).toLocaleString()} <span>تومان</span></div>
+                                    </div>
                                 </div>
-                            </div>`;
+                            </a>`;
                     });
                 } else {
                     container.innerHTML = '<div style="text-align:center; padding:40px 20px; color:#888;">شما هنوز سفارشی ثبت نکرده‌اید.</div>';
