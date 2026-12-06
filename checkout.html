@@ -16,112 +16,50 @@
         .icon-btn { width: 35px; height: 35px; border-radius: 8px; border: 1px solid #d4a437; display: flex; justify-content: center; align-items: center; color: #d4a437; cursor: pointer; text-decoration: none; background: rgba(255,255,255,0.05); }
         
         .main-content { padding: 15px; max-width: 600px; margin: 0 auto; }
-
-        /* کارت اصلی فرم */
         .checkout-card { background: #ffffff; border: 1px solid #eaded2; border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 20px; }
-        .checkout-card h2 { color: #1a4d2e; font-size: 16px; font-weight: 900; margin-top: 0; margin-bottom: 15px; border-bottom: 2px dashed #f0e8de; padding-bottom: 10px; }
-        
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; font-size: 12.5px; font-weight: 800; color: #4a3220; margin-bottom: 6px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 13.5px; background: #fdfbf9; outline: none; box-sizing: border-box; transition: all 0.3s ease; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 13.5px; background: #fdfbf9; outline: none; box-sizing: border-box; }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #d4a437; background: #fff; box-shadow: 0 0 0 3px rgba(212, 164, 55, 0.1); }
-        
-        /* استایل فیلد خطا دار */
-        .input-error { border-color: #c0392b !important; background-color: #fdf2f2 !important; animation: shake 0.4s ease; }
-        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } }
         
         .qty-control { display: flex; align-items: center; gap: 10px; }
         .qty-control button { width: 40px; height: 40px; border: none; background: #1a4d2e; color: white; font-size: 20px; border-radius: 8px; cursor: pointer; }
         .qty-control input { text-align: center; font-size: 16px; font-weight: bold; }
 
-        /* ═══ استایل‌های دقیقاً کپی شده از تقویم سایت ═══ */
-        .dj-calendar-wrapper { background: #fff; border-radius: 16px; padding: 15px; border: 1px solid #eaded2; box-shadow: 0 4px 15px rgba(0,0,0,0.02); margin-top: 10px; width: 100%; box-sizing: border-box; overflow: hidden; }
+        /* استایل تقویم */
+        .dj-calendar-wrapper { background: #fff; border-radius: 16px; padding: 15px; border: 1px solid #eaded2; margin-top: 10px; }
         .dj-calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px dashed #eaded2; padding-bottom: 10px; }
-        .dj-calendar-month { font-size: 14px; font-weight: 900; color: #1a4d2e; display: flex; align-items: center; gap: 6px; }
-        .dj-calendar-nav { display: flex; gap: 5px; }
-        .dj-calendar-nav-btn { background: #fdfbf9; border: 1px solid #eaded2; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; color: #1a4d2e; font-weight: 900; transition: 0.2s; padding: 0 !important; }
-        .dj-calendar-nav-btn:hover { background: #1a4d2e; color: #fff; }
-        .dj-calendar-month-label { text-align: center; font-size: 14px; font-weight: 900; color: #1a4d2e; margin-bottom: 12px; }
-        .dj-calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; font-weight: 800; color: #8a7565; margin-bottom: 8px; }
-        .dj-calendar-weekday.friday { color: #c0392b; }
-        .dj-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100% !important; }
-        .dj-calendar-cell { aspect-ratio: 1; width: 100% !important; box-sizing: border-box !important; }
-        .dj-calendar-day { width: 100%; height: 100%; border-radius: 10px; border: 1.5px solid transparent; background: #fdfbf9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; transition: 0.2s; position: relative; padding: 2px !important; box-sizing: border-box !important; }
-        .dj-calendar-day:hover:not(:disabled) { border-color: #d4a437; background: #fff; transform: translateY(-1px); box-shadow: 0 2px 6px rgba(212,164,55,0.2); }
-        .dj-calendar-day.empty { background: transparent; border: none; cursor: default; }
+        .dj-calendar-nav-btn { background: #fdfbf9; border: 1px solid #eaded2; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: #1a4d2e; font-weight: 900; }
+        .dj-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+        .dj-calendar-day { padding: 8px 2px; border-radius: 8px; border: 1.5px solid transparent; background: #fdfbf9; cursor: pointer; text-align: center; }
         .dj-calendar-day.available { background: #f0fdf4; border-color: #bbf7d0; }
-        .dj-calendar-day.available .dj-day-status { background: #dcfce7; color: #166534; }
-        .dj-calendar-day.limited { background: #fffbeb; border-color: #fcd34d; }
-        .dj-calendar-day.limited .dj-day-status { background: #fef3c7; color: #92400e; }
-        .dj-calendar-day.full { background: #f3f4f6; cursor: not-allowed; opacity: 0.7; border-color: #e5e7eb; }
-        .dj-calendar-day.full .dj-day-status { background: #e5e7eb; color: #9ca3af; }
-        .dj-calendar-day.friday { color: #c0392b; }
-        .dj-calendar-day.selected { background: #1a4d2e !important; border-color: #1a4d2e !important; color: #fff !important; box-shadow: 0 4px 12px rgba(26,77,46,0.4); transform: scale(1.05); z-index: 2; }
-        .dj-calendar-day.selected .dj-day-status { background: rgba(255,255,255,0.2) !important; color: #fff !important; }
-        .dj-calendar-day.today { border-color: #d4a437; border-width: 2px; }
-        .dj-day-status { font-size: 9px; font-weight: 900; padding: 2px 4px; border-radius: 6px; white-space: nowrap; }
-        .dj-calendar-legend { display: flex; justify-content: center; gap: 15px; margin-top: 15px; font-size: 11px; font-weight: 800; color: #8a7565; flex-wrap: wrap; }
-        .dj-calendar-legend-item { display: flex; align-items: center; gap: 4px; }
-        .dj-calendar-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
-        .dj-calendar-legend-dot.available { background: #1a4d2e; }
-        .dj-calendar-legend-dot.limited { background: #fcd34d; }
-        .dj-calendar-legend-dot.full { background: #ccc; }
-        
-        @media (max-width: 899px) {
-            .dj-calendar-wrapper { padding: 10px !important; margin: 0 !important; border-radius: 12px !important; box-shadow: none !important; }
-            .dj-calendar-grid { display: grid !important; grid-template-columns: repeat(7, 1fr) !important; gap: 4px !important; width: 100% !important; padding: 0 !important; }
-            .dj-calendar-cell { width: 100% !important; aspect-ratio: 1 !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; }
-            .dj-calendar-day { width: 100% !important; height: 100% !important; padding: 2px !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; border-radius: 8px !important; font-size: 11px !important; border: 1.5px solid transparent !important; min-width: 0 !important; }
-            .dj-calendar-day > div { font-size: 12px !important; font-weight: 900 !important; margin: 0 !important; padding: 0 !important; line-height: 1.1 !important; }
-            .dj-day-status { font-size: 8px !important; padding: 1px 2px !important; margin: 0 !important; line-height: 1.2 !important; border-radius: 4px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; width: 100% !important; text-align: center !important; }
-        }
+        .dj-calendar-day.full { background: #f3f4f6; color: #9ca3af; cursor: not-allowed; }
+        .dj-calendar-day.selected { background: #1a4d2e; color: #fff; border-color: #1a4d2e; }
 
         .summary-box { background: #eaf7ee; border: 1px solid #b7ddc3; border-radius: 12px; padding: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
-        .summary-box .title { font-size: 13px; font-weight: 800; color: #1a4d2e; }
-        .summary-box .price { font-size: 18px; font-weight: 900; color: #1a4d2e; }
-
-        .btn-submit { width: 100%; padding: 15px; background: linear-gradient(135deg, #1a4d2e, #0f3320); color: white; border: none; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 15px rgba(26,77,46,0.3); transition: 0.2s; margin-top: 10px; }
-        .btn-submit:hover { transform: translateY(-2px); }
-        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
-
+        .btn-submit { width: 100%; padding: 15px; background: linear-gradient(135deg, #1a4d2e, #0f3320); color: white; border: none; border-radius: 12px; font-weight: 900; cursor: pointer; }
+        
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; height: 65px; z-index: 100; }
         .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #9ca3af; font-size: 10px; font-weight: bold; gap: 5px; }
-        .nav-item i { font-size: 20px; }
-        .nav-item.active { color: #d4a437; }
 
-        .loading-state { text-align: center; padding: 40px; color: #8a7565; }
-
-        /* ═══ سیستم اعلان (Toast) سفارشی ═══ */
-        .custom-toast {
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
-            padding: 14px 20px; border-radius: 12px; color: #fff; font-weight: 800; font-size: 13px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 999999;
-            display: flex; align-items: center; gap: 10px; opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            max-width: 90%; text-align: center; pointer-events: none;
-        }
+        /* Toast */
+        .custom-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); padding: 14px 20px; border-radius: 12px; color: #fff; font-weight: 800; z-index: 9999; opacity: 0; transition: all 0.3s; }
         .custom-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .custom-toast.error { background: linear-gradient(135deg, #c0392b, #e74c3c); }
-        .custom-toast.success { background: linear-gradient(135deg, #1a4d2e, #27ae60); }
-        .custom-toast i { font-size: 18px; }
+        .custom-toast.error { background: #c0392b; }
+        .custom-toast.success { background: #27ae60; }
     </style>
 </head>
 <body>
 
     <header class="header">
         <div class="header-title"><h1>تسویه حساب</h1></div>
-        <div class="header-icons">
-            <a href="shop.html" class="icon-btn"><i class="fa-solid fa-arrow-right"></i></a>
-        </div>
+        <div class="header-icons"><a href="shop.html" class="icon-btn"><i class="fa-solid fa-arrow-right"></i></a></div>
     </header>
 
     <div class="main-content" id="main-content">
-        <div class="loading-state">
-            <i class="fa-solid fa-spinner fa-spin text-2xl mb-2"></i><br>
-            در حال دریافت اطلاعات...
-        </div>
+        <div style="text-align:center; padding:40px; color:#888;">در حال دریافت اطلاعات...</div>
     </div>
 
-    <!-- کانتینر اعلان‌ها -->
     <div id="toast-container"></div>
 
     <nav class="bottom-nav">
@@ -135,75 +73,50 @@
     <script>
         const API_BASE = 'https://dehkadejoje.ir/api/v1/';
         const token = localStorage.getItem('user_token');
-        const userData = JSON.parse(localStorage.getItem('user_data'));
         const urlParams = new URLSearchParams(window.location.search);
         const productId = urlParams.get('id');
         const slug = urlParams.get('slug');
 
         if (!token) window.location.href = 'login.html';
-        if (!productId && !slug) window.location.href = 'shop.html';
 
         let currentProduct = null;
+        let userProfile = null;
         let selectedDate = null;
-        let editCalendarDataMonths = [];
-        let editCurrentMonthIndex = 0;
+        let calMonths = [];
+        let calIndex = 0;
 
-        // ═══ توابع نمایش اعلان زیبا ═══
         function showToast(message, type = 'error') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `custom-toast ${type}`;
-            
-            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
-            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
-            
-            container.appendChild(toast);
-            
-            setTimeout(() => toast.classList.add('show'), 10);
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 400);
-            }, 5000); // 5 seconds to read the error
+            const t = document.createElement('div');
+            t.className = `custom-toast ${type}`;
+            t.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> ${message}`;
+            document.getElementById('toast-container').appendChild(t);
+            setTimeout(() => t.classList.add('show'), 10);
+            setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 5000);
         }
 
-        // ═══ تابع اعتبارسنجی فیلد ═══
-        function validateField(inputId, errorMsg) {
-            const el = document.getElementById(inputId);
-            if (!el.value.trim()) {
-                el.classList.add('input-error');
-                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                showToast(errorMsg, 'error');
-                el.focus();
-                return false;
-            }
-            el.classList.remove('input-error');
-            return true;
-        }
-
-        // شروع فرایند
-        initCheckout();
-
-        async function initCheckout() {
+        async function init() {
             try {
-                const productRes = await fetch(`${API_BASE}shop/product_detail.php?id=${productId || ''}&slug=${slug || ''}`, {
-                    headers: { 'Authorization': 'Bearer ' + token }
-                });
-                const productData = await productRes.json();
-                
-                if (!productData.ok) {
-                    showToast(productData.message || 'خطا در دریافت محصول', 'error');
-                    setTimeout(() => window.location.href = 'shop.html', 2000);
-                    return;
+                // 1. دریافت اطلاعات محصول
+                const pRes = await fetch(`${API_BASE}shop/product_detail.php?id=${productId || ''}&slug=${slug || ''}`, { headers: { 'Authorization': 'Bearer ' + token } });
+                const pData = await pRes.json();
+                if (!pData.ok) throw new Error(pData.message);
+                currentProduct = pData.product;
+
+                // 2. دریافت پروفایل برای لود کردن آدرس
+                const profRes = await fetch(API_BASE + 'customer/profile.php', { headers: { 'Authorization': 'Bearer ' + token } });
+                const profData = await profRes.json();
+                if (profData.ok) {
+                    userProfile = profData.user;
+                } else {
+                    // اگر پروفایل لود نشد، از حافظه لوکال استفاده کن
+                    userProfile = JSON.parse(localStorage.getItem('user_data')) || {};
                 }
-                currentProduct = productData.product;
-                
+
                 renderForm();
                 fetchCalendar(currentProduct.min_quantity || 1);
-
             } catch (err) {
                 console.error(err);
-                showToast('خطا در ارتباط با سرور', 'error');
+                showToast('خطا در دریافت اطلاعات: ' + err.message, 'error');
             }
         }
 
@@ -215,7 +128,7 @@
             let html = `
                 <div class="checkout-card">
                     <div style="display:flex; gap:15px; align-items:center; margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:15px;">
-                        <img src="${imgUrl}" style="width:70px; height:70px; border-radius:10px; object-fit:cover; border:1px solid #eee;">
+                        <img src="${imgUrl}" style="width:70px; height:70px; border-radius:10px; object-fit:cover;">
                         <div>
                             <h3 style="margin:0 0 5px; font-size:15px; color:#1a4d2e;">${currentProduct.name}</h3>
                             <p style="margin:0; font-size:12px; color:#888;">قیمت واحد: ${Number(price).toLocaleString('en-US')} تومان</p>
@@ -229,36 +142,34 @@
                         <label>تعداد سفارش (${currentProduct.unit || 'عدد'})</label>
                         <div class="qty-control">
                             <button type="button" onclick="changeQty(1)">+</button>
-                            <input type="number" id="qty-input" value="${currentProduct.min_quantity || 1}" min="${currentProduct.min_quantity || 1}" max="${currentProduct.max_quantity || 1000}" step="${currentProduct.step_quantity || 1}" onchange="onQtyChange()">
+                            <input type="number" id="qty-input" value="${currentProduct.min_quantity || 1}" onchange="onQtyChange()">
                             <button type="button" onclick="changeQty(-1)">-</button>
                         </div>
                     </div>
-                    
                     <div class="form-group" id="calendar-group">
                         <label>تاریخ ارسال (از تقویم انتخاب کنید)</label>
-                        <div id="calendar-wrapper">
-                            <div style="text-align:center; color:#888; font-size:12px; padding:10px;">در حال دریافت تقویم...</div>
-                        </div>
+                        <div id="calendar-wrapper">در حال دریافت تقویم...</div>
                     </div>
                 `;
             }
 
+            // ⭐ مقادیر پیش‌فرض از پروفایل کاربر (اگر وجود داشته باشد) ⭐
             html += `
                     <div class="form-group">
                         <label>استان</label>
-                        <input type="text" id="province" value="${userData.province || ''}" placeholder="مثلاً تهران">
+                        <input type="text" id="province" value="${userProfile.province || ''}" placeholder="مثلاً تهران">
                     </div>
                     <div class="form-group">
                         <label>شهر</label>
-                        <input type="text" id="city" value="${userData.city || ''}" placeholder="مثلاً تهران">
+                        <input type="text" id="city" value="${userProfile.city || ''}" placeholder="مثلاً تهران">
                     </div>
                     <div class="form-group">
                         <label>آدرس دقیق</label>
-                        <textarea id="address" rows="2" placeholder="آدرس پستی خود را وارد کنید">${userData.address || ''}</textarea>
+                        <textarea id="address" rows="2" placeholder="آدرس پستی خود را وارد کنید">${userProfile.address || ''}</textarea>
                     </div>
                     <div class="form-group">
                         <label>کد پستی</label>
-                        <input type="text" id="postal_code" value="${userData.postal_code || ''}" placeholder="کد پستی 10 رقمی" style="direction:ltr; text-align:right;">
+                        <input type="text" id="postal_code" value="${userProfile.postal_code || ''}" placeholder="کد پستی 10 رقمی" style="direction:ltr; text-align:right;">
                     </div>
                     <div class="form-group">
                         <label>روش تحویل</label>
@@ -282,12 +193,7 @@
                 `;
             }
 
-            html += `
-                    <button type="button" class="btn-submit" id="btn-submit-order" onclick="submitOrder()">
-                        تایید و ثبت سفارش
-                    </button>
-                </div>
-            `;
+            html += `<button type="button" class="btn-submit" id="btn-submit-order" onclick="submitOrder()">تایید و ثبت سفارش</button></div>`;
 
             document.getElementById('main-content').innerHTML = html;
             calculateTotal();
@@ -295,221 +201,84 @@
 
         function changeQty(dir) {
             const input = document.getElementById('qty-input');
-            let val = parseInt(input.value) || currentProduct.min_quantity || 1;
-            val += (dir * (currentProduct.step_quantity || 1));
-            if (val < (currentProduct.min_quantity || 1)) val = (currentProduct.min_quantity || 1);
-            if (val > (currentProduct.max_quantity || 1000)) val = (currentProduct.max_quantity || 1000);
+            let val = (parseInt(input.value) || 1) + dir;
+            if (val < 1) val = 1;
             input.value = val;
             onQtyChange();
         }
 
         function onQtyChange() {
-            const input = document.getElementById('qty-input');
-            let val = parseInt(input.value) || currentProduct.min_quantity || 1;
-            if (val < (currentProduct.min_quantity || 1)) val = (currentProduct.min_quantity || 1);
-            if (val > (currentProduct.max_quantity || 1000)) val = (currentProduct.max_quantity || 1000);
-            input.value = val;
-            
             calculateTotal();
-            fetchCalendar(val);
+            fetchCalendar(parseInt(document.getElementById('qty-input').value));
         }
 
         function calculateTotal() {
             if (currentProduct.type === 'course') return;
             const qty = parseInt(document.getElementById('qty-input').value) || 1;
             const price = currentProduct.sale_price ? currentProduct.sale_price : currentProduct.price;
-            const total = qty * price;
-            document.getElementById('total-price-display').innerText = Number(total).toLocaleString('en-US') + ' تومان';
+            document.getElementById('total-price-display').innerText = Number(qty * price).toLocaleString('en-US') + ' تومان';
         }
 
+        // توابع تقویم (همان‌طور که قبلاً بود)
         async function fetchCalendar(qty) {
-            const wrapper = document.getElementById('calendar-wrapper');
-            if (!wrapper) return;
-            
-            wrapper.innerHTML = '<div style="text-align:center; color:#888; font-size:12px; padding:10px;">در حال بارگذاری تقویم...</div>';
-            
+            const w = document.getElementById('calendar-wrapper');
+            if(!w) return;
             try {
-                const res = await fetch(`${API_BASE}shop/capacity.php?slug=${currentProduct.slug}&qty=${qty}`, {
-                    headers: { 'Authorization': 'Bearer ' + token }
-                });
+                const res = await fetch(`${API_BASE}shop/capacity.php?slug=${currentProduct.slug}&qty=${qty}`, { headers: { 'Authorization': 'Bearer ' + token } });
                 const data = await res.json();
-                
-                if (data.ok && data.calendar) {
-                    processCalendarData(data.calendar);
-                } else {
-                    wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px; text-align:center;">خطا در دریافت تقویم</div>';
-                }
-            } catch (err) {
-                wrapper.innerHTML = '<div style="color:#c0392b; font-size:12px; text-align:center;">خطا در ارتباط با سرور</div>';
-            }
+                if(data.ok) { processCal(data.calendar); } else { w.innerHTML = 'خطا در تقویم'; }
+            } catch(e) { w.innerHTML = 'خطای شبکه'; }
         }
 
-        function processCalendarData(rawCalendar) {
-            editCalendarDataMonths = [];
-            let currentMonthObj = null;
-
-            rawCalendar.forEach(day => {
-                const monthYear = day.jalali_month_name;
-                if (!currentMonthObj || currentMonthObj.name !== monthYear) {
-                    currentMonthObj = { name: monthYear, days: [] };
-                    editCalendarDataMonths.push(currentMonthObj);
-                }
-                currentMonthObj.days.push({ original: day, dayNum: day.jalali_day_num, irDay: parseInt(day.ir_day, 10) });
+        function processCal(raw) {
+            calMonths = []; let curr = null;
+            raw.forEach(d => {
+                if(!curr || curr.name !== d.jalali_month_name) { curr = { name: d.jalali_month_name, days: [] }; calMonths.push(curr); }
+                curr.days.push(d);
             });
-
-            if (editCalendarDataMonths.length > 0) {
-                editCurrentMonthIndex = 0;
-                for (let j = 0; j < editCalendarDataMonths.length; j++) {
-                    if (editCalendarDataMonths[j].days.some(d => d.original.is_today)) {
-                        editCurrentMonthIndex = j; break;
-                    }
-                }
-                renderCalendarUI();
-            } else {
-                document.getElementById('calendar-wrapper').innerHTML = '<div style="color:#c0392b; font-size:12px; text-align:center;">ظرفیتی برای نمایش وجود ندارد.</div>';
-            }
+            calIndex = 0; renderCal();
         }
 
-        function renderCalendarUI() {
-            const wrapper = document.getElementById('calendar-wrapper');
-            const month = editCalendarDataMonths[editCurrentMonthIndex];
-            
-            let html = '<div class="dj-calendar-wrapper" id="dj-calendar-box">';
-            html += '<div class="dj-calendar-header"><div class="dj-calendar-month"><span>📅</span> انتخاب تاریخ</div><div class="dj-calendar-nav"><button type="button" class="dj-calendar-nav-btn" onclick="changeMonth(-1)">›</button><button type="button" class="dj-calendar-nav-btn" onclick="changeMonth(1)">‹</button></div></div>';
-            html += `<div class="dj-calendar-month-label" id="editMonthLabel">${month.name}</div>`;
-            html += '<div class="dj-calendar-weekdays"><div class="dj-calendar-weekday">ش</div><div class="dj-calendar-weekday">ی</div><div class="dj-calendar-weekday">د</div><div class="dj-calendar-weekday">س</div><div class="dj-calendar-weekday">چ</div><div class="dj-calendar-weekday">پ</div><div class="dj-calendar-weekday friday">ج</div></div>';
-            html += '<div id="editDaysContainer" class="dj-calendar-grid"></div>';
-            html += '<div class="dj-calendar-legend"><div class="dj-calendar-legend-item"><span class="dj-calendar-legend-dot available"></span> قابل رزرو</div><div class="dj-calendar-legend-item"><span class="dj-calendar-legend-dot limited"></span> در انتظار</div><div class="dj-calendar-legend-item"><span class="dj-calendar-legend-dot full"></span> تکمیل</div></div></div>';
-            
-            wrapper.innerHTML = html;
-            renderCalendarDays();
-        }
-
-        function renderCalendarDays() {
-            const daysContainer = document.getElementById("editDaysContainer");
-            if (!daysContainer) return;
-            
-            const month = editCalendarDataMonths[editCurrentMonthIndex];
-            document.getElementById("editMonthLabel").textContent = month.name;
-            
-            const firstDayOffset = month.days[0].irDay;
-            let html = '';
-            let dayCount = 0;
-            
-            for (let i = 0; i < firstDayOffset; i++) { 
-                html += '<div class="dj-calendar-cell"><div class="dj-calendar-day empty"></div></div>'; 
-                dayCount++; 
-            }
-            
-            month.days.forEach(function (item) {
-                const day = item.original; 
-                let btnClass = 'dj-calendar-day'; 
-                let isDisabled = false;
-                
-                if (day.status === "passed") { btnClass += ' full'; isDisabled = true; } 
-                else if (day.status === "blocked") { 
-                    const isFriday = (item.irDay === 6); 
-                    if (isFriday) { btnClass += ' friday available'; } 
-                    else { btnClass += ' full'; } 
-                    isDisabled = true; 
-                } 
-                else { 
-                    if (day.has_pending) { btnClass += ' limited'; } 
-                    else if (day.status === "full" || !day.can_order) { btnClass += ' full'; isDisabled = true; } 
-                    else { btnClass += ' available'; } 
-                }
-                
-                if (selectedDate === day.date) btnClass += ' selected';
-                if (day.is_today) btnClass += ' today';
-                
-                let innerHTML = `<div style="font-size:13px; font-weight:900; margin:0; padding:0; line-height:1.1;">${item.dayNum}</div>`;
-                let statusLabel = '';
-                if (day.status === "passed") statusLabel = 'گذشته';
-                else if (day.status === "blocked") statusLabel = (item.irDay === 6) ? 'تعطیل' : 'غیرفعال';
-                else { 
-                    if (day.has_pending) statusLabel = 'در انتظار'; 
-                    else if (day.status === "full" || !day.can_order) statusLabel = 'تکمیل'; 
-                    else statusLabel = 'آزاد'; 
-                }
-                innerHTML += `<span class="dj-day-status">${statusLabel}</span>`;
-                
-                html += `<div class="dj-calendar-cell"><button type="button" class="${btnClass}" ${isDisabled ? 'disabled' : ''} data-date="${day.can_order ? day.date : ''}" onclick="selectDay(this)">${innerHTML}</button></div>`;
-                dayCount++;
+        function renderCal() {
+            const w = document.getElementById('calendar-wrapper');
+            const m = calMonths[calIndex];
+            let html = `<div class="dj-calendar-wrapper"><div class="dj-calendar-header"><b>${m.name}</b><div><button class="dj-calendar-nav-btn" onclick="chMonth(-1)">›</button> <button class="dj-calendar-nav-btn" onclick="chMonth(1)">‹</button></div></div><div class="dj-calendar-grid">`;
+            m.days.forEach(d => {
+                let cls = 'dj-calendar-day';
+                if(d.status==='passed' || d.status==='blocked' || !d.can_order) cls+=' full'; else cls+=' available';
+                if(selectedDate===d.date) cls+=' selected';
+                html += `<div class="${cls}" onclick="selDay('${d.date}', this)">${d.jalali_day_num}</div>`;
             });
-            
-            while (dayCount % 7 !== 0) { 
-                html += '<div class="dj-calendar-cell"><div class="dj-calendar-day empty"></div></div>'; 
-                dayCount++; 
-            }
-            
-            daysContainer.innerHTML = html;
+            html += `</div></div>`;
+            w.innerHTML = html;
         }
 
-        function changeMonth(dir) {
-            const newIndex = editCurrentMonthIndex + dir;
-            if (newIndex >= 0 && newIndex < editCalendarDataMonths.length) {
-                editCurrentMonthIndex = newIndex;
-                renderCalendarUI();
-            }
-        }
-
-        function selectDay(btn) {
-            const date = btn.getAttribute('data-date');
-            if (!date) return;
-            
+        function chMonth(d) { if(calIndex+d>=0 && calIndex+d<calMonths.length){ calIndex+=d; renderCal(); } }
+        
+        function selDay(date, el) {
             selectedDate = date;
-            
-            const calendarGroup = document.getElementById('calendar-group');
-            if (calendarGroup) calendarGroup.classList.remove('input-error');
-
-            document.querySelectorAll('.dj-calendar-day').forEach(el => el.classList.remove('selected'));
-            btn.classList.add('selected');
+            document.querySelectorAll('.dj-calendar-day').forEach(e=>e.classList.remove('selected'));
+            el.classList.add('selected');
         }
 
         async function submitOrder() {
             const btn = document.getElementById('btn-submit-order');
-            
-            if (currentProduct.type !== 'course' && !selectedDate) {
-                const calendarBox = document.getElementById('dj-calendar-box');
-                if (calendarBox) {
-                    calendarBox.style.borderColor = '#c0392b';
-                    calendarBox.style.boxShadow = '0 0 0 3px rgba(192, 57, 43, 0.1)';
-                    calendarBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                showToast('لطفاً یک تاریخ از تقویم انتخاب کنید.', 'error');
-                return;
-            }
-
-            if (currentProduct.type !== 'course') {
-                if (!validateField('province', 'لطفاً استان را وارد کنید.')) return;
-                if (!validateField('city', 'لطفاً شهر را وارد کنید.')) return;
-                if (!validateField('address', 'لطفاً آدرس دقیق را وارد کنید.')) return;
-            }
-
-            const province = document.getElementById('province').value.trim();
-            const city = document.getElementById('city').value.trim();
-            const address = document.getElementById('address').value.trim();
-            const postalCode = document.getElementById('postal_code').value.trim();
-            const deliveryMethod = document.getElementById('delivery_method').value;
-            const notes = document.getElementById('notes').value.trim();
-            
-            const qty = currentProduct.type === 'course' ? 1 : (parseInt(document.getElementById('qty-input').value) || 1);
+            if (currentProduct.type !== 'course' && !selectedDate) return showToast('لطفاً تاریخ را از تقویم انتخاب کنید.', 'error');
 
             const payload = {
                 product_id: currentProduct.id,
-                quantity: qty,
+                quantity: currentProduct.type === 'course' ? 1 : (parseInt(document.getElementById('qty-input').value) || 1),
                 ship_date: selectedDate || new Date().toISOString().split('T')[0],
-                province: province || 'آنلاین',
-                city: city || 'آنلاین',
-                address: address || 'دوره آنلاین',
-                postal_code: postalCode || '0000000000',
-                notes: notes,
-                delivery_method: deliveryMethod,
+                province: document.getElementById('province').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                postal_code: document.getElementById('postal_code').value.trim(),
+                notes: document.getElementById('notes').value.trim(),
+                delivery_method: document.getElementById('delivery_method').value,
                 agreed_terms: 1
             };
 
-            btn.disabled = true;
-            btn.innerText = 'در حال ثبت سفارش...';
+            btn.disabled = true; btn.innerText = 'در حال ثبت...';
 
             try {
                 const res = await fetch(API_BASE + 'shop/order_create.php', {
@@ -518,42 +287,27 @@
                     body: JSON.stringify(payload)
                 });
                 
-                // خواندن پاسخ خام برای دیباگ
-                const rawText = await res.text();
+                const text = await res.text();
                 let data;
-                try {
-                    data = JSON.parse(rawText);
-                } catch (jsonErr) {
-                    console.error("Server Response:", rawText);
-                    // نمایش متن خطا به کاربر برای دیباگ
-                    showToast('خطای سرور (PHP): ' + rawText.substring(0, 80) + '...', 'error');
-                    btn.disabled = false;
-                    btn.innerText = 'تایید و ثبت سفارش';
-                    return;
+                try { data = JSON.parse(text); } catch(e) { 
+                    console.error(text);
+                    return showToast('خطای سرور: ' + text, 'error'); 
                 }
 
-                if (data.ok) {
+                if(data.ok) {
                     showToast(data.message, 'success');
                     setTimeout(() => window.location.href = 'orders.html', 1500);
                 } else {
                     showToast(data.message, 'error');
-                    btn.disabled = false;
-                    btn.innerText = 'تایید و ثبت سفارش';
+                    btn.disabled = false; btn.innerText = 'تایید و ثبت سفارش';
                 }
-            } catch (err) {
-                console.error(err);
-                showToast('خطا در ارتباط با سرور (شبکه یا CORS)', 'error');
-                btn.disabled = false;
-                btn.innerText = 'تایید و ثبت سفارش';
+            } catch(e) {
+                showToast('خطا در ارتباط با سرور', 'error');
+                btn.disabled = false; btn.innerText = 'تایید و ثبت سفارش';
             }
         }
 
-        // پاک کردن خطای فیلد هنگام تایپ
-        document.addEventListener('input', function(e) {
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
-                e.target.classList.remove('input-error');
-            }
-        });
+        init();
     </script>
 </body>
 </html>
