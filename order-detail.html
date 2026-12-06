@@ -142,7 +142,8 @@
 
         async function fetchOrderDetail() {
             try {
-                const res = await fetch(`${API_BASE}shop/order_detail.php?id=${orderId}`, {
+                // ⭐ اصلاح شد: order-detail.php با خط تیره ⭐
+                const res = await fetch(`${API_BASE}shop/order-detail.php?id=${orderId}`, {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
                 const data = await res.json();
@@ -321,7 +322,8 @@
             btn.disabled = true;
 
             try {
-                const res = await fetch(API_BASE + 'shop/order_edit.php', {
+                // ⭐ اصلاح شد: order-edit.php با خط تیره ⭐
+                const res = await fetch(API_BASE + 'shop/order-edit.php', {
                     method: 'POST',
                     headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
                     body: JSON.stringify({ order_id: currentOrder.id, new_quantity: newQty, new_queue_date: selectedDate })
@@ -346,7 +348,8 @@
             if (!confirm('آیا از پرداخت کسری از کیف پول مطمئن هستید؟')) return;
             
             try {
-                const res = await fetch(API_BASE + 'shop/pay_shortage.php', {
+                // ⭐ اصلاح شد: pay-shortage.php با خط تیره ⭐
+                const res = await fetch(API_BASE + 'shop/pay-shortage.php', {
                     method: 'POST',
                     headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
                     body: JSON.stringify({ order_id: currentOrder.id })
