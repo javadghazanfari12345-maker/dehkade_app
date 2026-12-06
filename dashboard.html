@@ -110,7 +110,7 @@
             <div class="welcome-badge" id="user-role-badge">نقش: 👤 مشتری</div>
         </div>
 
-        <!-- کانتینر تایمر شمارش معکوس (در صورت وجود سفارش فعال) -->
+        <!-- کانتینر تایمر شمارش معکوس -->
         <div id="timer-container" style="display:none;"></div>
 
         <!-- گرید کارت‌های اصلی -->
@@ -180,6 +180,21 @@
         const API_BASE = 'https://dehkadejoje.ir/api/v1/';
 
         let timerInterval = null;
+
+        // ⭐ تابع تبدیل تاریخ میلادی به شمسی ⭐
+        function toJalali(gregorianDateStr) {
+            if (!gregorianDateStr || gregorianDateStr === 'undefined') return '—';
+            try {
+                const date = new Date(gregorianDateStr);
+                if (isNaN(date.getTime())) return gregorianDateStr;
+                return new Intl.DateTimeFormat('fa-IR', {
+                    year: 'numeric', month: '2-digit', day: '2-digit',
+                    calendar: 'persian'
+                }).format(date);
+            } catch (e) {
+                return gregorianDateStr;
+            }
+        }
 
         if (!token) {
             window.location.href = 'login.html';
@@ -298,13 +313,14 @@
             const isPickup = activeOrder.delivery_method === 'pickup';
             const title = isPickup ? '⏳ زمان باقی‌مانده تا تحویل حضوری' : '⏳ زمان باقی‌مانده تا تکمیل و ارسال';
             
+            // ⭐ تاریخ تقریبی تبدیل به شمسی شد ⭐
             container.innerHTML = `
                 <div class="db-countdown-card">
                     <div class="db-timer-title">${title} (سفارش: ${activeOrder.order_code})</div>
                     <div class="db-live-timer-text" id="live-timer-display">
                         در حال محاسبه...
                     </div>
-                    <div class="db-date-label">تاریخ تقریبی: ${activeOrder.effective_ship_date}</div>
+                    <div class="db-date-label">تاریخ تقریبی: ${toJalali(activeOrder.effective_ship_date)}</div>
                     <button type="button" id="btnDashOrderReceived" class="db-btn-received" onclick="confirmDashReceived(${activeOrder.id})">📦 تحویل گرفتم</button>
                 </div>
             `;
@@ -364,15 +380,16 @@
             let html = '';
             orders.forEach(o => {
                 const st = statusMap[o.status] || { label: o.status, class: 'status-pending' };
+                // ⭐ تاریخ ثبت تبدیل به شمسی و اعداد به انگلیسی شد ⭐
                 html += `
                     <a href="order-detail.html?id=${o.id}" class="db-order-item">
                         <div class="db-order-info">
                             <h4>${o.order_code}</h4>
-                            <span>ثبت: ${o.created_at || '—'}</span>
+                            <span>ثبت: ${toJalali(o.created_at)}</span>
                         </div>
                         <div style="text-align: left;">
                             <span class="status-badge ${st.class}">${st.label}</span>
-                            <div style="font-size: 12px; font-weight: 800; color: #1a4d2e; margin-top: 6px; direction: ltr; font-family: Tahoma;">${Number(o.total_price).toLocaleString()} <span style="font-size:9px; font-family:'Vazirmatn';">تومان</span></div>
+                            <div style="font-size: 12px; font-weight: 800; color: #1a4d2e; margin-top: 6px; direction: ltr; font-family: Tahoma;">${Number(o.total_price).toLocaleString('en-US')} <span style="font-size:9px; font-family:'Vazirmatn';">تومان</span></div>
                         </div>
                     </a>
                 `;
@@ -380,7 +397,6 @@
             container.innerHTML = html;
         }
 
-        // تابع موقت برای تحویل گرفتن (چون هنوز API مخصوص اپلیکیشن برای این کار ساخته نشده)
         function confirmDashReceived(orderId) {
             alert('برای ثبت تحویل، فعلاً باید از پنل سایت اقدام کنید. (این قابلیت در حال انتقال به اپلیکیشن است)');
         }
