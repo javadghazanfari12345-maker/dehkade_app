@@ -130,7 +130,7 @@
         if (!productId && !slug) window.location.href = 'shop.html';
 
         let currentProduct = null;
-        let userProfile = userData || {}; // استفاده از حافظه لوکال به عنوان پیش‌فرض
+        let userProfile = userData || {};
         let selectedDate = null;
         let editCalendarDataMonths = [];
         let editCurrentMonthIndex = 0;
@@ -161,18 +161,15 @@
 
         async function initCheckout() {
             try {
-                // دریافت اطلاعات محصول
                 const pRes = await fetch(`${API_BASE}shop/product_detail.php?id=${productId || ''}&slug=${slug || ''}`, { headers: { 'Authorization': 'Bearer ' + token } });
                 const pData = await pRes.json();
                 if (!pData.ok) throw new Error(pData.message);
                 currentProduct = pData.product;
 
-                // دریافت اطلاعات پروفایل به‌روز
                 const profRes = await fetch(API_BASE + 'customer/profile.php', { headers: { 'Authorization': 'Bearer ' + token } });
                 const profData = await profRes.json();
                 if (profData.ok) {
                     userProfile = profData.user;
-                    // آپدیت حافظه لوکال
                     let storedData = JSON.parse(localStorage.getItem('user_data')) || {};
                     Object.assign(storedData, userProfile);
                     localStorage.setItem('user_data', JSON.stringify(storedData));
@@ -241,6 +238,8 @@
                         <label>روش تحویل</label>
                         <select id="delivery_method">
                             <option value="shipping">ارسال با پست/باربری</option>
+                            <option value="snap">ارسال با اسنپ (پیک موتوری)</option>
+                            <option value="freight">ارسال با باربری (تانکر)</option>
                             <option value="pickup">تحویل حضوری در فارم</option>
                         </select>
                     </div>
@@ -475,7 +474,6 @@
             btn.innerText = 'در حال ثبت سفارش...';
 
             try {
-                // ⭐ اصلاح نهایی: خط تیره به جای آندرلاین ⭐
                 const res = await fetch(API_BASE + 'shop/order-create.php', {
                     method: 'POST',
                     headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
