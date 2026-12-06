@@ -17,23 +17,23 @@
         
         .main-content { padding: 15px; max-width: 600px; margin: 0 auto; }
         
-        /* کارت کیف پول */
-        .wallet-card { background: linear-gradient(135deg, #0a2616 0%, #06120b 100%); border-radius: 24px; padding: 25px 20px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.1); margin-bottom: 25px; min-height: 200px; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; justify-content: space-between; }
-        .wc-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 140px; font-weight: 900; color: rgba(255, 255, 255, 0.02); font-family: 'Segoe UI', sans-serif; pointer-events: none; }
+        /* 💳 کارت کیف پول (دقیقاً کپی شده از سایت) */
+        .wallet-card { background: linear-gradient(135deg, #0a2616 0%, #06120b 100%); border-radius: 24px; padding: 30px 25px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.1), inset 0 -5px 15px rgba(0, 0, 0, 0.6); margin-bottom: 25px; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .wallet-card::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; }
+        .wallet-card::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(to bottom right, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 100%); transform: rotate(30deg); pointer-events: none; z-index: 1; }
+        .wc-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 140px; font-weight: 900; color: rgba(255, 255, 255, 0.02); font-family: 'Segoe UI', Tahoma, sans-serif; pointer-events: none; z-index: 1; white-space: nowrap; }
         .wc-top-row { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2; }
-        .wc-brand { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #fff; opacity: 0.9; }
-        .wallet-chip { width: 40px; height: 28px; background: linear-gradient(135deg, #e0e0e0 0%, #a0a0a0 50%, #e0e0e0 100%); border-radius: 6px; box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.5); }
-        .wc-bottom { position: relative; z-index: 2; display: flex; flex-direction: column; margin-top: 30px; }
-        .wallet-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 5px; }
+        .wc-brand { font-size: 15px; font-weight: 700; letter-spacing: 2px; color: #fff; text-transform: uppercase; font-family: 'Segoe UI', sans-serif; opacity: 0.9; }
+        .wallet-chip { width: 45px; height: 32px; background: linear-gradient(135deg, #e0e0e0 0%, #a0a0a0 50%, #e0e0e0 100%); border-radius: 6px; position: relative; box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.5); }
+        .wallet-chip::before { content: ''; position: absolute; inset: 4px; background: linear-gradient(to right, transparent 45%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.15) 55%, transparent 55%), linear-gradient(to bottom, transparent 45%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.15) 55%, transparent 55%); border: 1px solid rgba(0,0,0,0.1); border-radius: 4px; }
+        .wc-bottom { position: relative; z-index: 2; margin-top: auto; display: flex; flex-direction: column; justify-content: flex-end; }
+        .wallet-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 5px; font-weight: 500; }
+        .wallet-balance { font-size: 52px; font-weight: 900; display: flex; align-items: baseline; gap: 10px; direction: ltr; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #ffffff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.25); line-height: 1.1; }
+        .wallet-balance .wallet-currency { font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.6); direction: rtl; font-family: 'Vazirmatn', Tahoma, sans-serif; text-shadow: none; }
         
-        /* ⭐ اصلاح سایز و فونت اعداد ⭐ */
-        .wallet-balance { font-size: 32px; font-weight: 900; display: flex; align-items: baseline; gap: 6px; direction: ltr; color: #ffffff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.25); font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-        .wallet-balance span { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.6); direction: rtl; font-family: 'Vazirmatn', Tahoma, sans-serif; }
-
-        /* دکمه شارژ */
-        .wallet-action-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 30px; }
-        .btn-charge { background: linear-gradient(135deg, #d4a437, #f0c75e); border: none; color: #0a2616; padding: 14px 35px; border-radius: 50px; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 220px; box-shadow: 0 6px 20px rgba(212, 164, 55, 0.4); }
-        .btn-charge:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(212, 164, 55, 0.6); }
+        .wallet-action-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 35px; }
+        .btn-charge-standalone { background: linear-gradient(135deg, #d4a437, #f0c75e); border: none; color: #0a2616; padding: 14px 35px; border-radius: 50px; font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-width: 220px; box-shadow: 0 6px 20px rgba(212, 164, 55, 0.4); }
+        .btn-charge-standalone:hover { background: linear-gradient(135deg, #f0c75e, #ffd700); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(212, 164, 55, 0.6); }
 
         /* تاریخچه */
         .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
@@ -53,7 +53,6 @@
         .tx-details h4 { margin: 0 0 4px; font-size: 12px; color: #1e293b; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .tx-details span { font-size: 10px; color: #64748b; }
         
-        /* ⭐ اصلاح فونت اعداد تراکنش‌ها ⭐ */
         .tx-amount { font-size: 14px; font-weight: 800; direction: ltr; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; flex-shrink: 0; }
         .tx-amount span { font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 9px; font-weight: normal; direction: rtl; display: inline-block; margin-left: 3px; color: #888; }
         .tx-amount.in { color: #059669; }
@@ -61,27 +60,94 @@
         .tx-amount.pending { color: #d97706; }
 
         /* مودال شارژ */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(15,51,32,0.85); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 15px; }
-        .modal-overlay.active { display: flex; }
-        .modal-content { background: #fff; border-radius: 24px; padding: 25px 20px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; }
-        .modal-close { position: absolute; top: 15px; left: 15px; background: #f4f1ed; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; color: #8a7565; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        
-        .charge-tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid #f0e8de; padding-bottom: 10px; }
-        .charge-tab { background: none; border: none; padding: 8px 16px; font-family: inherit; font-size: 13px; font-weight: 800; color: #8a7565; cursor: pointer; border-radius: 8px; }
-        .charge-tab.active { background: #eaf7ee; color: #1a4d2e; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15,51,32,0.85); backdrop-filter: blur(8px); z-index: 9999999; display: none; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; }
+        .modal-overlay.active { display: flex !important; }
+        .modal-content { background: #fff; border-radius: 24px; padding: 25px 20px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.4); animation: modalFadeIn 0.3s ease; box-sizing: border-box; }
+        .modal-close { position: absolute; top: 15px; left: 15px; background: #f4f1ed; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; color: #8a7565; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; z-index: 10; }
+        .modal-close:hover { background: #c0392b; color: #fff; transform: rotate(90deg); }
+        @keyframes modalFadeIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        .charge-tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid #f0e8de; padding-bottom: 10px; overflow-x: auto; }
+        .charge-tab { background: none; border: none; padding: 8px 16px; font-family: inherit; font-size: 13px; font-weight: 800; color: #8a7565; cursor: pointer; border-radius: 8px; transition: 0.2s; white-space: nowrap; }
+        .charge-tab.active { background: #eaf7ee; color: #1a4d2e; box-shadow: 0 2px 8px rgba(26,77,46,0.1); }
         .charge-content { display: none; } .charge-content.active { display: block; }
         
-        .form-group { margin-bottom: 15px; } 
+        .form-group { margin-bottom: 16px; } 
         .form-group label { display: block; font-size: 12.5px; font-weight: 800; color: #1a4d2e; margin-bottom: 6px; }
-        .form-group input { width: 100%; padding: 12px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 14px; background: #fdfbf9; outline: none; box-sizing: border-box; }
-        .form-group input:focus { border-color: #d4a437; background: #fff; }
+        .form-group input { width: 100%; padding: 12px 15px; border: 1.5px solid #e5d8cc; border-radius: 10px; font-family: inherit; font-size: 15px; background: #fdfbf9; outline: none; box-sizing: border-box; transition: 0.2s; }
+        .form-group input:focus { border-color: #d4a437; background: #fff; box-shadow: 0 0 0 3px rgba(212,164,55,0.15); }
         
-        .upload-wrapper { border: 2px dashed #d4a437; border-radius: 14px; padding: 20px 15px; text-align: center; background: #fffdf5; cursor: pointer; position: relative; }
-        .upload-wrapper input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-        .upload-icon { font-size: 32px; margin-bottom: 8px; }
-        .upload-text { font-size: 13px; font-weight: 800; color: #1a4d2e; margin-bottom: 4px; }
+        .verify-fields-row { display: flex; gap: 10px; margin-bottom: 16px; }
+        @media (max-width: 400px) { .verify-fields-row { flex-direction: column; gap: 16px; } }
+        .verify-fields-row .form-group { margin-bottom: 0; }
+        .verify-fields-row .form-group:first-child { flex: 1; }
+        .verify-fields-row .form-group:last-child { flex: 2; }
+        .form-group input#cardLast4 { text-align: center; letter-spacing: 4px; font-weight: 900; direction: ltr; font-family: Tahoma, sans-serif; }
+        .form-group input#cardOwnerName { text-align: center; font-weight: 800; }
+
+        .bank-card-instruction { font-size: 12.5px; color: #8a7565; margin-bottom: 12px; text-align: center; line-height: 1.6; font-weight: 600; }
         
-        .btn-submit { width: 100%; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #1a4d2e, #0f3320); color: #fff; font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer; margin-top: 10px; }
+        /* 🏦 کارت بانکی واقعی (ثابت) */
+        .bank-card-wrapper { border-radius: 16px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 15px 35px -8px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.4); margin-bottom: 25px; aspect-ratio: 1.586; width: 100%; max-width: 440px; margin-left: auto; margin-right: auto; direction: rtl; background: linear-gradient(135deg, #004b8c 0%, #0082e6 100%); }
+        .bank-card-wrapper::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 10% 90%, rgba(255,255,255,0.15) 0%, transparent 45%), radial-gradient(circle at 90% 10%, rgba(255,255,255,0.1) 0%, transparent 45%); pointer-events: none; z-index: 0; }
+        .bank-card-wrapper::after { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 40%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.05) 60%, rgba(255,255,255,0) 100%); transform: rotate(30deg); pointer-events: none; z-index: 1; }
+
+        .bc-top-left { position: absolute !important; top: 20px !important; left: 20px !important; display: flex !important; align-items: center !important; gap: 8px !important; z-index: 2 !important; }
+        .bc-real-chip { width: 50px !important; height: 38px !important; background: linear-gradient(135deg, #fceabb 0%, #f8b500 50%, #d4af37 100%) !important; border-radius: 6px !important; position: relative !important; box-shadow: inset 0 1px 3px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.4) !important; }
+        .bc-real-chip::before { content: '' !important; position: absolute !important; inset: 5px !important; border: 1px solid rgba(0,0,0,0.15) !important; border-radius: 4px !important; background: linear-gradient(to right, transparent 45%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.1) 55%, transparent 55%), linear-gradient(to bottom, transparent 45%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.1) 55%, transparent 55%) !important; }
+        .bc-nfc-icon { width: 28px !important; height: 28px !important; color: rgba(255,255,255,0.8) !important; transform: rotate(90deg) !important; }
+
+        .bc-top-right { position: absolute !important; top: 20px !important; right: 20px !important; text-align: right !important; z-index: 2 !important; display: flex !important; flex-direction: column !important; align-items: flex-end !important; }
+        .bc-bank-name-ar { font-size: 22px !important; font-weight: 900 !important; text-shadow: 0 2px 4px rgba(0,0,0,0.4) !important; font-family: 'Vazirmatn', Tahoma, sans-serif !important; line-height: 1.2 !important; margin: 0 !important; padding: 0 !important; color: #fff !important; }
+        .bc-bank-name-en { font-size: 12px !important; font-weight: 600 !important; opacity: 0.9 !important; letter-spacing: 1px !important; text-transform: capitalize !important; margin-top: 2px !important; font-family: 'Segoe UI', sans-serif !important; margin: 0 !important; padding: 0 !important; color: #fff !important; }
+
+        .bc-middle { position: absolute !important; top: 50% !important; right: 20px !important; transform: translateY(-50%) !important; display: flex !important; flex-direction: column !important; align-items: flex-end !important; z-index: 2 !important; }
+        .bc-label { font-size: 11px !important; color: rgba(255,255,255,0.8) !important; margin-bottom: 4px !important; font-weight: 600 !important; margin: 0 !important; padding: 0 !important; }
+        .bc-number-row { display: flex !important; align-items: center !important; gap: 8px !important; direction: ltr !important; }
+        .bc-number { font-size: 25px !important; font-weight: 900 !important; letter-spacing: 3px !important; font-family: 'Courier New', Courier, monospace !important; text-shadow: 1px 1px 3px rgba(0,0,0,0.6) !important; color: #fff !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
+        .bc-copy-btn { all: unset !important; cursor: pointer !important; font-size: 16px !important; color: rgba(255,255,255,0.6) !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; transition: 0.2s !important; }
+        .bc-copy-btn:hover { color: #fff !important; }
+
+        .bc-bottom-right { position: absolute !important; bottom: 20px !important; right: 20px !important; text-align: right !important; z-index: 2 !important; }
+        .bc-owner-name { font-size: 17px !important; font-weight: 800 !important; text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important; white-space: nowrap !important; font-family: 'Vazirmatn', Tahoma, sans-serif !important; margin: 0 !important; padding: 0 !important; color: #fff !important; }
+
+        .bc-bottom-left { position: absolute !important; bottom: 20px !important; left: 20px !important; text-align: left !important; z-index: 2 !important; }
+        .bc-sheba-row { display: flex !important; align-items: center !important; gap: 6px !important; direction: ltr !important; }
+        .bc-sheba-text { font-size: 12px !important; font-family: 'Courier New', monospace !important; text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important; color: #fff !important; letter-spacing: 0.5px !important; margin: 0 !important; padding: 0 !important; }
+        .bc-mini-copy { all: unset !important; cursor: pointer !important; font-size: 11px !important; font-weight: 600 !important; color: rgba(255,255,255,0.6) !important; text-decoration: underline !important; transition: 0.2s !important; }
+        .bc-mini-copy:hover { color: #fff !important; }
+
+        @media (max-width: 420px) {
+            .bank-card-wrapper { padding: 15px !important; aspect-ratio: auto !important; min-height: 220px !important; }
+            .bc-top-left { top: 15px !important; left: 15px !important; }
+            .bc-top-right { top: 15px !important; right: 15px !important; }
+            .bc-middle { right: 15px !important; }
+            .bc-bottom-right { bottom: 15px !important; right: 15px !important; }
+            .bc-bottom-left { bottom: 15px !important; left: 15px !important; }
+            .bc-number { font-size: 19px !important; letter-spacing: 2px !important; }
+            .bc-real-chip { width: 40px !important; height: 30px !important; }
+            .bc-nfc-icon { width: 22px !important; height: 22px !important; }
+            .bc-bank-name-ar { font-size: 18px !important; }
+            .bc-bank-name-en { font-size: 10px !important; }
+            .bc-owner-name { font-size: 14px !important; }
+            .bc-sheba-text { font-size: 10px !important; }
+            .bc-copy-btn { font-size: 14px !important; }
+        }
+
+        .upload-wrapper { position: relative; border: 2px dashed #d4a437; border-radius: 14px; padding: 20px 15px; text-align: center; background: #fffdf5; cursor: pointer; transition: all 0.3s ease; }
+        .upload-wrapper:hover { background: #fff8e6; border-color: #1a4d2e; transform: translateY(-2px); }
+        .upload-wrapper input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 10; }
+        .upload-icon { font-size: 32px; margin-bottom: 8px; pointer-events: none; }
+        .upload-text { font-size: 13px; font-weight: 800; color: #1a4d2e; margin-bottom: 4px; pointer-events: none; }
+        .upload-hint { font-size: 11px; color: #8a7565; pointer-events: none; }
+        
+        #imagePreviewContainer { display: none; margin-top: 10px; position: relative; background: #fdfbf9; padding: 8px; border-radius: 12px; border: 1px dashed #d4a437; text-align: center; }
+        #imagePreview { max-width: 100%; max-height: 100px; border-radius: 8px; object-fit: contain; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        #removeFileBtn { position: absolute; top: 5px; left: 5px; background: rgba(255,255,255,0.9); color: #c0392b; border: 1px solid #f5c6c6; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+        .btn-submit { width: 100%; padding: 15px; border: none; border-radius: 12px; background: linear-gradient(135deg, #1a4d2e, #0f3320); color: #fff; font-family: inherit; font-size: 14.5px; font-weight: 900; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 15px rgba(26,77,46,0.2); margin-top: 10px; }
+        .btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,77,46,0.3); }
+        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
 
         /* منوی پایین */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; height: 65px; z-index: 100; }
@@ -101,7 +167,7 @@
 
     <div class="main-content">
         
-        <!-- کارت موجودی -->
+        <!-- 💳 کارت کیف پول -->
         <div class="wallet-card">
             <div class="wc-watermark">DJ</div>
             <div class="wc-top-row">
@@ -110,13 +176,13 @@
             </div>
             <div class="wc-bottom">
                 <div class="wallet-label">موجودی کیف پول شما</div>
-                <div class="wallet-balance" id="balance-display">0 <span>تومان</span></div>
+                <div class="wallet-balance" id="balance-display">0 <span class="wallet-currency">تومان</span></div>
             </div>
         </div>
 
         <!-- دکمه افزایش موجودی -->
         <div class="wallet-action-wrapper">
-            <button class="btn-charge" onclick="openChargeModal()">
+            <button class="btn-charge-standalone" onclick="openChargeModal()">
                 <i class="fa-solid fa-plus"></i> افزایش موجودی
             </button>
         </div>
@@ -159,43 +225,79 @@
             </div>
 
             <div id="tab-card" class="charge-content active">
-                <div class="form-group">
-                    <label>شماره کارت مقصد</label>
-                    <input type="text" id="cardNumber" readonly style="text-align:center; letter-spacing:1px; font-weight:bold; direction:ltr;">
+                <div class="bank-card-instruction">لطفاً مبلغ مورد نظر را به شماره کارت زیر واریز نمایید و سپس اطلاعات رسید را ثبت کنید:</div>
+                
+                <!-- 🏦 کارت بانکی ثابت -->
+                <div class="bank-card-wrapper">
+                    <div class="bc-top-left">
+                        <div class="bc-real-chip"></div>
+                        <svg class="bc-nfc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5a5 5 0 0 0 0 11"></path><path d="M5 5a9 9 0 0 0 0 14"></path><path d="M12 9a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2"></path><path d="M15 6a5 5 0 0 1 0 12"></path></svg>
+                    </div>
+                    <div class="bc-top-right">
+                        <div class="bc-bank-name-ar">بانک سامان</div>
+                        <div class="bc-bank-name-en">Saman Bank</div>
+                    </div>
+                    <div class="bc-middle">
+                        <span class="bc-label">شماره کارت</span>
+                        <div class="bc-number-row">
+                            <div class="bc-number" id="cardNumberText">6219 8619 1896 5277</div>
+                            <div class="bc-copy-btn" onclick="copyToClipboard('6219861918965277', this)" title="کپی">📋</div>
+                        </div>
+                    </div>
+                    <div class="bc-bottom-right">
+                        <span class="bc-label">صاحب حساب</span>
+                        <div class="bc-owner-name">جواد غضنفری</div>
+                    </div>
+                    <div class="bc-bottom-left">
+                        <span class="bc-label">شبا</span>
+                        <div class="bc-sheba-row">
+                            <span class="bc-sheba-text">IR370560611828005269877901</span>
+                            <div class="bc-mini-copy" onclick="copyToClipboard('IR370560611828005269877901', this)">کپی</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>۴ رقم آخر کارت شما</label>
-                    <input type="text" id="cardLast4" maxlength="4" placeholder="----" style="text-align:center; direction:ltr;">
+
+                <div class="verify-fields-row">
+                    <div class="form-group">
+                        <label>۴ رقم آخر کارت شما</label>
+                        <input type="text" id="cardLast4" maxlength="4" placeholder="----" inputmode="numeric" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نام صاحب حساب</label>
+                        <input type="text" id="cardOwnerName" placeholder="نام و نام خانوادگی" required>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>نام صاحب حساب</label>
-                    <input type="text" id="cardOwnerName" placeholder="نام و نام خانوادگی">
-                </div>
+
                 <div class="form-group">
                     <label>مبلغ واریزی (تومان)</label>
-                    <input type="text" id="chargeAmount" placeholder="مثلاً 500,000" style="direction:ltr; text-align:right;">
+                    <input type="text" id="chargeAmount" placeholder="مثلاً 500,000" inputmode="numeric" style="direction:ltr; text-align:right; font-weight: 900; font-size: 16px; color: #1a4d2e;">
                 </div>
                 <div class="form-group">
-                    <label>شماره پیگیری</label>
+                    <label>شماره پیگیری تراکنش</label>
                     <input type="text" id="trackingCode" placeholder="شماره پیگیری بانکی" style="direction:ltr; text-align:right;">
                 </div>
                 <div class="form-group">
-                    <label>تصویر رسید</label>
-                    <div class="upload-wrapper">
-                        <input type="file" id="receiptFile" accept="image/*" onchange="previewImage(event)">
+                    <label>تصویر رسید واریز</label>
+                    <div class="upload-wrapper" id="dropZone">
+                        <input type="file" id="receiptFile" accept="image/*" onchange="handleFileSelect(this)">
                         <div class="upload-icon">📸</div>
-                        <div class="upload-text" id="fileNameDisplay">برای آپلود کلیک کنید</div>
+                        <div class="upload-text">برای آپلود رسید، کلیک کنید</div>
+                        <div class="upload-hint">فرمت‌های مجاز: JPG, PNG (حداکثر ۵ مگابایت)</div>
+                    </div>
+                    <div id="imagePreviewContainer">
+                        <img id="imagePreview" src="" alt="رسید">
+                        <button type="button" id="removeFileBtn" onclick="removeFile()">✕</button>
                     </div>
                 </div>
-                <button class="btn-submit" onclick="submitCharge()">ثبت رسید</button>
+                <button class="btn-submit" id="submitChargeBtn" onclick="submitCharge()">ثبت افزایش موجودی</button>
             </div>
 
             <div id="tab-gift" class="charge-content">
                 <div class="form-group">
                     <label>کد هدیه خود را وارد کنید</label>
-                    <input type="text" id="giftCode" placeholder="کد هدیه" style="text-align:center;">
+                    <input type="text" id="giftCode" placeholder="کد هدیه" style="text-align:center; letter-spacing:2px;">
                 </div>
-                <button class="btn-submit" style="background:#d4a437; color:#1a4d2e;" onclick="submitGift()">اعمال کد</button>
+                <button class="btn-submit" style="background:#d4a437; color:#1a4d2e;" id="submitGiftBtn" onclick="submitGift()">اعمال کد</button>
             </div>
         </div>
     </div>
@@ -208,8 +310,9 @@
         let currentTransactions = [];
         let selectedFile = null;
 
-        // ⭐ تابع تبدیل اعداد فارسی/عربی به انگلیسی برای جلوگیری از خرابی فونت ⭐
+        // ⭐ تابع تبدیل اعداد فارسی/عربی به انگلیسی ⭐
         function toEnglishDigits(str) {
+            if(!str) return '';
             return String(str)
                 .replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776)
                 .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
@@ -226,9 +329,14 @@
                     // تبدیل به عدد انگلیسی و فرمت کردن
                     let cleanBalance = toEnglishDigits(data.balance);
                     let formattedBalance = Number(cleanBalance).toLocaleString('en-US');
-                    document.getElementById('balance-display').innerHTML = formattedBalance + ' <span>تومان</span>';
+                    document.getElementById('balance-display').innerHTML = formattedBalance + ' <span class="wallet-currency">تومان</span>';
                     
-                    document.getElementById('cardNumber').value = data.card_number;
+                    // اگر شماره کارت از سمت سرور آمد، آن را در کارت ثابت جایگذاری می‌کنیم
+                    if(data.card_number) {
+                        let cleanCard = toEnglishDigits(data.card_number);
+                        let formattedCard = cleanCard.replace(/(\d{4})(?=\d)/g, '$1 ');
+                        document.getElementById('cardNumberText').innerText = formattedCard;
+                    }
                     
                     currentTransactions = data.transactions;
                     renderTransactions(currentTransactions);
@@ -258,7 +366,6 @@
 
                 const sign = isDeposit ? '+' : '';
                 
-                // پاکسازی و فرمت کردن اعداد تراکنش
                 let cleanAmount = toEnglishDigits(tx.amount);
                 let formattedAmount = Number(cleanAmount).toLocaleString('en-US');
                 
@@ -268,7 +375,7 @@
                             <div class="tx-icon ${iconClass}">${icon}</div>
                             <div class="tx-details">
                                 <h4>${tx.description.substring(0, 35)}...</h4>
-                                <span>${tx.created_at.split(' ')[0]}</span>
+                                <span>${toJalali(tx.created_at.split(' ')[0])}</span>
                             </div>
                         </div>
                         <div class="tx-amount ${iconClass}">
@@ -314,11 +421,40 @@
             }
         }
 
-        function previewImage(event) {
-            selectedFile = event.target.files[0];
-            if (selectedFile) {
-                document.getElementById('fileNameDisplay').innerText = selectedFile.name;
+        function copyToClipboard(text, btn) {
+            navigator.clipboard.writeText(text).then(function() {
+                var orig = btn.innerHTML;
+                btn.innerHTML = "✓";
+                setTimeout(function() { btn.innerHTML = orig; }, 1500);
+            });
+        }
+
+        function handleFileSelect(input) {
+            if(input.files && input.files.length > 0) {
+                var file = input.files[0];
+                
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('خطا: حجم فایل بیش از ۵ مگابایت است!');
+                    input.value = "";
+                    return;
+                }
+                
+                selectedFile = file;
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('imagePreviewContainer').style.display = 'block';
+                    document.getElementById('dropZone').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
             }
+        }
+
+        function removeFile() {
+            document.getElementById('receiptFile').value = "";
+            selectedFile = null;
+            document.getElementById('imagePreviewContainer').style.display = 'none';
+            document.getElementById('dropZone').style.display = 'block';
         }
 
         async function submitCharge() {
@@ -339,6 +475,10 @@
             formData.append('card_owner_name', owner);
             formData.append('receipt', selectedFile);
 
+            const btn = document.getElementById('submitChargeBtn');
+            btn.disabled = true;
+            btn.innerText = 'در حال ارسال...';
+
             try {
                 const res = await fetch(API_BASE + 'customer/wallet_charge.php', {
                     method: 'POST',
@@ -351,17 +491,30 @@
                     alert('✅ رسید با موفقیت ثبت شد و در انتظار تایید مدیر است.');
                     closeChargeModal();
                     fetchWallet();
+                    // پاکسازی فرم
+                    removeFile();
+                    document.getElementById('cardLast4').value = '';
+                    document.getElementById('cardOwnerName').value = '';
+                    document.getElementById('chargeAmount').value = '';
+                    document.getElementById('trackingCode').value = '';
                 } else {
                     alert('❌ ' + data.message);
                 }
             } catch (err) {
                 alert('❌ خطا در ارتباط با سرور');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'ثبت افزایش موجودی';
             }
         }
 
         async function submitGift() {
             const code = document.getElementById('giftCode').value.trim();
             if (!code) return alert('کد را وارد کنید');
+
+            const btn = document.getElementById('submitGiftBtn');
+            btn.disabled = true;
+            btn.innerText = 'در حال بررسی...';
 
             try {
                 const res = await fetch(API_BASE + 'customer/wallet_gift.php', {
@@ -375,11 +528,15 @@
                     alert('✅ کد هدیه با موفقیت اعمال شد.');
                     closeChargeModal();
                     fetchWallet();
+                    document.getElementById('giftCode').value = '';
                 } else {
                     alert('❌ ' + data.message);
                 }
             } catch (err) {
                 alert('❌ خطا در ارتباط با سرور');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'اعمال کد';
             }
         }
 
@@ -387,4 +544,4 @@
         fetchWallet();
     </script>
 </body>
-</html>
+    </html>
