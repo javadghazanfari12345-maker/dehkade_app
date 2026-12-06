@@ -35,7 +35,6 @@
         .ov-btn.danger { background: #c0392b; color: #fff; }
         
         .ov-countdown-banner { background: #fff8e6; border: 2px solid #f0ddaa; border-radius: 16px; padding: 20px; text-align: center; }
-        .ov-timer-box { display: inline-flex; align-items: center; justify-content: center; background: #fff; padding: 10px 20px; border-radius: 10px; font-size: 24px; font-weight: 900; font-family: Tahoma; color: #c0392b; letter-spacing: 2px; border: 2px solid #f5c6c6; margin: 10px 0; }
         
         /* تاریخچه */
         .history-item { padding: 12px; background: #fdfbf9; border: 1px solid #eaded2; border-radius: 10px; border-right: 4px solid #d4a437; margin-bottom: 10px; }
@@ -135,6 +134,30 @@
         let selectedDate = '';
         let newQty = 1;
 
+        // ⭐ تابع تبدیل تاریخ میلادی به شمسی ⭐
+        function toJalali(gregorianDateStr) {
+            if (!gregorianDateStr || gregorianDateStr === 'undefined') return '—';
+            try {
+                const date = new Date(gregorianDateStr);
+                if (isNaN(date.getTime())) return gregorianDateStr;
+                return new Intl.DateTimeFormat('fa-IR', {
+                    year: 'numeric', month: '2-digit', day: '2-digit',
+                    hour: '2-digit', minute: '2-digit',
+                    calendar: 'persian'
+                }).format(date).replace(',', ' -');
+            } catch (e) {
+                return gregorianDateStr;
+            }
+        }
+
+        // ⭐ نقشه ترجمه روش تحویل ⭐
+        const deliveryMap = {
+            'shipping': 'ارسال با پست/باربری',
+            'pickup': 'تحویل حضوری در فارم',
+            'snap': 'ارسال با اسنپ',
+            'freight': 'ارسال با باربری'
+        };
+
         if (!token) window.location.href = 'login.html';
         if (!orderId) window.location.href = 'orders.html';
 
@@ -142,7 +165,6 @@
 
         async function fetchOrderDetail() {
             try {
-                // ⭐ اصلاح شد: order-detail.php با خط تیره ⭐
                 const res = await fetch(`${API_BASE}shop/order-detail.php?id=${orderId}`, {
                     headers: { 'Authorization': 'Bearer ' + token }
                 });
@@ -160,6 +182,10 @@
 
         function renderPage(o, history) {
             const container = document.getElementById('main-content');
+            
+            // استفاده از نقشه برای روش تحویل
+            const deliveryLabel = deliveryMap[o.delivery_method] || deliveryMap['shipping'];
+            
             let html = `
                 <div class="ov-container">
                     <div class="ov-status-header">
@@ -171,15 +197,15 @@
                     <div class="ov-info-box" style="border: 2px solid #1565c0;">
                         <h3 class="ov-info-title" style="color: #1565c0;">💰 تفکیک پرداخت مالی</h3>
                         <div class="ov-info-row"><span class="lbl">تعداد</span><strong class="val">${o.quantity} ${o.unit || 'عدد'}</strong></div>
-                        <div class="ov-info-row"><span class="lbl">قیمت واحد</span><strong class="val">${Number(o.unit_price).toLocaleString()} تومان</strong></div>
-                        <div class="ov-info-row"><span class="lbl">مبلغ نهایی</span><strong class="val price">${Number(o.final_price).toLocaleString()} تومان</strong></div>
+                        <div class="ov-info-row"><span class="lbl">قیمت واحد</span><strong class="val">${Number(o.unit_price).toLocaleString('en-US')} تومان</strong></div>
+                        <div class="ov-info-row"><span class="lbl">مبلغ نهایی</span><strong class="val price">${Number(o.final_price).toLocaleString('en-US')} تومان</strong></div>
                     </div>
 
                     <div class="ov-info-box">
                         <h3 class="ov-info-title">📅 اطلاعات زمانی</h3>
-                        <div class="ov-info-row"><span class="lbl">تاریخ ثبت</span><strong class="val">${o.created_at}</strong></div>
-                        <div class="ov-info-row"><span class="lbl">تاریخ نوبت</span><strong class="val">${o.queue_date}</strong></div>
-                        <div class="ov-info-row"><span class="lbl">روش تحویل</span><strong class="val">${o.delivery_method}</strong></div>
+                        <div class="ov-info-row"><span class="lbl">تاریخ ثبت</span><strong class="val">${toJalali(o.created_at)}</strong></div>
+                        <div class="ov-info-row"><span class="lbl">تاریخ نوبت</span><strong class="val">${toJalali(o.queue_date)}</strong></div>
+                        <div class="ov-info-row"><span class="lbl">روش تحویل</span><strong class="val">${deliveryLabel}</strong></div>
                     </div>
             `;
 
@@ -204,7 +230,7 @@
                 history.forEach(h => {
                     html += `
                         <div class="history-item">
-                            <div class="h-top"><span>${getStatusText(h.new_status)}</span> <span>${h.created_at}</span></div>
+                            <div class="h-top"><span>${getStatusText(h.new_status)}</span> <span>${toJalali(h.created_at)}</span></div>
                             <div class="h-bottom">${h.note || ''}</div>
                         </div>
                     `;
@@ -238,7 +264,7 @@
             selectedDate = currentOrder.queue_date;
             
             document.getElementById('newQty').value = newQty;
-            document.getElementById('current-date-display').innerText = selectedDate;
+            document.getElementById('current-date-display').innerText = toJalali(selectedDate);
             updatePriceCalc();
             document.getElementById('editModal').classList.add('active');
             
@@ -254,14 +280,13 @@
             if (newQty < 1) newQty = 1;
             document.getElementById('newQty').value = newQty;
             updatePriceCalc();
-            loadCalendar(newQty); // بارگذاری مجدد تقویم
+            loadCalendar(newQty);
         }
 
         function updatePriceCalc() {
             const total = newQty * currentOrder.unit_price;
-            document.getElementById('newTotalPrice').innerText = Number(total).toLocaleString() + ' تومان';
+            document.getElementById('newTotalPrice').innerText = Number(total).toLocaleString('en-US') + ' تومان';
             
-            // در اینجا موجودی کیف پول باید از API خوانده شود، فعلاً ساده‌سازی می‌کنیم
             const shortage = total - (currentOrder.wallet_amount_used || 0);
             const el = document.getElementById('shortageText');
             if (shortage > 0) {
@@ -284,7 +309,7 @@
                 const data = await res.json();
                 
                 if (data.ok && data.calendar) {
-                    calData = data.calendar.filter(d => d.can_order).slice(0, 14); // ۱۴ روز اول
+                    calData = data.calendar.filter(d => d.can_order).slice(0, 14);
                     renderCalendar();
                 } else {
                     container.innerHTML = '<div style="color:#c0392b; font-size:12px;">ظرفیتی موجود نیست.</div>';
@@ -322,7 +347,6 @@
             btn.disabled = true;
 
             try {
-                // ⭐ اصلاح شد: order-edit.php با خط تیره ⭐
                 const res = await fetch(API_BASE + 'shop/order-edit.php', {
                     method: 'POST',
                     headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
@@ -348,7 +372,6 @@
             if (!confirm('آیا از پرداخت کسری از کیف پول مطمئن هستید؟')) return;
             
             try {
-                // ⭐ اصلاح شد: pay-shortage.php با خط تیره ⭐
                 const res = await fetch(API_BASE + 'shop/pay-shortage.php', {
                     method: 'POST',
                     headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
